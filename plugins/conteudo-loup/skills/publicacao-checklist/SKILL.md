@@ -1,0 +1,71 @@
+---
+name: publicacao-checklist
+description: Use antes e depois de gravar qualquer matéria ou post no WordPress - checklist único de publicação (plugins, campos fixos, SEO, redes, texto, imagem, tabelas, volume, rascunho ou publicar e verificação final).
+---
+
+# Checklist de publicação
+
+Fonte única das regras que valem para **todo** post. As outras habilidades cuidam da pauta e da apuração e terminam com "publicar pela `publicacao-checklist`". Em conflito, vale esta habilidade; o que a linha editorial do cliente disser vale acima dela.
+
+## 0. Antes de tudo: linha editorial
+
+Leia `LOUP-Conteudo/linha-editorial.md`: tipo de site (portal de notícia ou site de empresa), categorias, autor, tom, fontes preferidas e proibidas, concorrentes que não podem ser citados, quantidade por dia e **modo** (rascunho ou publicar). Se o arquivo não existir, pare e use `automacao-conteudo` primeiro.
+
+Leia também `LOUP-Conteudo/publicadas.md`: se o mesmo assunto saiu nos últimos 90 dias, não publique outro post igual (atualize o antigo ou escolha outro ângulo).
+
+## 1. Detectar os plugins
+
+Rode `plugins-do-site-deteccao` antes de gravar SEO ou campos de redes. Chave de plugin que não está instalado é descartada sem erro. Siga o ramo detectado:
+- plugin LB de SEO, se o site tiver: `lb-seo-otimizacao-post`;
+- Yoast: `yoast-otimizacao-post`;
+- Rank Math: `rank-math-otimizacao-post`.
+
+## 2. Mecânica
+
+Tudo pela REST no navegador do usuário, logado no painel: `wordpress-rest-navegador` (nonce, rascunho primeiro, mídia, limpeza de cache, conferência como visitante). **A senha do painel o próprio cliente digita no navegador, nunca na conversa.**
+
+## 3. Campos fixos
+
+- **Autor e categorias:** os da linha editorial, usando só IDs que existem (lidos na REST). Não crie categoria nova sem o cliente pedir.
+- **Tags:** só tags existentes e com uso; não crie uma tag por post.
+- **SEO:** palavra-chave, título SEO de até ~60 caracteres com a palavra no começo, descrição de 120 a 160, título e imagem de compartilhamento (Open Graph), categoria principal. Aprovado = análise do plugin sem item reprovado.
+- **Redes** (se o site tiver plugin de redes, no mesmo pedido REST): 3 a 5 pontos de até 140 caracteres; legenda de 1 a 3 frases; hashtags do fato e dos personagens, não só as da marca; roteiro de vídeo de 60 a 110 palavras terminando com "Leia no <nome do site>"; campo "não publicar nas redes" ligado em correção, nota sensível ou morte com nome em destaque.
+
+## 4. Texto
+
+- Matéria de dado, ranking ou explicação: `materia-com-pergunta`.
+- Fonte primária citada com link (`fonte-primaria-dados-abertos-br`). **Sem fonte confiável, não escreve.** Rede social nunca é fonte única.
+- Não copiar texto de outro site: só citação curta, entre aspas, com link.
+- Nada de acusação sem documento oficial, boato ou vida privada. Concorrentes proibidos na linha editorial não são citados nem linkados.
+- Site de empresa: o texto fala do assunto do cliente e termina com uma chamada simples para o contato ou o serviço. Portal de notícia: pode terminar convidando o leitor a comentar.
+
+## 5. Imagem
+
+1. Use `imagem-licenca-verificada`: foto oficial de divulgação, quadro de vídeo oficial ou licença livre, com crédito na legenda.
+2. **Sem licença verificada, não usa imagem.** **Nunca imagem gerada por IA de pessoa real.**
+3. A destacada é **sempre foto real** do assunto. Gráfico, tabela ou arte de dados vai só no corpo.
+4. A destacada não se repete no corpo.
+5. Trocou a destacada? Troque também a imagem de compartilhamento no plugin de SEO.
+
+## 6. Tabelas
+
+```html
+<figure class="wp-block-table is-style-stripes"><table><thead>…</thead><tbody>…</tbody></table>
+<figcaption>Fonte: órgão, base. Dados consultados em dd/mm/aaaa.</figcaption></figure>
+```
+
+Sem `style=` dentro da tabela (o tema cuida do celular). Tabelas do mesmo tipo com as mesmas colunas e na mesma ordem. Confira antes de gravar e de novo na releitura. No relatório: "tabelas revisadas: N, fora do padrão: 0".
+
+## 7. Volume e modo
+
+- **Padrão: 1 post por dia útil. Máximo: 3 por dia**, mesmo que a linha editorial peça mais. Detalhe em `controle-volume-rodada`.
+- Mais vale nenhum post do que um post fraco: o que não passa no portão de qualidade não sai.
+- **Sempre rascunho, mesmo no modo publicar:** política, eleição, saúde ou remédio, justiça ou crime com nome de pessoa, finanças ou investimento, acidentes e mortes, menores de idade. O cliente revisa e publica.
+- Fora desses temas, segue o modo da linha editorial (rascunho ou publicar).
+
+## 8. Depois de gravar
+
+1. **Releia pela REST** (`context=edit`): conteúdo, campos de SEO e de redes, destacada fora do corpo, tabelas no padrão, status certo (rascunho ou publicado).
+2. Publicado: limpe o cache e confira a página como visitante (título, imagem de compartilhamento certa).
+3. **Registre em `LOUP-Conteudo/publicadas.md`:** data, título, palavra-chave, link, fontes e origem das imagens.
+4. Diga ao cliente o que foi feito, com o link de cada post (ou do rascunho no painel) e o que ficou para ele revisar.
