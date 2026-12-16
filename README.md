@@ -72,6 +72,7 @@ A automação só é automática se ninguém precisar clicar em "permitir" nem e
 
 - **Chrome do cliente**, num perfil só da empresa, com a extensão Claude in Chrome. Lá ficam logados o painel do site (com "Lembrar-me"), o Gmail, o Google Analytics, o Search Console e o Trends. No aplicativo do Claude, `/chrome` com o Chrome como padrão.
 - **Contas que não deslogam**: o Chrome não apaga os dados dos sites ao fechar, sem janela anônima, uma conta Google por perfil.
+- **Sessão longa do painel**: com o LB Núcleo 0.19.0 ou mais novo, o usuário da automação fica logado 60 dias (em vez de 14), entrando uma vez com "Lembrar-me".
 - **Permissões**: o instalador grava `.claude/settings.json` na pasta do site, só com o que a automação usa. Cada tarefa agendada roda no modo **Automático** e passa por um "Executar agora" antes de valer.
 - **Computador acordado** nos horários da automação.
 

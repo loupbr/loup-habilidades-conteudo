@@ -17,6 +17,13 @@ Tudo o que precisa de login (painel do site, Gmail, Google Analytics, Search Con
 
    O cliente digita as senhas; o Claude nunca vê.
 5. **Deixar o Chrome aberto** nesse perfil nos horários da automação (pode ficar minimizado).
+6. **Sessão longa do painel (padrão em toda automação).** Sem ela, o login do WordPress vence em 14 dias e a rodada para na tela de login.
+   - Descubra com qual usuário a automação entra no painel: é o usuário logado no Chrome do perfil da empresa.
+   - Se o site tem o plugin **LB Núcleo 0.19.0 ou mais novo**, abra no painel **Loup Brasil › Sessão longa**, marque esse usuário e deixe **60 dias** (o padrão). O ideal é um usuário só da automação, que não seja administrador; se for administrador, o cliente fica sabendo que, se o computador sair da empresa, deve trocar a senha desse usuário.
+   - Depois de salvar, o cliente sai do painel e entra de novo no Chrome, **marcando "Lembrar-me"**. Só o login feito depois de salvar ganha os 60 dias.
+   - Confira na própria tela da Sessão longa ("até quando o login está aberto"): tem de mostrar uma data uns 60 dias à frente. Anote a data em `conteudo/linha-editorial.md` ("Sessão longa até: AAAA-MM-DD").
+   - Site sem LB Núcleo (ou com versão antiga): o login dura 14 dias. Avise o cliente que a automação vai pedir login de novo a cada 2 semanas e que a Loup pode instalar ou atualizar o LB Núcleo.
+   - **10 dias antes de vencer**, a rodada avisa no relatório para entrar de novo marcando "Lembrar-me" (renova por mais 60 dias).
 
 ### Por que as contas deslogam sozinhas, e como evitar
 
@@ -29,7 +36,7 @@ Tudo o que precisa de login (painel do site, Gmail, Google Analytics, Search Con
 | Login do site sem "Lembrar-me" | Entrar de novo marcando "Lembrar-me". |
 | Senha trocada, ou "sair de todos os dispositivos" na conta Google | Entrar de novo uma vez no perfil da empresa. |
 | Verificação de segurança do Google (acesso estranho) | Entrar de novo e confirmar no celular. Manter sempre o mesmo computador e perfil ajuda o Google a confiar. |
-| Sessão do WordPress vencida (14 dias) | Entrar de novo marcando "Lembrar-me". A rodada avisa no relatório quando isso acontece. |
+| Sessão do WordPress vencida (14 dias sem a sessão longa; 60 com ela) | Ligar a sessão longa (passo 6) e entrar de novo marcando "Lembrar-me". A rodada avisa no relatório 10 dias antes de vencer. |
 
 Quando uma rodada encontra a tela de login, ela **não tenta entrar**. Salva o que já fez, encerra e diz no relatório qual conta precisa de login. O cliente entra uma vez e a próxima rodada segue.
 
