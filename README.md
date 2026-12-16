@@ -68,11 +68,19 @@ Para o vídeo, também: FFmpeg, Node.js, uv e `npx -y hyperframes@latest skills`
 
 ## Usar: conteúdo
 
-1. Abra a pasta do site na aba **Code** do aplicativo do Claude e escreva `começar`.
-2. O Claude lê o site, faz algumas perguntas e mostra 5 pautas. Nada é publicado ainda.
-3. Quando o Claude abrir o painel do site no navegador dele, **você mesmo** digita usuário e senha. Nunca mande senha pela conversa.
-4. Aprovou uma pauta? Peça a primeira matéria em rascunho e confira no painel.
-5. Gostou? Peça a tarefa agendada (por exemplo, de segunda a sexta às 7h).
+A automação é dividida em **frentes**: cada frente é uma editoria do site com foco, fontes e horário próprios (ex.: política da cidade, educação e concursos, guia de compra de uma categoria da loja). A configuração é uma sequência de comandos, escritos na aba **Code** com a pasta do site aberta:
+
+| Comando | O que acontece |
+|---|---|
+| `começar` | O Claude lê o site: tipo (portal regional, portal de nicho, loja, empresa de serviços), editorias que já existem, região e plugins. Depois faz as perguntas que faltam, numa mensagem só. |
+| `mapa da região` | Monta o mapa do seu estado e da sua cidade pelas fontes oficiais: bancada, assembleia, prefeitura, câmara, órgãos, diários oficiais, festas, clubes. |
+| `propor frentes` | Mostra a tabela de frentes com foco, fontes, horário e quantidade. Você aprova, corta ou muda. |
+| `montar frentes` | Escreve as instruções e o radar de cada frente aprovada. |
+| `testar frente <nome>` | Faz uma rodada de verdade, em rascunho, para você conferir. |
+| `agendar frentes` | Cria um agendamento por frente aprovada. |
+| `revisar frentes` | Depois de 2 semanas: corta horário vazio, ajusta e sugere frente nova. |
+
+Quando o Claude abrir o painel do site no navegador dele, **você mesmo** digita usuário e senha. Nunca mande senha pela conversa. Os agendamentos só rodam com o computador ligado e o Claude aberto.
 
 ## Usar: vídeo
 
@@ -84,7 +92,8 @@ Para o vídeo, também: FFmpeg, Node.js, uv e `npx -y hyperframes@latest skills`
 
 | Habilidade | Para quê |
 |---|---|
-| `automacao-conteudo` | Entrada do conteúdo: linha editorial, primeira matéria, tarefa agendada e roteiro de cada rodada |
+| `automacao-conteudo` | Entrada do conteúdo: matéria avulsa e roteiro de cada rodada (geral ou de uma frente) |
+| `configurar-editorias` | A sequência de configuração: tipo de site, editorias, mapa da região, frentes, teste, agendamentos e revisão |
 | `pauta-trends-ganho-de-informacao` | Pauta de portal de notícia a partir do Google Trends, com ângulo local e ganho de informação |
 | `pesquisa-palavra-chave-duas-colunas` | Pauta de site de empresa pela palavra-chave com volume e tendência |
 | `controle-volume-rodada` | Portão de qualidade, sem repetir assunto, e relatório da rodada |
