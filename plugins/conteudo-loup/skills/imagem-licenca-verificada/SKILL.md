@@ -10,7 +10,7 @@ Use sempre que um post, página ou peça do site precisar de foto que não é do
 Regras que não mudam:
 - **Sem licença ou origem verificada, a imagem não entra.** Melhor publicar sem imagem do que com imagem de origem duvidosa.
 - **Nunca imagem gerada por IA de pessoa real**, nem imagem sintética passando por foto.
-- Fontes proibidas listadas na linha editorial (`LOUP-Conteudo/linha-editorial.md`) valem também para imagem.
+- Fontes proibidas listadas na linha editorial (`linha-editorial.md`, na pasta do site) valem também para imagem.
 
 ## 0. Ordem de escolha: foto do fato primeiro
 
@@ -128,6 +128,6 @@ Dentro da matéria, só o recorte do elemento que é a notícia (quadro de prazo
 
 ## 10. Registro
 
-Para cada imagem usada, anote no relatório da rodada e na linha da matéria em `LOUP-Conteudo/publicadas.md`: origem (divulgação, reprodução ou licença), URL da página ou do vídeo, dono do canal confirmado, crédito usado e termos de uso lidos. Foto ilustrativa: diga por que não havia foto do fato.
+Para cada imagem usada, anote no relatório da rodada e na linha da matéria em `publicadas.md` (na pasta do site): origem (divulgação, reprodução ou licença), URL da página ou do vídeo, dono do canal confirmado, crédito usado e termos de uso lidos. Foto ilustrativa: diga por que não havia foto do fato.
 
-Mantenha também uma pequena tabela de **imagens já aprovadas** (arquivo, origem, crédito, para que serve) em `LOUP-Conteudo/imagens-aprovadas.md`. Evita reverificar a mesma foto e evita repetir a mesma imagem em posts seguidos, o que é rastro de produção automática.
+Mantenha também uma pequena tabela de **imagens já aprovadas** (arquivo, origem, crédito, para que serve) em `imagens-aprovadas.md` (na pasta do site). Evita reverificar a mesma foto e evita repetir a mesma imagem em posts seguidos, o que é rastro de produção automática.

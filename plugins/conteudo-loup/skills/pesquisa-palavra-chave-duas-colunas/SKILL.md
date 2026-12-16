@@ -5,7 +5,7 @@ description: Use para escolher pauta, nicho ou calendário editorial no Planejad
 
 # Pesquisa de palavra-chave pelo método das duas colunas
 
-Serve para portal de notícia, blog de empresa, loja virtual e página de serviço. Antes, leia a linha editorial (`LOUP-Conteudo/linha-editorial.md`); se não existir, use primeiro `automacao-conteudo`. Palavras-chave já usadas estão em `LOUP-Conteudo/publicadas.md`.
+Serve para portal de notícia, blog de empresa, loja virtual e página de serviço. Antes, leia a linha editorial (`linha-editorial.md`, na pasta do site); se não existir, use primeiro `automacao-conteudo`. Palavras-chave já usadas estão em `publicadas.md` (na pasta do site).
 
 ## 1. O erro que este método corrige
 
