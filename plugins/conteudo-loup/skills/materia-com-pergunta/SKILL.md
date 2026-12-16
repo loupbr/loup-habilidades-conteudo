@@ -7,7 +7,7 @@ description: Use em toda matéria de dado, ranking, levantamento ou explicação
 
 Matéria que só "lança o número" não serve a ninguém. As críticas comuns de leitores: "qual o objetivo?", "explique primeiro o que é", "por que essas cidades estão no topo?", "e o que eu faço com isso?". Esta habilidade decide **por que** a matéria existe e **como chega a cada leitor**.
 
-Antes, leia a linha editorial (`linha-editorial.md`, na pasta do site); se não existir, use primeiro `automacao-conteudo`. Para apurar, use `fonte-primaria-dados-abertos-br`.
+Antes, leia a linha editorial (`conteudo/linha-editorial.md`); se não existir, use primeiro `automacao-conteudo`. Para apurar, use `fonte-primaria-dados-abertos-br`.
 
 ## 1. Antes de abrir a base
 

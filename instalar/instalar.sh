@@ -1,18 +1,17 @@
 #!/usr/bin/env bash
-# Instalador da automação de conteúdo da Loup (Mac).
-# Instala o que falta (ferramentas da Apple com o Git, Claude Code), o pacote de habilidades conteudo-loup
-# e cria a pasta de trabalho já ligada ao site. Pode rodar de novo: só instala o que falta e atualiza o pacote.
+# Instalador da Loup (Mac): automação de conteúdo e edição de vídeo, já ligadas ao site.
+# Instala o que falta e cria a pasta ~/LOUP/<site> (CLAUDE.md, marca, conteudo, video).
+# Pode rodar de novo: só instala o que falta, atualiza os pacotes e nunca apaga trabalho.
 #
-# Uso (cole no Terminal, trocando o endereço do site):
-#   curl -fsSL https://raw.githubusercontent.com/loupbr/loup-habilidades-conteudo/main/instalar/instalar.sh | bash -s -- seusite.com.br
+# Uso (cole no Terminal, trocando o endereço do site; o segundo item é conteudo, video ou conteudo,video):
+#   curl -fsSL https://raw.githubusercontent.com/loupbr/loup-habilidades-conteudo/main/instalar/instalar.sh | bash -s -- seusite.com.br conteudo,video
 #
 # Não pede nem grava senha. O usuário e a senha do painel do site são digitados pelo próprio cliente,
 # no navegador do Claude, na hora de publicar.
 
 set -u
-MARKETPLACE="loupbr/loup-habilidades-conteudo"
+MARKETPLACE="${LOUP_LOJA:-loupbr/loup-habilidades-conteudo}"  # LOUP_LOJA: só para teste
 MARKETPLACE_NOME="loup-habilidades-conteudo"
-PLUGIN="conteudo-loup"
 
 passo() { printf '\n\033[36m==> %s\033[0m\n' "$1"; }
 ok() { printf '    \033[32mOK: %s\033[0m\n' "$1"; }
@@ -21,91 +20,162 @@ parar() {
   printf '\033[33mTire um print desta janela e abra um chamado no Portal do Cliente da Loup.\033[0m\n'
   exit 1
 }
+plugin() { # plugin <loja> <nome-da-loja> <pacote>
+  if claude plugin marketplace list 2>/dev/null | grep -q "$2"; then
+    claude plugin marketplace update "$2" >/dev/null 2>&1 || true
+  else
+    claude plugin marketplace add "$1" || parar "não deu para adicionar a loja $1 (confira a internet)."
+  fi
+  if claude plugin list 2>/dev/null | grep -q "$3@$2"; then
+    claude plugin update "$3@$2" >/dev/null 2>&1 || true; ok "$3 atualizado"
+  else
+    claude plugin install "$3@$2" || parar "não deu para instalar o pacote $3."; ok "$3 instalado"
+  fi
+}
+garantir_brew() { # garantir_brew <comando> <fórmula> <nome>
+  if command -v "$1" >/dev/null 2>&1; then ok "$3 já estava instalado"; return; fi
+  command -v brew >/dev/null 2>&1 || parar "falta o Homebrew, que instala os programas de vídeo. Cole no Terminal: /bin/bash -c \"\$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\" , siga o que ele pedir e rode este comando de novo."
+  echo "    Instalando $3."
+  brew install "$2" || parar "não deu para instalar o $3."
+  ok "$3 instalado"
+}
 
-# 1. Endereço do site (só letras, números, ponto e hífen)
+# 1. Endereço do site e módulos
 SITE="${1:-}"
-[ -n "$SITE" ] || parar "faltou o endereço do site no fim do comando (exemplo: ... | bash -s -- seusite.com.br)."
+MODULOS="${2:-conteudo}"
+[ -n "$SITE" ] || parar "faltou o endereço do site no fim do comando (exemplo: ... | bash -s -- seusite.com.br conteudo)."
 DOMINIO=$(printf '%s' "$SITE" | tr '[:upper:]' '[:lower:]' | sed -E 's#^[[:space:]]+##; s#[[:space:]]+$##; s#^https?://##; s#^www\.##; s#/.*$##')
 printf '%s' "$DOMINIO" | grep -Eq '^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$' \
   || parar "o endereço '$SITE' não parece um site (exemplo certo: seusite.com.br)."
-printf '\nAutomação de conteúdo da Loup para o site %s\n' "$DOMINIO"
+PEDIDOS=$(printf '%s' "$MODULOS" | tr '[:upper:]' '[:lower:]' | tr ',; ' '\n\n\n' | grep -v '^$' | sort -u)
+for m in $PEDIDOS; do case "$m" in conteudo|video) ;; *) parar "módulo '$m' não existe (use conteudo, video ou conteudo,video)." ;; esac; done
+ANTIGA="$HOME/LOUP-Conteudo/$DOMINIO"  # pasta da versão 1.1: quem tinha continua com o conteúdo
+[ -d "$ANTIGA" ] && PEDIDOS=$(printf "%s\nconteudo\n" "$PEDIDOS" | grep -v "^$" | sort -u)
+tem() { printf '%s\n' "$PEDIDOS" | grep -qx "$1"; }
+printf '\nInstalador da Loup para o site %s (módulos: %s)\n' "$DOMINIO" "$(printf '%s' "$PEDIDOS" | paste -sd, - | sed 's/,/, /g')"
 
 # 2. Computador
 passo "Conferindo o computador"
 [ "$(uname -s)" = "Darwin" ] || parar "este instalador é para Mac. No Windows, use o comando do PowerShell."
 ok "macOS $(sw_vers -productVersion 2>/dev/null)"
 
-# 3. Git (vem nas ferramentas de linha de comando da Apple)
-passo "Git"
+# 3. Base: Git (ferramentas da Apple) e Claude Code
+passo "Base: Git e Claude Code"
+for b in /opt/homebrew/bin /usr/local/bin "$HOME/.local/bin"; do [ -d "$b" ] && PATH="$b:$PATH"; done
+export PATH
 if xcode-select -p >/dev/null 2>&1 && git --version >/dev/null 2>&1; then
-  ok "já estava instalado"
+  ok "Git já estava instalado"
 else
   xcode-select --install >/dev/null 2>&1 || true
   parar "o Mac vai abrir uma janela para instalar as ferramentas de linha de comando. Clique em Instalar, espere terminar e rode este comando de novo."
 fi
-
-# 4. Claude Code
-passo "Claude Code"
-export PATH="$HOME/.local/bin:$PATH"
 if command -v claude >/dev/null 2>&1; then
-  ok "já estava instalado ($(claude --version 2>/dev/null))"
+  ok "Claude Code já estava instalado ($(claude --version 2>/dev/null))"
 else
   echo "    Instalando o Claude Code (site oficial claude.ai)."
   curl -fsSL https://claude.ai/install.sh | bash || parar "não deu para instalar o Claude Code (confira a internet)."
   command -v claude >/dev/null 2>&1 || parar "o Claude Code não ficou instalado. Feche o Terminal, abra de novo e rode este comando outra vez."
-  ok "instalado ($(claude --version 2>/dev/null))"
+  ok "Claude Code instalado ($(claude --version 2>/dev/null))"
 fi
 
-# 5. Habilidades da Loup
-passo "Habilidades da Loup"
-if claude plugin marketplace list 2>/dev/null | grep -q "$MARKETPLACE_NOME"; then
-  claude plugin marketplace update "$MARKETPLACE_NOME" >/dev/null 2>&1 || true
-else
-  claude plugin marketplace add "$MARKETPLACE" || parar "não deu para adicionar a loja de habilidades da Loup (confira a internet)."
+# 4. Módulos
+if tem conteudo; then
+  passo "Módulo conteúdo: habilidades da Loup"
+  plugin "$MARKETPLACE" "$MARKETPLACE_NOME" conteudo-loup
 fi
-if claude plugin list 2>/dev/null | grep -q "$PLUGIN@$MARKETPLACE_NOME"; then
-  claude plugin update "$PLUGIN@$MARKETPLACE_NOME" >/dev/null 2>&1 || true
-  ok "pacote já estava instalado e foi atualizado"
-else
-  claude plugin install "$PLUGIN@$MARKETPLACE_NOME" || parar "não deu para instalar o pacote de habilidades."
-  ok "pacote instalado"
+if tem video; then
+  passo "Módulo vídeo: programas grátis (FFmpeg, Node, uv) e habilidades"
+  garantir_brew ffmpeg ffmpeg FFmpeg
+  garantir_brew node node Node.js
+  garantir_brew uv uv "uv (Python para a transcrição)"
+  plugin "$MARKETPLACE" "$MARKETPLACE_NOME" video-loup
+  echo "    Instalando as habilidades do HyperFrames (monta e renderiza o vídeo; grátis, Apache-2.0)."
+  npx -y hyperframes@latest skills >/dev/null 2>&1 < /dev/null || parar "não deu para instalar as habilidades do HyperFrames (confira a internet)."
+  ok "HyperFrames pronto"
 fi
 
-# 6. Pasta de trabalho ligada ao site
-passo "Pasta de trabalho do site"
-PASTA="$HOME/LOUP-Conteudo/$DOMINIO"
-mkdir -p "$PASTA"
-if [ -f "$PASTA/CLAUDE.md" ]; then
-  ok "a pasta já existia; nada foi apagado ($PASTA)"
-else
-  HOJE=$(date +%Y-%m-%d)
-  cat > "$PASTA/CLAUDE.md" <<EOF
-# Automação de conteúdo: $DOMINIO
+# 5. Pasta do site
+passo "Pasta do site"
+PASTA="$HOME/LOUP/$DOMINIO"
+mkdir -p "$PASTA/.loup" "$PASTA/marca"
+tem conteudo && mkdir -p "$PASTA/conteudo"
+tem video && mkdir -p "$PASTA/video"
 
-Esta pasta é a automação de conteúdo do site **https://$DOMINIO**, com as habilidades da Loup (pacote \`conteudo-loup\`).
+# Pasta antiga (LOUP-Conteudo/<site>, da versão 1.1): os arquivos vão para conteudo/, sem apagar nada que já exista.
+if [ -d "$ANTIGA" ]; then
+  mkdir -p "$PASTA/conteudo"
+  for f in "$ANTIGA"/* "$ANTIGA"/.[!.]*; do
+    [ -e "$f" ] || continue
+    n=$(basename "$f"); [ "$n" = "CLAUDE.md" ] && continue
+    [ -e "$PASTA/conteudo/$n" ] || mv "$f" "$PASTA/conteudo/$n"
+  done
+  [ -z "$(ls -A "$ANTIGA" | grep -vx CLAUDE.md)" ] && rm -rf "$ANTIGA"
+  ok "arquivos da pasta antiga trazidos para $PASTA/conteudo"
+fi
+
+ARQ_MOD="$PASTA/.loup/modulos.txt"
+TODOS=$( { [ -f "$ARQ_MOD" ] && cat "$ARQ_MOD"; printf '%s\n' "$PEDIDOS"; } | grep -v '^$' | sort -u)
+printf '%s\n' "$TODOS" > "$ARQ_MOD"
+tem_t() { printf '%s\n' "$TODOS" | grep -qx "$1"; }
+HOJE=$(date +%Y-%m-%d)
+LISTA=$(printf '%s' "$TODOS" | paste -sd, - | sed 's/,/, /g')
+
+{
+  cat <<EOF
+# $DOMINIO (pasta da Loup)
+
+Esta pasta é do site **https://$DOMINIO**. Ela foi criada pelo instalador da Loup.
 
 - Site: https://$DOMINIO
 - Painel: https://$DOMINIO/wp-admin
-- Pasta ligada ao site em: $HOJE
+- Módulos instalados: $LISTA
+- Atualizada pelo instalador em: $HOJE
 
-## Como trabalhar aqui
+## Como esta pasta é organizada
 
-- Use sempre a habilidade \`automacao-conteudo\`. Ela chama as outras na ordem certa.
-- Primeira conversa (o cliente escreve "começar"): siga a seção 1 da habilidade, montando a linha editorial deste site. Não pergunte o endereço: é o de cima.
-- Os arquivos da automação ficam nesta pasta: \`linha-editorial.md\`, \`publicadas.md\`, \`fontes-reprovadas.md\` e \`imagens-aprovadas.md\`.
-- Senha: o próprio cliente digita usuário e senha do painel no navegador do Claude. Nunca peça, nunca aceite e nunca grave senha nesta pasta nem na conversa.
-- Este arquivo vale só para o site $DOMINIO. Outro site tem a sua própria pasta.
+- \`marca/\`: identidade visual do site (baixe o pacote em Identidade visual, no Portal do Cliente da Loup, e coloque os arquivos aqui).
+EOF
+  tem_t conteudo && echo '- `conteudo/`: automação de conteúdo do site.'
+  tem_t video && echo '- `video/`: um vídeo por pasta, com a data e o assunto no nome.'
+  cat <<'EOF'
+- `NOTAS.md`: anotações suas. Este `CLAUDE.md` é refeito pelo instalador, então não escreva nele.
+
+## Regras que valem em tudo
+
+- Senha: o próprio cliente digita usuário e senha do painel no navegador do Claude. Nunca peça, nunca aceite e nunca grave senha, token ou chave nesta pasta nem na conversa.
+- Nada sai para o público sem o ok do cliente: matéria em rascunho e vídeo entregue em `04-final` para ele conferir.
+- Na dúvida, pare e pergunte.
+EOF
+  tem_t conteudo && cat <<'EOF'
+
+## Conteúdo (pacote `conteudo-loup`)
+
+- Use a habilidade `automacao-conteudo`. Ela chama as outras na ordem certa.
+- Arquivos em `conteudo/`: `linha-editorial.md`, `publicadas.md`, `fontes-reprovadas.md` e `imagens-aprovadas.md`.
+- Primeira conversa: siga a seção 1 da habilidade (linha editorial deste site). Não pergunte o endereço: é o de cima.
+EOF
+  tem_t video && cat <<'EOF'
+
+## Vídeo (pacote `video-loup`, com o HyperFrames)
+
+- Use a habilidade `video-do-cliente`. Cada vídeo ganha a sua pasta em `video/<aaaa-mm-dd-assunto>/`, com `00-roteiro`, `01-bruto`, `02-projeto`, `03-render` e `04-final`.
+- O que o cliente gravou (áudio ou vídeo) vai para `01-bruto` e nunca é alterado.
+- Cores, fontes e logos saem de `marca/marca.json` (a habilidade `marca-do-cliente` monta esse arquivo a partir do que estiver em `marca/`). Logo nunca é redesenhado nem gerado por IA.
+EOF
+  cat <<'EOF'
 
 ## Ajuda
 
 Travou? Abra um chamado no Portal do Cliente da Loup, com print da tela.
 EOF
-  ok "pasta criada: $PASTA"
-fi
+} > "$PASTA/CLAUDE.md"
+[ -f "$PASTA/NOTAS.md" ] || printf '# Notas\n\nEscreva aqui o que o Claude deve lembrar sobre este site.\n' > "$PASTA/NOTAS.md"
+ok "pasta pronta: $PASTA"
 
 printf '\n\033[32mPRONTO. Agora:\033[0m\n'
 echo "  1. Abra o aplicativo do Claude e clique em Code (no alto)."
 echo "  2. Escolha a pasta: $PASTA"
-echo "  3. Escreva: começar"
+tem_t conteudo && echo "  3. Para o conteúdo, escreva: começar"
+tem_t video && echo "  $(tem_t conteudo && echo 4 || echo 3). Para um vídeo, escreva: novo vídeo (e mande o áudio ou o vídeo gravado)"
 echo
 open "$PASTA" >/dev/null 2>&1 || true

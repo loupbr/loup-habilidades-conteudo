@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "loup-habilidades-conteudo",
-  "description": "Habilidades da Loup Brasil para automação de conteúdo em sites WordPress: pauta, apuração com fonte, texto, imagem com licença, SEO e publicação em rascunho.",
+  "description": "Habilidades da Loup Brasil para sites WordPress: automação de conteúdo (pauta, apuração com fonte, texto, imagem com licença, SEO e rascunho) e edição de vídeo com programas grátis e a marca do cliente.",
   "owner": {
     "name": "Loup Brasil"
   },
@@ -9,12 +9,22 @@
     {
       "name": "conteudo-loup",
       "description": "Automação de conteúdo para sites WordPress: monta a linha editorial do site, escolhe a pauta, apura em fonte primária, escreve a matéria, escolhe imagem com licença, otimiza o SEO e salva como rascunho.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": {
         "name": "Loup Brasil"
       },
       "category": "productivity",
       "source": "./plugins/conteudo-loup"
+    },
+    {
+      "name": "video-loup",
+      "description": "Edição de vídeo no computador, com programas grátis (FFmpeg, faster-whisper, HyperFrames) e a marca do cliente: roteiro, corte de pausas, legenda, montagem, som no volume das redes e entrega organizada.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Loup Brasil"
+      },
+      "category": "productivity",
+      "source": "./plugins/video-loup"
     }
   ]
 }
