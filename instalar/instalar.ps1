@@ -151,7 +151,7 @@ $secConteudo = if ($todos -contains 'conteudo') { @"
 
 - Use a habilidade ``automacao-conteudo``. Ela chama as outras na ordem certa; a configuração (tipo de site, editorias, mapa da região, frentes e agendamentos) é da habilidade ``configurar-editorias``.
 - Arquivos em ``conteudo/``: ``linha-editorial.md``, ``mapa-da-regiao.md``, ``frentes.md``, ``frentes/``, ``radar/``, ``publicadas.md``, ``fontes-reprovadas.md`` e ``imagens-aprovadas.md``.
-- Comandos: ``começar``, ``mapa da região``, ``propor frentes``, ``montar frentes``, ``testar frente <nome>``, ``agendar frentes``, ``revisar frentes``.
+- Comandos: ``começar``, ``mapa da região``, ``propor frentes``, ``montar frentes``, ``testar frente <nome>``, ``agendar frentes``, ``revisar frentes``, ``validar matérias``, ``agendar validação``.
 - Primeira conversa: siga a etapa 1 de ``configurar-editorias``. Não pergunte o endereço: é o de cima.
 "@ } else { '' }
 $secVideo = if ($todos -contains 'video') { @"
