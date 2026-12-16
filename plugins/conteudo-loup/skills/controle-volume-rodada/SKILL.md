@@ -7,7 +7,7 @@ description: Use em toda rodada de conteúdo para decidir quantas matérias publ
 
 Decide **quantas** matérias saem por dia e **como** fechar a rodada. O que publicar: `pauta-trends-ganho-de-informacao`. Como publicar: `publicacao-checklist`.
 
-Leia a linha editorial (`linha-editorial.md`, na pasta do site): quantidade por dia, modo (rascunho ou publicar), assuntos e fontes. Se não existir, use primeiro `automacao-conteudo`.
+Leia a linha editorial (`conteudo/linha-editorial.md`): quantidade por dia, modo (rascunho ou publicar), assuntos e fontes. Se não existir, use primeiro `automacao-conteudo`.
 
 ## 1. Regra de volume
 
@@ -25,14 +25,14 @@ Leia a linha editorial (`linha-editorial.md`, na pasta do site): quantidade por 
 
 ## 3. Início da rodada
 
-1. Data pelo relógio do site. Quantas já saíram hoje (`publicadas.md` (na pasta do site) e o site).
+1. Data pelo relógio do site. Quantas já saíram hoje (`conteudo/publicadas.md` e o site).
 2. Vagas = limite do dia menos o que já saiu. Sem vaga, a rodada só anota pautas.
 3. Liste os fatos do dia ligados à linha editorial: é o checklist da rodada.
 
 ## 4. Fechamento
 
 - Cada fato tem matéria **ou** motivo de descarte (repetido, sem fonte, abaixo do portão, sem vaga).
-- Cada matéria ganha uma linha em `publicadas.md` (na pasta do site): data, título, palavra-chave, link, fontes.
+- Cada matéria ganha uma linha em `conteudo/publicadas.md`: data, título, palavra-chave, link, fontes.
 - Tabelas legíveis no celular; foto com crédito.
 
 ## 5. Dia fraco

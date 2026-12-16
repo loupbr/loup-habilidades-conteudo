@@ -5,7 +5,7 @@ description: Use para otimizar um post ou página em site WordPress que usa o pl
 
 # Otimização no LB SEO
 
-Use quando `plugins-do-site-deteccao` (ou a linha editorial, `linha-editorial.md`, na pasta do site) indicar o **LB SEO**. Com Yoast ou Rank Math, use `yoast-otimizacao-post` ou `rank-math-otimizacao-post`. Chaves `_yoast_*` ou `rank_math_*` que sobram na REST são resto de plugin antigo: não grave nelas. Não há "nota verde": a medida é a `seo.nota` do plugin mais o HTML público. Nonce, cache e compartilhamento: `wordpress-rest-navegador`.
+Use quando `plugins-do-site-deteccao` (ou a linha editorial, `conteudo/linha-editorial.md`) indicar o **LB SEO**. Com Yoast ou Rank Math, use `yoast-otimizacao-post` ou `rank-math-otimizacao-post`. Chaves `_yoast_*` ou `rank_math_*` que sobram na REST são resto de plugin antigo: não grave nelas. Não há "nota verde": a medida é a `seo.nota` do plugin mais o HTML público. Nonce, cache e compartilhamento: `wordpress-rest-navegador`.
 
 ## Gravação pela REST
 

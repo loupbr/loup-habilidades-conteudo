@@ -9,9 +9,9 @@ Fonte única das regras que valem para **todo** post. As outras habilidades cuid
 
 ## 0. Antes de tudo: linha editorial
 
-Leia `linha-editorial.md` (na pasta do site): tipo de site (portal de notícia ou site de empresa), categorias, autor, tom, fontes preferidas e proibidas, concorrentes que não podem ser citados, quantidade por dia e **modo** (rascunho ou publicar). Se o arquivo não existir, pare e use `automacao-conteudo` primeiro.
+Leia `conteudo/linha-editorial.md`: tipo de site (portal de notícia ou site de empresa), categorias, autor, tom, fontes preferidas e proibidas, concorrentes que não podem ser citados, quantidade por dia e **modo** (rascunho ou publicar). Se o arquivo não existir, pare e use `automacao-conteudo` primeiro.
 
-Leia também `publicadas.md` (na pasta do site): se o mesmo assunto saiu nos últimos 90 dias, não publique outro post igual (atualize o antigo ou escolha outro ângulo).
+Leia também `conteudo/publicadas.md`: se o mesmo assunto saiu nos últimos 90 dias, não publique outro post igual (atualize o antigo ou escolha outro ângulo).
 
 ## 1. Detectar os plugins
 
@@ -67,5 +67,5 @@ Sem `style=` dentro da tabela (o tema cuida do celular). Tabelas do mesmo tipo c
 
 1. **Releia pela REST** (`context=edit`): conteúdo, campos de SEO e de redes, destacada fora do corpo, tabelas no padrão, status certo (rascunho ou publicado).
 2. Publicado: limpe o cache e confira a página como visitante (título, imagem de compartilhamento certa).
-3. **Registre em `publicadas.md` (na pasta do site):** data, título, palavra-chave, link, fontes e origem das imagens.
+3. **Registre em `conteudo/publicadas.md`:** data, título, palavra-chave, link, fontes e origem das imagens.
 4. Diga ao cliente o que foi feito, com o link de cada post (ou do rascunho no painel) e o que ficou para ele revisar.

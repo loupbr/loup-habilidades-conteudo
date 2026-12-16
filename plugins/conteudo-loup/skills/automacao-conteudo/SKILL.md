@@ -11,7 +11,7 @@ Esta é a porta de entrada do pacote. Ela organiza o trabalho em três momentos 
 2. **Primeira matéria**: escrever uma matéria e salvar como RASCUNHO no site.
 3. **Rotina**: criar a tarefa agendada e, a cada rodada, seguir o roteiro da seção 4.
 
-Tudo roda na **aba Code** do aplicativo do Claude, com a pasta do site aberta. O instalador da Loup cria essa pasta (`LOUP-Conteudo/<site>`, dentro da pasta do usuário) com um `CLAUDE.md` que diz o endereço do site e do painel. Um site = uma pasta: os arquivos da automação ficam na raiz dela. O Chat comum não usa estas habilidades nem roda tarefas agendadas.
+Tudo roda na **aba Code** do aplicativo do Claude, com a pasta do site aberta. O instalador da Loup cria essa pasta (`LOUP/<site>`, dentro da pasta do usuário) com um `CLAUDE.md` que diz o endereço do site, o painel e onde fica cada coisa. Um site = uma pasta: os arquivos da automação de conteúdo ficam em `conteudo/`, a identidade visual em `marca/` e os vídeos em `video/`. O Chat comum não usa estas habilidades nem roda tarefas agendadas.
 
 ## Regras que nunca mudam
 
@@ -21,12 +21,12 @@ Tudo roda na **aba Code** do aplicativo do Claude, com a pasta do site aberta. O
 - **Não copiar** texto de outro site. Só citação curta, entre aspas, com link.
 - **Sempre rascunho** (mesmo no modo publicar) quando o assunto for: política e eleição, saúde e remédio, justiça ou crime com nome de pessoa, finanças e investimento, acidentes e mortes, menores de idade.
 - **Quantidade**: padrão 1 matéria por dia útil; no máximo 3 por dia. Conteúdo demais e parecido faz o Google deixar páginas fora do índice.
-- **Não repetir assunto** já publicado nos últimos 90 dias (ver `publicadas.md`).
+- **Não repetir assunto** já publicado nos últimos 90 dias (ver `conteudo/publicadas.md`).
 - Na dúvida, salva como rascunho e explica ao cliente o porquê.
 
 ## 1. Primeira vez: montar a linha editorial
 
-Confira se existe `linha-editorial.md` na pasta do site (a pasta de trabalho aberta). Se existir, leia e pule para a seção 2 ou 4. Se não existir:
+Confira se existe `conteudo/linha-editorial.md` na pasta do site (a pasta de trabalho aberta). Se existir, leia e pule para a seção 2 ou 4. Se não existir:
 
 1. Leia o endereço do site no `CLAUDE.md` da pasta. Só pergunte se não houver `CLAUDE.md` com o endereço (instalação feita sem o instalador da Loup).
 2. Leia o site sem login, com leveza (poucas páginas, sem pressa): a página inicial, as últimas matérias e as categorias. A lista pública costuma estar em `https://seusite.com.br/wp-json/wp/v2/categories?per_page=100` e `.../wp-json/wp/v2/posts?per_page=20`. Se a REST estiver fechada, leia o menu e as páginas de categoria.
@@ -35,9 +35,9 @@ Confira se existe `linha-editorial.md` na pasta do site (a pasta de trabalho abe
    - **Portal de notícia** (cobre o que acontece numa cidade, região ou tema): a pauta nasce do Google Trends e de fontes oficiais (`pauta-trends-ganho-de-informacao`).
    - **Site de empresa** (serviço, produto, B2B, profissional liberal): a pauta nasce das perguntas do cliente final e da palavra-chave com volume (`pesquisa-palavra-chave-duas-colunas`). O modelo de Trends de portal **não serve** para site de empresa.
 5. Pergunte ao cliente, em uma mensagem só, o que a leitura do site não respondeu: público, cidade ou região, tom, fontes que ele prefere, fontes proibidas, concorrentes que não podem ser citados, quantas matérias por dia (padrão 1) e o modo (rascunho para aprovar, que é o padrão, ou publicar direto nos temas não sensíveis).
-6. Grave `linha-editorial.md` (na pasta do site) com o modelo abaixo e mostre ao cliente para ele conferir.
-7. Crie `publicadas.md` na pasta do site (vazio, só com o cabeçalho) e, se o site já tem matérias, registre as últimas 20 (título e link) para o controle de repetição.
-   Com o tempo, a pasta ganha mais dois arquivos de apoio: `fontes-reprovadas.md` (fontes que falharam e por quê, ver `fonte-primaria-dados-abertos-br`) e `imagens-aprovadas.md` (imagens com licença já conferida, ver `imagem-licenca-verificada`).
+6. Grave `conteudo/linha-editorial.md` com o modelo abaixo e mostre ao cliente para ele conferir.
+7. Crie `conteudo/publicadas.md` (vazio, só com o cabeçalho) e, se o site já tem matérias, registre as últimas 20 (título e link) para o controle de repetição.
+   Com o tempo, `conteudo/` ganha mais dois arquivos de apoio: `fontes-reprovadas.md` (fontes que falharam e por quê, ver `fonte-primaria-dados-abertos-br`) e `imagens-aprovadas.md` (imagens com licença já conferida, ver `imagem-licenca-verificada`).
 8. Proponha **5 pautas** (com a habilidade de pauta do tipo de site), cada uma com: título provisório, pergunta que a matéria responde, fonte principal e por que traz informação nova. Não publique nada.
 
 ### Modelo da linha editorial
@@ -85,14 +85,14 @@ Para entrar no painel: abra o navegador do Claude em `https://seusite.com.br/wp-
 Só depois de o cliente aprovar o primeiro rascunho. Crie a tarefa pelo recurso de tarefas agendadas do Claude (aba Code, em Agendadas; ou a ferramenta de agendamento, se estiver disponível), com:
 
 - **Quando**: o que o cliente pediu; padrão de segunda a sexta às 7h.
-- **Pasta**: a mesma pasta do site (`LOUP-Conteudo/<site>`).
-- **Texto da tarefa**: "Use a habilidade automacao-conteudo e faça a rodada de hoje seguindo a linha editorial em linha-editorial.md: uma matéria (ou a quantidade da linha editorial), em rascunho salvo o que a linha editorial permitir, com fonte citada e imagem com licença. No fim, registre em publicadas.md e me diga o que foi feito."
+- **Pasta**: a mesma pasta do site (`LOUP/<site>`).
+- **Texto da tarefa**: "Use a habilidade automacao-conteudo e faça a rodada de hoje seguindo a linha editorial em conteudo/linha-editorial.md: uma matéria (ou a quantidade da linha editorial), em rascunho salvo o que a linha editorial permitir, com fonte citada e imagem com licença. No fim, registre em conteudo/publicadas.md e me diga o que foi feito."
 
 Avise o cliente: o computador precisa estar ligado e o Claude aberto no horário; a sessão do painel no navegador do Claude precisa continuar ativa (se cair, a rodada para e pede para ele entrar de novo); ele pausa ou muda o horário em Agendadas.
 
 ## 4. Roteiro de uma rodada
 
-1. **Ler** `linha-editorial.md` e `publicadas.md`. Contar quantas matérias já saíram hoje: chegou na quantidade do dia, encerra com o relatório.
+1. **Ler** `conteudo/linha-editorial.md` e `conteudo/publicadas.md`. Contar quantas matérias já saíram hoje: chegou na quantidade do dia, encerra com o relatório.
 2. **Pauta**: `pauta-trends-ganho-de-informacao` (portal de notícia) ou `pesquisa-palavra-chave-duas-colunas` (site de empresa). Lista curta de candidatas dentro dos assuntos da linha editorial.
 3. **Portão**: `controle-volume-rodada`. Descarta o repetido (90 dias), o que não traz informação nova e o que está fora da linha editorial. Nenhuma candidata passou? Encerra sem escrever e diz por quê. Isso é um resultado bom, não uma falha.
 4. **Apuração**: `fonte-primaria-dados-abertos-br` e as fontes preferidas da linha editorial. Guarda os links usados. Sem fonte confiável, volta ao passo 2 ou encerra.
@@ -101,7 +101,7 @@ Avise o cliente: o computador precisa estar ligado e o Claude aberto no horário
 7. **SEO**: a habilidade do plugin da linha editorial (`lb-seo-otimizacao-post`, `yoast-otimizacao-post` ou `rank-math-otimizacao-post`).
 8. **Conferência**: `publicacao-checklist`.
 9. **Salvar no site**: `wordpress-rest-navegador`, em rascunho (ou publicado, se a linha editorial permitir e o tema não for sensível).
-10. **Registrar** a linha em `publicadas.md`.
+10. **Registrar** a linha em `conteudo/publicadas.md`.
 11. **Relatório** ao cliente, curto: o que saiu (título, situação, link), as fontes, o que foi descartado e por quê, e o que ele precisa fazer (revisar rascunho, entrar de novo no painel etc.).
 
 ## Quando parar e avisar
