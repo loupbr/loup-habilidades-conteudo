@@ -109,7 +109,7 @@ Site de versão antiga, com uma tarefa geral ("faça a rodada de hoje"): continu
 7. **SEO**: a habilidade do plugin da linha editorial (`lb-seo-otimizacao-post`, `yoast-otimizacao-post` ou `rank-math-otimizacao-post`).
 8. **Conferência**: `publicacao-checklist`.
 9. **Salvar no site**: `wordpress-rest-navegador`, em rascunho (ou publicado, se a linha editorial permitir e o tema não for sensível).
-10. **Registrar** a linha em `conteudo/publicadas.md` (com a frente). Se a rodada é de uma frente, atualize o radar dela: o que foi feito, o que ficou "a verificar" e os descartes com o motivo.
+10. **Registrar** a linha em `conteudo/publicadas.md` (com a frente). Se a linha editorial tem "Sessão longa até" e faltam 10 dias ou menos, ponha no relatório: "entre de novo no painel marcando Lembrar-me para renovar o login por 60 dias". Se a rodada é de uma frente, atualize o radar dela: o que foi feito, o que ficou "a verificar" e os descartes com o motivo.
 11. **Relatório** ao cliente, curto: o que saiu (título, situação, link), as fontes, o que foi descartado e por quê, e o que ele precisa fazer (revisar rascunho, entrar de novo no painel etc.).
 
 ## Quando parar e avisar

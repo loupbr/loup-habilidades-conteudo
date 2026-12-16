@@ -31,7 +31,7 @@ Mostre esta lista ao cliente na primeira conversa. Ao fim de cada etapa, diga qu
 | 3 | `mapa da região` | Mapa do estado e da cidade (só portal regional e empresa local). |
 | 4 | `propor frentes` | Tabela de frentes com foco, fontes, horário e quantidade. O cliente aprova, corta ou muda. |
 | 5 | `montar frentes` | Escreve o arquivo e o radar de cada frente aprovada. |
-| 5a | `preparar o computador` | Chrome do cliente no perfil da empresa, contas logadas com "Lembrar-me", permissões da pasta e computador acordado (`automacao-conteudo/computador-e-chrome.md`). Uma vez só. |
+| 5a | `preparar o computador` | Chrome do cliente no perfil da empresa, contas logadas com "Lembrar-me", sessão longa do painel (60 dias, LB Núcleo), permissões da pasta e computador acordado (`automacao-conteudo/computador-e-chrome.md`). Uma vez só. |
 | 6 | `testar frente <nome>` | Uma rodada de verdade, em rascunho, para o cliente conferir. |
 | 7 | `agendar frentes` | Cria um agendamento por frente testada e aprovada. |
 | 8 | `revisar frentes` | Depois de 2 semanas: corta rodada vazia, ajusta horário, propõe frente nova. |
