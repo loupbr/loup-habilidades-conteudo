@@ -5,11 +5,12 @@ description: Entrada da automação de conteúdo da Loup. Use quando o cliente e
 
 # Automação de conteúdo (entrada)
 
-Esta é a porta de entrada do pacote. Ela organiza o trabalho em três momentos e chama as outras habilidades na ordem certa.
+Esta é a porta de entrada do pacote. Ela organiza o trabalho em quatro momentos e chama as outras habilidades na ordem certa.
 
 1. **Configuração**: ler o tipo de site, as editorias e a região, fazer as perguntas, propor as **frentes** (editorias com horário próprio), testar e agendar. Quem conduz é a habilidade `configurar-editorias`, numa sequência de comandos (`começar`, `mapa da região`, `propor frentes`, `montar frentes`, `testar frente <nome>`, `agendar frentes`, `revisar frentes`).
 2. **Matéria avulsa**: o cliente pede uma matéria; ela sai em RASCUNHO (seção 2).
 3. **Rotina**: cada agendamento roda uma frente seguindo o roteiro da seção 4.
+4. **Validação**: uma tarefa agendada própria confere as matérias publicadas nas últimas 48 horas, de qualquer origem, e corrige direto no site o que estiver errado. Quem conduz é a habilidade `validar-materias` (comandos `validar matérias` e `agendar validação`).
 
 Tudo roda na **aba Code** do aplicativo do Claude, com a pasta do site aberta. O instalador da Loup cria essa pasta (`LOUP/<site>`, dentro da pasta do usuário) com um `CLAUDE.md` que diz o endereço do site, o painel e onde fica cada coisa. Um site = uma pasta: os arquivos da automação de conteúdo ficam em `conteudo/`, a identidade visual em `marca/` e os vídeos em `video/`. O Chat comum não usa estas habilidades nem roda tarefas agendadas.
 

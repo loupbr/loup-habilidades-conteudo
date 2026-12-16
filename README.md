@@ -91,6 +91,8 @@ A automação é dividida em **frentes**: cada frente é uma editoria do site co
 | `testar frente <nome>` | Faz uma rodada de verdade, em rascunho, para você conferir. |
 | `agendar frentes` | Cria um agendamento por frente aprovada. |
 | `revisar frentes` | Depois de 2 semanas: corta horário vazio, ajusta e sugere frente nova. |
+| `validar matérias` | Confere as matérias publicadas nas últimas 48 horas (fatos e números nas fontes, links, SEO, crédito da imagem) e corrige direto no site. Assunto sensível publicado volta para rascunho, com aviso. Tudo fica em `conteudo/validacao.md`. |
+| `agendar validação` | Cria a tarefa diária de validação (duas vezes por dia). |
 
 Quando o Claude abrir o painel do site no navegador dele, **você mesmo** digita usuário e senha. Nunca mande senha pela conversa. Os agendamentos só rodam com o computador ligado e o Claude aberto.
 
@@ -111,6 +113,7 @@ Com o plugin de redes no site (LB Social), escreva `redes sociais` para ver a si
 | `automacao-conteudo` | Entrada do conteúdo: matéria avulsa e roteiro de cada rodada (geral ou de uma frente) |
 | `configurar-editorias` | A sequência de configuração: tipo de site, editorias, mapa da região, frentes, preparo do computador, teste, agendamentos e revisão |
 | `redes-do-site` | Cria, liga e valida as redes sociais do site, uma por vez, pelo Chrome |
+| `validar-materias` | Segunda leitura das matérias publicadas nas últimas 48 horas, de qualquer origem: confere e corrige sozinha no site |
 | `pauta-trends-ganho-de-informacao` | Pauta de portal de notícia a partir do Google Trends, com ângulo local e ganho de informação |
 | `pesquisa-palavra-chave-duas-colunas` | Pauta de site de empresa pela palavra-chave com volume e tendência |
 | `controle-volume-rodada` | Portão de qualidade, sem repetir assunto, e relatório da rodada |
@@ -129,7 +132,8 @@ Com o plugin de redes no site (LB Social), escreva `redes sociais` para ver a si
 
 - Sem fonte confiável, não escreve. Sem licença, não usa imagem nem música. Nunca imagem gerada por IA de pessoa real.
 - Logo nunca é redesenhado nem gerado por IA.
-- Política, eleição, saúde, justiça, finanças, acidentes e menores de idade: sempre rascunho.
+- Política, eleição, saúde, justiça, finanças, acidentes e menores de idade: sempre rascunho. Se uma dessas aparecer publicada, a validação devolve para rascunho e avisa.
+- A validação corrige o que é erro (fato, número, link, SEO, crédito), sempre com fonte, e registra o antes e o depois. Não despublica nem apaga matéria.
 - Padrão de 1 matéria por dia útil, no máximo 3 por dia.
 - Nada vai para o público sem o seu ok.
 

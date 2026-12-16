@@ -168,6 +168,8 @@ Crie **um agendamento por frente testada**, pelo recurso de tarefas agendadas do
 - **Quando**: o horário da tabela.
 - **Texto**: "Use a habilidade automacao-conteudo e faça a rodada da frente <frente>: leia conteudo/frentes/<frente>.md e conteudo/radar/<frente>.md e siga os passos. Respeite a quantidade do dia somando todas as frentes (conteudo/publicadas.md). No fim, atualize o radar e o registro e me diga o que foi feito."
 
+Crie também a **validação** quando alguma frente (ou a automação na nuvem) publica direto, sem rascunho: uma tarefa da habilidade `validar-materias`, seção 6, que confere as publicadas das últimas 48 horas e corrige sozinha.
+
 Crie também, se o cliente quiser:
 - **Revisão semanal** (segunda cedo, 20 minutos antes da primeira frente): use esta habilidade, etapa 8, só para ler o resultado da semana e avisar. Ela não muda nada sem o ok do cliente.
 
