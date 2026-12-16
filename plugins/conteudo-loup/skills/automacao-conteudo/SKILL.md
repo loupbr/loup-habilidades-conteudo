@@ -11,7 +11,7 @@ Esta é a porta de entrada do pacote. Ela organiza o trabalho em três momentos 
 2. **Primeira matéria**: escrever uma matéria e salvar como RASCUNHO no site.
 3. **Rotina**: criar a tarefa agendada e, a cada rodada, seguir o roteiro da seção 4.
 
-Tudo roda na **aba Code** do aplicativo do Claude, com a pasta de trabalho `LOUP-Conteudo` aberta. O Chat comum não usa estas habilidades nem roda tarefas agendadas.
+Tudo roda na **aba Code** do aplicativo do Claude, com a pasta do site aberta. O instalador da Loup cria essa pasta (`LOUP-Conteudo/<site>`, dentro da pasta do usuário) com um `CLAUDE.md` que diz o endereço do site e do painel. Um site = uma pasta: os arquivos da automação ficam na raiz dela. O Chat comum não usa estas habilidades nem roda tarefas agendadas.
 
 ## Regras que nunca mudam
 
@@ -26,17 +26,17 @@ Tudo roda na **aba Code** do aplicativo do Claude, com a pasta de trabalho `LOUP
 
 ## 1. Primeira vez: montar a linha editorial
 
-Confira se existe `LOUP-Conteudo/linha-editorial.md` (na pasta de trabalho aberta). Se existir, leia e pule para a seção 2 ou 4. Se não existir:
+Confira se existe `linha-editorial.md` na pasta do site (a pasta de trabalho aberta). Se existir, leia e pule para a seção 2 ou 4. Se não existir:
 
-1. Pergunte o endereço do site, se ainda não foi dito.
+1. Leia o endereço do site no `CLAUDE.md` da pasta. Só pergunte se não houver `CLAUDE.md` com o endereço (instalação feita sem o instalador da Loup).
 2. Leia o site sem login, com leveza (poucas páginas, sem pressa): a página inicial, as últimas matérias e as categorias. A lista pública costuma estar em `https://seusite.com.br/wp-json/wp/v2/categories?per_page=100` e `.../wp-json/wp/v2/posts?per_page=20`. Se a REST estiver fechada, leia o menu e as páginas de categoria.
 3. Descubra o plugin de SEO e os de redes com a habilidade `plugins-do-site-deteccao`.
 4. Classifique o **tipo de site**:
    - **Portal de notícia** (cobre o que acontece numa cidade, região ou tema): a pauta nasce do Google Trends e de fontes oficiais (`pauta-trends-ganho-de-informacao`).
    - **Site de empresa** (serviço, produto, B2B, profissional liberal): a pauta nasce das perguntas do cliente final e da palavra-chave com volume (`pesquisa-palavra-chave-duas-colunas`). O modelo de Trends de portal **não serve** para site de empresa.
 5. Pergunte ao cliente, em uma mensagem só, o que a leitura do site não respondeu: público, cidade ou região, tom, fontes que ele prefere, fontes proibidas, concorrentes que não podem ser citados, quantas matérias por dia (padrão 1) e o modo (rascunho para aprovar, que é o padrão, ou publicar direto nos temas não sensíveis).
-6. Grave `LOUP-Conteudo/linha-editorial.md` com o modelo abaixo e mostre ao cliente para ele conferir.
-7. Crie `LOUP-Conteudo/publicadas.md` (vazio, só com o cabeçalho) e, se o site já tem matérias, registre as últimas 20 (título e link) para o controle de repetição.
+6. Grave `linha-editorial.md` (na pasta do site) com o modelo abaixo e mostre ao cliente para ele conferir.
+7. Crie `publicadas.md` na pasta do site (vazio, só com o cabeçalho) e, se o site já tem matérias, registre as últimas 20 (título e link) para o controle de repetição.
    Com o tempo, a pasta ganha mais dois arquivos de apoio: `fontes-reprovadas.md` (fontes que falharam e por quê, ver `fonte-primaria-dados-abertos-br`) e `imagens-aprovadas.md` (imagens com licença já conferida, ver `imagem-licenca-verificada`).
 8. Proponha **5 pautas** (com a habilidade de pauta do tipo de site), cada uma com: título provisório, pergunta que a matéria responde, fonte principal e por que traz informação nova. Não publique nada.
 
@@ -85,7 +85,7 @@ Para entrar no painel: abra o navegador do Claude em `https://seusite.com.br/wp-
 Só depois de o cliente aprovar o primeiro rascunho. Crie a tarefa pelo recurso de tarefas agendadas do Claude (aba Code, em Agendadas; ou a ferramenta de agendamento, se estiver disponível), com:
 
 - **Quando**: o que o cliente pediu; padrão de segunda a sexta às 7h.
-- **Pasta**: a mesma `LOUP-Conteudo`.
+- **Pasta**: a mesma pasta do site (`LOUP-Conteudo/<site>`).
 - **Texto da tarefa**: "Use a habilidade automacao-conteudo e faça a rodada de hoje seguindo a linha editorial em linha-editorial.md: uma matéria (ou a quantidade da linha editorial), em rascunho salvo o que a linha editorial permitir, com fonte citada e imagem com licença. No fim, registre em publicadas.md e me diga o que foi feito."
 
 Avise o cliente: o computador precisa estar ligado e o Claude aberto no horário; a sessão do painel no navegador do Claude precisa continuar ativa (se cair, a rodada para e pede para ele entrar de novo); ele pausa ou muda o horário em Agendadas.

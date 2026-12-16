@@ -5,7 +5,7 @@ description: Use para levar um post WordPress com Yoast SEO a SEO e Legibilidade
 
 # Otimização com Yoast SEO
 
-Use em site WordPress com **Yoast** (confirmado por `plugins-do-site-deteccao` ou anotado na linha editorial, `LOUP-Conteudo/linha-editorial.md`). Se o site usa Rank Math ou LB SEO, a habilidade é outra (`rank-math-otimizacao-post`, `lb-seo-otimizacao-post`): os plugins pontuam coisas diferentes. Nonce, cache, rascunho, mídia e validação de compartilhamento estão em `wordpress-rest-navegador`.
+Use em site WordPress com **Yoast** (confirmado por `plugins-do-site-deteccao` ou anotado na linha editorial, `linha-editorial.md`, na pasta do site). Se o site usa Rank Math ou LB SEO, a habilidade é outra (`rank-math-otimizacao-post`, `lb-seo-otimizacao-post`): os plugins pontuam coisas diferentes. Nonce, cache, rascunho, mídia e validação de compartilhamento estão em `wordpress-rest-navegador`.
 
 ## 1. O alvo é verde, não 100
 

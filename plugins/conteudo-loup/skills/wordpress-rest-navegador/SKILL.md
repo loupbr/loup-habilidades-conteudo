@@ -14,7 +14,7 @@ Outras habilidades:
 
 ## 0. Login: o cliente entra, a habilidade nunca vê a senha
 
-1. Leia o endereço do site em `LOUP-Conteudo/linha-editorial.md` e abra `https://seusite.com.br/wp-admin/` numa aba nova do navegador embutido.
+1. Leia o endereço do site em `linha-editorial.md` (na pasta do site) e abra `https://seusite.com.br/wp-admin/` numa aba nova do navegador embutido.
 2. Se aparecer a tela de login, **pare e peça ao cliente que digite ele mesmo usuário e senha** no navegador (e o código de dois fatores, se houver). Diga em uma frase: "Entre no painel do seu site nesta aba; eu não vejo nem guardo a senha."
 3. **Nunca** peça, aceite, repita ou guarde senha, senha de aplicação, token ou chave colados na conversa. Se o cliente colar uma, diga que não vai usar, peça que a apague do chat e troque essa senha no painel.
 4. Se o painel não estiver em `/wp-admin/` (endereço de login personalizado), pergunte ao cliente qual é e anote na linha editorial.
@@ -166,6 +166,6 @@ Confira no mesmo HTML a categoria principal e o `rel` dos links externos. O What
 - `status` e `author` conferidos **pela REST**, não pela tela.
 - Purga feita (se publicou) ou o pedido de purga passado ao cliente.
 - Validação de compartilhamento aprovada.
-- Linha nova em `LOUP-Conteudo/publicadas.md` (data, título, palavra-chave, link, fontes).
+- Linha nova em `publicadas.md` (na pasta do site) (data, título, palavra-chave, link, fontes).
 - Feche a aba que você criou. Não peça ao cliente para sair do painel; a sessão é dele.
 - Se a ponte com o navegador cair, tente de novo uma vez: costuma voltar sozinha em segundos.

@@ -7,7 +7,7 @@ description: Use para escolher a pauta do dia a partir do Google Trends e do rad
 
 Esta habilidade decide **o que publicar e o que descartar**. Vale para portal de notícia (principalmente regional) e para blog de site de empresa que quer aproveitar o que está em alta.
 
-Antes de tudo, leia a linha editorial do site (`LOUP-Conteudo/linha-editorial.md`): assuntos, público, cidade ou região, tipo de site, categorias, fontes preferidas e proibidas. Se ela não existir, use primeiro a habilidade `automacao-conteudo`. Leia também `LOUP-Conteudo/publicadas.md` para não repetir assunto dos últimos 90 dias.
+Antes de tudo, leia a linha editorial do site (`linha-editorial.md`, na pasta do site): assuntos, público, cidade ou região, tipo de site, categorias, fontes preferidas e proibidas. Se ela não existir, use primeiro a habilidade `automacao-conteudo`. Leia também `publicadas.md` (na pasta do site) para não repetir assunto dos últimos 90 dias.
 
 Outras habilidades deste pacote:
 - pergunta, leitor e três camadas (leigo, intermediário, especialista): `materia-com-pergunta`;
@@ -111,7 +111,7 @@ Cuidados com saúde e morte (esses assuntos **sempre saem como rascunho**, para 
 ## 4. Deduplicação (obrigatória)
 
 1. **Data pelo relógio do site, não do computador.** Ambientes em UTC já estão "amanhã" à noite no Brasil. Confira com `new Date()` numa aba do painel do WordPress.
-2. **Confira `LOUP-Conteudo/publicadas.md`** e busque no acervo: `/wp-json/wp/v2/posts?search=<termo>&per_page=5&orderby=date&order=desc`.
+2. **Confira `publicadas.md` (na pasta do site)** e busque no acervo: `/wp-json/wp/v2/posts?search=<termo>&per_page=5&orderby=date&order=desc`.
    - Post dos últimos 7 dias sobre o mesmo fato → descarta. Assunto já tratado nos últimos 90 dias → só com fato novo.
    - Post relacionado com outro ângulo → vira link interno.
    - **Faça as duas buscas: slug exato (`?slug=`) e busca de texto ampla.** Nenhuma sozinha pega tudo.
@@ -159,7 +159,7 @@ O tema do site costuma mostrar a **categoria principal** como chapéu. Sem ela, 
 
 ## 8. Registro de cada rodada
 
-Ao final, registre (no relatório da conversa e, para cada post, uma linha em `LOUP-Conteudo/publicadas.md`):
+Ao final, registre (no relatório da conversa e, para cada post, uma linha em `publicadas.md`, na pasta do site):
 - publicados: título, link, palavra-chave, pontos do portão, ângulo próprio, categoria principal e fontes;
 - nas derivadas: o gancho com a fonte, a cascata de perguntas e a base de cada uma;
 - os 3 assuntos do radar e se o RSS veio preso;

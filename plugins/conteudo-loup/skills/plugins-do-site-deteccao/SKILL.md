@@ -13,7 +13,7 @@ Habilidades de cada ramo:
 - Rank Math: `rank-math-otimizacao-post`;
 - operar pela REST: `wordpress-rest-navegador`.
 
-Detecte em toda rodada, mesmo que a linha editorial (`LOUP-Conteudo/linha-editorial.md`) já diga qual é o plugin: vale o que o site mostra hoje.
+Detecte em toda rodada, mesmo que a linha editorial (`linha-editorial.md`, na pasta do site) já diga qual é o plugin: vale o que o site mostra hoje.
 
 ## 1. Detectar (na aba do painel, com nonce)
 

@@ -4,7 +4,25 @@ Pacote de habilidades para o **Claude Code** (aba Code do aplicativo do Claude) 
 
 Feito pela [Loup Brasil](https://loupbr.com) para os sites dos seus clientes.
 
-## Instalar
+## Instalar com um comando (já ligado ao seu site)
+
+O instalador põe o que falta (Git no Windows, Claude Code), instala o pacote e cria a pasta do site (`LOUP-Conteudo/<site>`, na sua pasta de usuário) com um `CLAUDE.md` que já diz o endereço do site. Pode rodar de novo: só instala o que falta e atualiza o pacote. Não pede senha.
+
+Windows (PowerShell), trocando `seusite.com.br` pelo seu site:
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/loupbr/loup-habilidades-conteudo/main/instalar/instalar.ps1))) -Site seusite.com.br
+```
+
+Mac (Terminal):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/loupbr/loup-habilidades-conteudo/main/instalar/instalar.sh | bash -s -- seusite.com.br
+```
+
+No fim, abra o aplicativo do Claude, clique em **Code**, escolha a pasta que o instalador mostrou e escreva `começar`.
+
+## Instalar à mão
 
 Precisa do Claude Code instalado (no Windows, também do Git). No Terminal (Mac) ou no PowerShell (Windows):
 
@@ -24,13 +42,13 @@ claude plugin marketplace update loup-habilidades-conteudo
 
 ## Usar
 
-1. Crie uma pasta `LOUP-Conteudo` e abra essa pasta na aba **Code** do aplicativo do Claude.
+1. Crie uma pasta para o site (por exemplo `LOUP-Conteudo/seusite.com.br`) e abra essa pasta na aba **Code** do aplicativo do Claude. Com o instalador, ela já vem pronta.
 2. Peça: "Use as habilidades da Loup para montar a linha editorial do site seusite.com.br e me mostre 5 pautas. Não publique nada ainda."
 3. Quando o Claude abrir o painel do site no navegador dele, **você mesmo** digita usuário e senha. Nunca mande senha pela conversa.
 4. Aprovou uma pauta? Peça a primeira matéria em rascunho e confira no painel.
 5. Gostou? Peça a tarefa agendada (por exemplo, de segunda a sexta às 7h).
 
-A linha editorial e o registro das matérias ficam só no seu computador, na pasta `LOUP-Conteudo`.
+A linha editorial e o registro das matérias ficam só no seu computador, na pasta do site.
 
 ## O que vem no pacote
 

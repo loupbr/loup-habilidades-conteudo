@@ -7,7 +7,7 @@ description: Use quando a matéria ou o post precisar de número, data, nome ou 
 
 Use quando um texto precisar de número, data, nome ou citação que venha de origem oficial, e não de resumo de terceiro.
 
-Antes de começar, leia a linha editorial (`LOUP-Conteudo/linha-editorial.md`): ela diz a cidade ou região do site, as fontes preferidas e as fontes proibidas. Se o arquivo não existir, use primeiro a habilidade `automacao-conteudo`.
+Antes de começar, leia a linha editorial (`linha-editorial.md`, na pasta do site): ela diz a cidade ou região do site, as fontes preferidas e as fontes proibidas. Se o arquivo não existir, use primeiro a habilidade `automacao-conteudo`.
 
 ## 1. A regra dura
 
@@ -129,7 +129,7 @@ No período eleitoral, várias páginas de órgão voltam "Conteúdo Restrito". 
 
 ## 4. Registre o que reprovou
 
-Mantenha, em `LOUP-Conteudo/fontes-reprovadas.md`, uma lista de **fontes testadas e reprovadas, com o motivo** (403, 404, captcha, host errado, dado só por UF, série parada) **e de qual ambiente** (terminal, navegador, servidor). A mesma fonte pode abrir num e fechar no outro. Anote também hosts e nomes que parecem certos e não são. Essa lista vale tanto quanto o catálogo: evita repetir a mesma tentativa perdida.
+Mantenha, em `fontes-reprovadas.md` (na pasta do site), uma lista de **fontes testadas e reprovadas, com o motivo** (403, 404, captcha, host errado, dado só por UF, série parada) **e de qual ambiente** (terminal, navegador, servidor). A mesma fonte pode abrir num e fechar no outro. Anote também hosts e nomes que parecem certos e não são. Essa lista vale tanto quanto o catálogo: evita repetir a mesma tentativa perdida.
 
 ## 5. O achado costuma ser o recorte, não o total
 
@@ -145,4 +145,4 @@ O zero é dado ("nenhum caso na região em N períodos", com a janela dita); a p
 - **Percentual de um recorte não é o do todo.** Percentual calculado pelo site é dito como tal.
 - **Dado parcial é dito como parcial** (ex.: resultado eleitoral com % de seções apuradas e hora).
 - **Dado pessoal identificável nunca entra.** Só agregados. Resposta com CPF, título de eleitor ou e-mail: descarte o campo antes de gravar.
-- Anote as fontes usadas na linha da matéria em `LOUP-Conteudo/publicadas.md`.
+- Anote as fontes usadas na linha da matéria em `publicadas.md` (na pasta do site).
