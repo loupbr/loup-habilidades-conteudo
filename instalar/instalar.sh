@@ -142,9 +142,11 @@ EOF
 
 ## Regras que valem em tudo
 
-- Senha: o próprio cliente digita usuário e senha do painel no navegador do Claude. Nunca peça, nunca aceite e nunca grave senha, token ou chave nesta pasta nem na conversa.
+- Navegador: o Chrome do cliente, no perfil da empresa (extensão Claude in Chrome). Lá estão logados o painel do site, o Gmail, o Google Analytics e o Trends. Preparo: comando `preparar o computador`.
+- Senha: o próprio cliente digita usuário e senha no Chrome, marcando "Lembrar-me". Nunca peça, nunca aceite e nunca grave senha, token ou chave nesta pasta nem na conversa.
 - Nada sai para o público sem o ok do cliente: matéria em rascunho e vídeo entregue em `04-final` para ele conferir.
-- Na dúvida, pare e pergunte.
+- Rodada agendada não pergunta nada: na dúvida, salva em rascunho, registra a decisão e explica no relatório. Perguntas só na configuração.
+- Conta deslogada ou Chrome fechado: não tente entrar; encerre e diga no relatório o que o cliente precisa fazer.
 EOF
   tem_t conteudo && cat <<'EOF'
 
@@ -171,12 +173,38 @@ Travou? Abra um chamado no Portal do Cliente da Loup, com print da tela.
 EOF
 } > "$PASTA/CLAUDE.md"
 [ -f "$PASTA/NOTAS.md" ] || printf '# Notas\n\nEscreva aqui o que o Claude deve lembrar sobre este site.\n' > "$PASTA/NOTAS.md"
+# Permissões da pasta: só o que a automação usa, para as tarefas agendadas não pararem pedindo "permitir".
+# Nunca sobrescreve um arquivo que já existe (pode ter regras do cliente).
+if [ ! -f "$PASTA/.claude/settings.json" ]; then
+  mkdir -p "$PASTA/.claude"
+  cat > "$PASTA/.claude/settings.json" <<'EOF'
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude-in-chrome__*",
+      "WebFetch",
+      "WebSearch",
+      "Edit(*)",
+      "Bash(node *)",
+      "Bash(npx *)",
+      "Bash(ffmpeg *)",
+      "Bash(ffprobe *)",
+      "Bash(uv *)"
+    ]
+  }
+}
+EOF
+  ok "permissões da pasta gravadas (.claude/settings.json)"
+else
+  ok ".claude/settings.json já existia: mantido como está"
+fi
 ok "pasta pronta: $PASTA"
 
 printf '\n\033[32mPRONTO. Agora:\033[0m\n'
 echo "  1. Abra o aplicativo do Claude e clique em Code (no alto)."
 echo "  2. Escolha a pasta: $PASTA"
-tem_t conteudo && echo "  3. Para o conteúdo, escreva: começar"
+echo "     Se o Claude perguntar se você confia nesta pasta, responda que sim."
+tem_t conteudo && echo "  3. Para o conteúdo, escreva: começar (e, antes de agendar, preparar o computador)"
 tem_t video && echo "  $(tem_t conteudo && echo 4 || echo 3). Para um vídeo, escreva: novo vídeo (e mande o áudio ou o vídeo gravado)"
 echo
 open "$PASTA" >/dev/null 2>&1 || true

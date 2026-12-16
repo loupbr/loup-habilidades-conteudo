@@ -66,6 +66,17 @@ claude plugin list
 
 Para o vídeo, também: FFmpeg, Node.js, uv e `npx -y hyperframes@latest skills`. Para atualizar depois: `claude plugin marketplace update loup-habilidades-conteudo`.
 
+## Antes de agendar: preparar o computador
+
+A automação só é automática se ninguém precisar clicar em "permitir" nem entrar de novo nas contas. Escreva `preparar o computador` na pasta do site, e o Claude guia:
+
+- **Chrome do cliente**, num perfil só da empresa, com a extensão Claude in Chrome. Lá ficam logados o painel do site (com "Lembrar-me"), o Gmail, o Google Analytics, o Search Console e o Trends. No aplicativo do Claude, `/chrome` com o Chrome como padrão.
+- **Contas que não deslogam**: o Chrome não apaga os dados dos sites ao fechar, sem janela anônima, uma conta Google por perfil.
+- **Permissões**: o instalador grava `.claude/settings.json` na pasta do site, só com o que a automação usa. Cada tarefa agendada roda no modo **Automático** e passa por um "Executar agora" antes de valer.
+- **Computador acordado** nos horários da automação.
+
+As rodadas agendadas não fazem perguntas: na dúvida, salvam em rascunho e explicam no relatório.
+
 ## Usar: conteúdo
 
 A automação é dividida em **frentes**: cada frente é uma editoria do site com foco, fontes e horário próprios (ex.: política da cidade, educação e concursos, guia de compra de uma categoria da loja). A configuração é uma sequência de comandos, escritos na aba **Code** com a pasta do site aberta:
@@ -82,9 +93,13 @@ A automação é dividida em **frentes**: cada frente é uma editoria do site co
 
 Quando o Claude abrir o painel do site no navegador dele, **você mesmo** digita usuário e senha. Nunca mande senha pela conversa. Os agendamentos só rodam com o computador ligado e o Claude aberto.
 
+## Usar: redes sociais
+
+Com o plugin de redes no site (LB Social), escreva `redes sociais` para ver a situação de cada rede e `conectar <rede>` para ligar uma de cada vez (Facebook e Instagram, Threads, Bluesky, Telegram, X, LinkedIn, Pinterest, Mastodon, Google Meu Negócio, Buffer). O Claude abre cada passo no seu Chrome; senhas e chaves você mesmo digita no campo do plugin. No fim, o teste de conexão confirma, e `conteudo/redes.md` guarda a situação.
+
 ## Usar: vídeo
 
-1. Coloque a identidade visual em `marca/` (no Portal do Cliente da Loup, em Identidade visual). Na primeira vez, o Claude monta o `marca.json` e pede o seu ok.
+1. Baixe o zip da identidade no Portal do Cliente da Loup (item Vídeos › "Baixar a identidade", ou Identidade visual › Baixar tudo) e coloque o `.zip` na pasta `marca/` do site. Escreva: "monte a marca com os arquivos em marca/ e faça o primeiro vídeo com ela". O Claude descompacta, monta o `marca.json` e pede o seu ok.
 2. Escreva `novo vídeo` e diga o assunto e para onde vai (Reels, YouTube...). Se quiser, ele escreve o roteiro e o teleprompter.
 3. Mande a gravação. O Claude tira as pausas, transcreve, monta com a sua marca, renderiza e entrega em `04-final`.
 
@@ -93,7 +108,8 @@ Quando o Claude abrir o painel do site no navegador dele, **você mesmo** digita
 | Habilidade | Para quê |
 |---|---|
 | `automacao-conteudo` | Entrada do conteúdo: matéria avulsa e roteiro de cada rodada (geral ou de uma frente) |
-| `configurar-editorias` | A sequência de configuração: tipo de site, editorias, mapa da região, frentes, teste, agendamentos e revisão |
+| `configurar-editorias` | A sequência de configuração: tipo de site, editorias, mapa da região, frentes, preparo do computador, teste, agendamentos e revisão |
+| `redes-do-site` | Cria, liga e valida as redes sociais do site, uma por vez, pelo Chrome |
 | `pauta-trends-ganho-de-informacao` | Pauta de portal de notícia a partir do Google Trends, com ângulo local e ganho de informação |
 | `pesquisa-palavra-chave-duas-colunas` | Pauta de site de empresa pela palavra-chave com volume e tendência |
 | `controle-volume-rodada` | Portão de qualidade, sem repetir assunto, e relatório da rodada |
@@ -105,7 +121,8 @@ Quando o Claude abrir o painel do site no navegador dele, **você mesmo** digita
 | `lb-seo-otimizacao-post`, `yoast-otimizacao-post`, `rank-math-otimizacao-post` | SEO do post conforme o plugin do site |
 | `wordpress-rest-navegador` | Salva o post no WordPress pelo navegador do Claude |
 | `video-do-cliente` | Entrada do vídeo: pasta, roteiro, corte de pausas, transcrição, montagem com a marca, render e entrega |
-| `marca-do-cliente` | Monta e confere o `marca/marca.json` a partir da identidade baixada do portal |
+| `marca-do-cliente` | Monta e confere o `marca/marca.json` a partir do zip da identidade baixado do portal |
+| `youtube-do-cliente` | Cria o canal, liga o envio pela API do YouTube (uma vez) e sobe os vídeos prontos como privados |
 
 ## Limites (valem sempre)
 

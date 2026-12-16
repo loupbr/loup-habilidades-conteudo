@@ -16,11 +16,12 @@ Os scripts desta habilidade ficam na pasta `scripts/`, ao lado deste arquivo. Ro
 - **Imagem e música só com licença**: foto do próprio cliente, foto oficial de divulgação ou licença livre (Wikimedia Commons, com crédito). Música só de biblioteca com licença de uso comercial declarada; na dúvida, sem música. Ver `media-use` para o que é grátis.
 - **Título de destaque no primeiro quadro**: todo vídeo abre com o assunto escrito em letras grandes, pelo menos 2 segundos, dentro da área segura. Sem ele o vídeo não é entregue.
 - **Área segura em vertical (9:16)**: nada importante nos 250 px de cima, nos 400 px de baixo e nos 120 px da direita (botões das redes).
-- **Nada vai para as redes sozinho**: a entrega é em `04-final`, para o cliente conferir e publicar.
+- **Nada vai ao público sozinho**: a entrega é em `04-final`. Para o YouTube, o vídeo sobe pela habilidade `youtube-do-cliente` sempre como **privado** (ou agendado, se o cliente pedir), e o cliente libera.
 - **Sem senha, chave ou token** em arquivo ou na conversa.
 
 ## 1. Vídeo novo
 
+0. **Marca primeiro**: sem `marca/marca.json`, mas com o zip da identidade (ou os arquivos) em `marca/`, rode antes a habilidade `marca-do-cliente`. Assim o primeiro vídeo já sai com a identidade. Sem nada em `marca/`, peça o zip: Portal do Cliente da Loup › item Vídeos › "Baixar a identidade".
 1. Pergunte, em uma mensagem só, o que faltar: assunto, para onde vai (Reels/Shorts/TikTok = 9:16; YouTube/site = 16:9; os dois), duração aproximada e o chamado final (o que a pessoa deve fazer no fim).
 2. Crie a pasta: `node <scripts>/novo-video.mjs "<assunto>"`. Ela sai em `video/<aaaa-mm-dd-assunto>/` com `00-roteiro`, `01-bruto`, `02-projeto`, `03-render`, `04-final` e `ESTADO.md`. Anote no `ESTADO.md` os formatos e a versão da marca.
 3. Se o cliente ainda vai gravar: escreva o roteiro em `00-roteiro/ROTEIRO.md` (gancho nos 3 primeiros segundos, uma ideia por frase, chamado final) e um teleprompter limpo em `00-roteiro/TELEPROMPTER.txt` (só a fala, uma frase por linha, linha em branco entre blocos, sem colchetes nem títulos). Peça para gravar na horizontal ou vertical conforme o formato, em lugar silencioso, e mandar o arquivo.
@@ -51,6 +52,7 @@ Os scripts desta habilidade ficam na pasta `scripts/`, ao lado deste arquivo. Ro
 3. Repita para cada formato pedido (`-9x16`, `-16x9`).
 4. Escreva `04-final/PUBLICAR.txt` com o texto pronto para copiar: título, legenda do post com 3 a 5 hashtags, e o chamado final.
 5. Atualize o `ESTADO.md` (etapa 6 de 7) e responda ao cliente com o caminho completo de cada arquivo em `04-final`.
+6. **YouTube**: se o envio pela API estiver ligado (`youtube-do-cliente`, seção 2), ofereça subir o vídeo 16:9 como privado (seção 3 daquela habilidade). Vídeo curto para as redes (Reels, Shorts, TikTok) segue pelo plugin de redes do site.
 
 ## Quando parar e avisar
 

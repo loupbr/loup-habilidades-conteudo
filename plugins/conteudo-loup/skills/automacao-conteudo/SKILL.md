@@ -15,7 +15,9 @@ Tudo roda na **aba Code** do aplicativo do Claude, com a pasta do site aberta. O
 
 ## Regras que nunca mudam
 
-- **Senha**: o próprio cliente digita usuário e senha do painel do site no navegador do Claude. Nunca peça, nunca aceite e nunca grave senha, senha de aplicação ou token na conversa ou em arquivo. Se o cliente colar uma senha, avise que não deve e não use.
+- **Rodada agendada não pergunta nada.** Decide pelo padrão da linha editorial e da frente, salva em rascunho o que tiver dúvida, registra a decisão e explica no relatório. Perguntas só na configuração (`configurar-editorias`, etapas 2 e 4). Detalhe em `computador-e-chrome.md`, seção 3.
+- **Navegador: o Chrome do cliente** (extensão Claude in Chrome, ferramentas `mcp__claude-in-chrome__*`), no perfil da empresa, onde o painel do site, o Gmail, o Analytics e o Trends já estão logados. O navegador embutido do app só serve de plano B para ler página pública. Preparo do computador: `computador-e-chrome.md`.
+- **Senha**: o próprio cliente digita usuário e senha do painel do site no Chrome. Nunca peça, nunca aceite e nunca grave senha, senha de aplicação ou token na conversa ou em arquivo. Se o cliente colar uma senha, avise que não deve e não use.
 - **Sem fonte, sem matéria.** Fonte confiável e citada no texto, com link. Rede social nunca é fonte única.
 - **Sem licença, sem imagem.** Só foto oficial de divulgação ou de licença livre, com a fonte na legenda. Nunca imagem gerada por IA de pessoa real. Sem imagem com licença, a matéria sai sem imagem (ou com a imagem padrão do site).
 - **Não copiar** texto de outro site. Só citação curta, entre aspas, com link.
@@ -80,7 +82,7 @@ Com a pauta aprovada pelo cliente, siga o roteiro da seção 4, com duas diferen
 
 Pergunte o que ele mudaria. Se for questão de gosto (tom, tamanho, tipo de pauta), atualize a linha editorial ou o arquivo da frente.
 
-Para entrar no painel, abra o navegador do Claude em `https://seusite.com.br/wp-admin` e peça ao cliente para digitar usuário e senha ali mesmo. Espere ele dizer que entrou.
+Para entrar no painel, abra `https://seusite.com.br/wp-admin` no Chrome do cliente. Se pedir login, peça ao cliente para digitar usuário e senha ali mesmo, marcando "Lembrar-me". Espere ele dizer que entrou. Numa rodada agendada, ninguém está olhando: com a tela de login, encerre e avise no relatório.
 
 ## 3. Agendamentos
 
@@ -112,7 +114,9 @@ Site de versão antiga, com uma tarefa geral ("faça a rodada de hoje"): continu
 
 ## Quando parar e avisar
 
-- O painel pediu login de novo ou deu erro de permissão: pare e peça ao cliente para entrar.
+- O painel ou outra conta pediu login de novo: não tente entrar. Salve o que já fez, encerre e diga no relatório qual conta precisa de login (o cliente entra uma vez, marcando "Lembrar-me").
+- O Chrome não respondeu (fechado, extensão desligada): encerre e diga no relatório para abrir o Chrome no perfil da empresa.
+- A rodada pediu permissão para uma ação: em tarefa agendada, isso trava a rodada. Avise no relatório que a tarefa precisa do modo Automático e de um "Executar agora" com "sempre permitir" (`computador-e-chrome.md`, seção 2).
 - Duas tentativas seguidas de salvar deram erro: pare a rodada e descreva o erro (sem senha).
 - O site respondeu "403", "acesso negado" ou uma página de bloqueio: pare na hora, não tente de novo. Avise o cliente para falar com quem cuida do site.
 - O cliente pediu algo fora destes limites (publicar direto tema sensível, usar imagem sem licença, copiar texto): explique o limite e ofereça o caminho seguro.

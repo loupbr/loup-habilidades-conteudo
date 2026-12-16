@@ -31,6 +31,7 @@ Mostre esta lista ao cliente na primeira conversa. Ao fim de cada etapa, diga qu
 | 3 | `mapa da região` | Mapa do estado e da cidade (só portal regional e empresa local). |
 | 4 | `propor frentes` | Tabela de frentes com foco, fontes, horário e quantidade. O cliente aprova, corta ou muda. |
 | 5 | `montar frentes` | Escreve o arquivo e o radar de cada frente aprovada. |
+| 5a | `preparar o computador` | Chrome do cliente no perfil da empresa, contas logadas com "Lembrar-me", permissões da pasta e computador acordado (`automacao-conteudo/computador-e-chrome.md`). Uma vez só. |
 | 6 | `testar frente <nome>` | Uma rodada de verdade, em rascunho, para o cliente conferir. |
 | 7 | `agendar frentes` | Cria um agendamento por frente testada e aprovada. |
 | 8 | `revisar frentes` | Depois de 2 semanas: corta rodada vazia, ajusta horário, propõe frente nova. |
@@ -152,7 +153,7 @@ Mostre ao cliente a lista dos arquivos criados e marque "montada" em `conteudo/f
 
 ## Etapa 6: testar (`testar frente <nome>`)
 
-1. O cliente entra no painel do site pelo navegador do Claude e digita ele mesmo o usuário e a senha.
+1. Confira que o computador foi preparado (`preparar o computador`). O painel do site abre no Chrome do cliente; se pedir login, ele digita usuário e senha, marcando "Lembrar-me".
 2. Rode uma rodada da frente como o agendamento faria (seção 4 da habilidade `automacao-conteudo`), sempre em **rascunho**.
 3. Mostre o link do rascunho, as fontes, o que foi descartado e por quê.
 4. Pergunte o que ele mudaria. Gosto (tom, tamanho, tipo de pauta) vai para o arquivo da frente. Fonte ruim vai para `conteudo/fontes-reprovadas.md`.
@@ -161,7 +162,7 @@ Mostre ao cliente a lista dos arquivos criados e marque "montada" em `conteudo/f
 
 ## Etapa 7: agendar (`agendar frentes`)
 
-Crie **um agendamento por frente testada**, pelo recurso de tarefas agendadas do Claude (aba Code, em Agendadas, ou a ferramenta de agendamento, se estiver disponível):
+Crie **um agendamento por frente testada**, pelo recurso de tarefas agendadas do Claude (aba Code, em Agendadas, ou a ferramenta de agendamento, se estiver disponível). Cada agendamento roda no modo de permissão **Automático** e é testado com **Executar agora** antes de valer (`automacao-conteudo/computador-e-chrome.md`, seção 2):
 - **Nome**: `<site>: <frente> (<dias> <hora>)`.
 - **Pasta**: a pasta do site.
 - **Quando**: o horário da tabela.
@@ -172,7 +173,8 @@ Crie também, se o cliente quiser:
 
 Mostre a lista de agendamentos criados, com dia e hora, e marque "agendada" em `conteudo/frentes.md`. Lembre o cliente:
 - o computador precisa estar ligado e o Claude aberto;
-- a sessão do painel precisa continuar aberta no navegador do Claude;
+- o Chrome precisa ficar aberto no perfil da empresa, com as contas logadas;
+- cada tarefa precisa passar no "Executar agora" sem pedir permissão; se pedir, responda "sempre permitir" e rode de novo;
 - ele pausa ou muda tudo em Agendadas.
 
 ## Etapa 8: revisar (`revisar frentes`)
@@ -185,6 +187,10 @@ Depois de 2 semanas, e a cada mês:
 4. Rascunho que o cliente sempre apaga: proponha mudar o foco ou pausar a frente.
 5. Assunto que aparece muito no radar sem frente própria: proponha frente nova.
 6. Mostre as propostas numa tabela (frente, o que muda, por quê) e só altere os agendamentos com o ok do cliente. No máximo 5 mudanças por vez, para dar tempo de medir.
+
+## Perguntar pouco
+
+As perguntas ficam concentradas em dois momentos: a mensagem única da etapa 2 e a aprovação da tabela da etapa 4. Nas outras etapas, siga com o padrão e mostre o que decidiu, sem pedir licença a cada passo. O cliente corrige depois, se quiser. Nunca pergunte, um a um, o que pode ir junto numa mensagem só.
 
 ## Quando parar e avisar
 
