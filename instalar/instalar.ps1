@@ -149,9 +149,10 @@ $secConteudo = if ($todos -contains 'conteudo') { @"
 
 ## Conteúdo (pacote ``conteudo-loup``)
 
-- Use a habilidade ``automacao-conteudo``. Ela chama as outras na ordem certa.
-- Arquivos em ``conteudo/``: ``linha-editorial.md``, ``publicadas.md``, ``fontes-reprovadas.md`` e ``imagens-aprovadas.md``.
-- Primeira conversa: siga a seção 1 da habilidade (linha editorial deste site). Não pergunte o endereço: é o de cima.
+- Use a habilidade ``automacao-conteudo``. Ela chama as outras na ordem certa; a configuração (tipo de site, editorias, mapa da região, frentes e agendamentos) é da habilidade ``configurar-editorias``.
+- Arquivos em ``conteudo/``: ``linha-editorial.md``, ``mapa-da-regiao.md``, ``frentes.md``, ``frentes/``, ``radar/``, ``publicadas.md``, ``fontes-reprovadas.md`` e ``imagens-aprovadas.md``.
+- Comandos: ``começar``, ``mapa da região``, ``propor frentes``, ``montar frentes``, ``testar frente <nome>``, ``agendar frentes``, ``revisar frentes``.
+- Primeira conversa: siga a etapa 1 de ``configurar-editorias``. Não pergunte o endereço: é o de cima.
 "@ } else { '' }
 $secVideo = if ($todos -contains 'video') { @"
 
@@ -180,9 +181,11 @@ Esta pasta é do site **https://$dominio**. Ela foi criada pelo instalador da Lo
 
 ## Regras que valem em tudo
 
-- Senha: o próprio cliente digita usuário e senha do painel no navegador do Claude. Nunca peça, nunca aceite e nunca grave senha, token ou chave nesta pasta nem na conversa.
+- Navegador: o Chrome do cliente, no perfil da empresa (extensão Claude in Chrome). Lá estão logados o painel do site, o Gmail, o Google Analytics e o Trends. Preparo: comando ``preparar o computador``.
+- Senha: o próprio cliente digita usuário e senha no Chrome, marcando "Lembrar-me". Nunca peça, nunca aceite e nunca grave senha, token ou chave nesta pasta nem na conversa.
 - Nada sai para o público sem o ok do cliente: matéria em rascunho e vídeo entregue em ``04-final`` para ele conferir.
-- Na dúvida, pare e pergunte.
+- Rodada agendada não pergunta nada: na dúvida, salva em rascunho, registra a decisão e explica no relatório. Perguntas só na configuração.
+- Conta deslogada ou Chrome fechado: não tente entrar; encerre e diga no relatório o que o cliente precisa fazer.
 $secConteudo$secVideo
 
 ## Ajuda
@@ -191,13 +194,39 @@ Travou? Abra um chamado no Portal do Cliente da Loup, com print da tela.
 "@
 Gravar (Join-Path $pasta 'CLAUDE.md') $texto
 if (-not (Test-Path (Join-Path $pasta 'NOTAS.md'))) { Gravar (Join-Path $pasta 'NOTAS.md') "# Notas`n`nEscreva aqui o que o Claude deve lembrar sobre este site.`n" }
+# Permissões da pasta: só o que a automação usa, para as tarefas agendadas não pararem pedindo "permitir".
+# Nunca sobrescreve um arquivo que já existe (pode ter regras do cliente).
+$cfgDir = Join-Path $pasta '.claude'
+$cfg = Join-Path $cfgDir 'settings.json'
+if (-not (Test-Path $cfg)) {
+    New-Item -ItemType Directory -Force -Path $cfgDir | Out-Null
+    Gravar $cfg @'
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude-in-chrome__*",
+      "WebFetch",
+      "WebSearch",
+      "Edit(*)",
+      "Bash(node *)",
+      "Bash(npx *)",
+      "Bash(ffmpeg *)",
+      "Bash(ffprobe *)",
+      "Bash(uv *)"
+    ]
+  }
+}
+'@
+    Ok 'permissões da pasta gravadas (.claude\settings.json)'
+} else { Ok '.claude\settings.json já existia: mantido como está' }
 Ok "pasta pronta: $pasta"
 
 Write-Host ''
 Write-Host 'PRONTO. Agora:' -ForegroundColor Green
 Write-Host '  1. Abra o aplicativo do Claude e clique em Code (no alto).'
 Write-Host "  2. Escolha a pasta: $pasta"
-if ($todos -contains 'conteudo') { Write-Host '  3. Para o conteúdo, escreva: começar' }
+Write-Host '     Se o Claude perguntar se você confia nesta pasta, responda que sim.'
+if ($todos -contains 'conteudo') { Write-Host '  3. Para o conteúdo, escreva: começar (e, antes de agendar, preparar o computador)' }
 if ($todos -contains 'video') { Write-Host "  $(if ($todos -contains 'conteudo') { 4 } else { 3 }). Para um vídeo, escreva: novo vídeo (e mande o áudio ou o vídeo gravado)" }
 Write-Host ''
 try { Start-Process explorer.exe $pasta } catch { }

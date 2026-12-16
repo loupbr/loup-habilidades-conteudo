@@ -1,11 +1,11 @@
 ---
 name: wordpress-rest-navegador
-description: Use para criar e editar posts no WordPress do cliente pela REST API dentro do navegador embutido do app do Claude, com o cliente logado no painel - nonce, cache, rascunho e publicação, mídia, meta do plugin de SEO detectado e validação de compartilhamento.
+description: Use para criar e editar posts no WordPress do cliente pela REST API dentro do Chrome do cliente (extensão Claude in Chrome), com o cliente logado no painel - nonce, cache, rascunho e publicação, mídia, meta do plugin de SEO detectado e validação de compartilhamento.
 ---
 
-# WordPress pela REST API no navegador embutido
+# WordPress pela REST API no navegador
 
-Use quando a matéria vai para o site WordPress do cliente. O trabalho acontece no **navegador embutido do app do Claude** (ferramentas do Browser pane), com o cliente já logado no painel. O cookie da sessão autentica as chamadas; não há senha nem chave de API na conversa.
+Use quando a matéria vai para o site WordPress do cliente. O trabalho acontece no **Chrome do cliente**, pela extensão Claude in Chrome (ferramentas `mcp__claude-in-chrome__*`, carregadas numa busca só), no perfil da empresa, com o cliente já logado no painel. O navegador embutido do app do Claude é só o plano B, quando o Chrome não está disponível. O cookie da sessão autentica as chamadas; não há senha nem chave de API na conversa.
 
 Outras habilidades:
 - qual plugin de SEO e de redes o site usa (detectar antes de gravar meta): `plugins-do-site-deteccao`;
@@ -14,8 +14,8 @@ Outras habilidades:
 
 ## 0. Login: o cliente entra, a habilidade nunca vê a senha
 
-1. Leia o endereço do site em `conteudo/linha-editorial.md` e abra `https://seusite.com.br/wp-admin/` numa aba nova do navegador embutido.
-2. Se aparecer a tela de login, **pare e peça ao cliente que digite ele mesmo usuário e senha** no navegador (e o código de dois fatores, se houver). Diga em uma frase: "Entre no painel do seu site nesta aba; eu não vejo nem guardo a senha."
+1. Leia o endereço do site em `conteudo/linha-editorial.md` e abra `https://seusite.com.br/wp-admin/` numa aba nova do Chrome.
+2. Se aparecer a tela de login, **pare e peça ao cliente que digite ele mesmo usuário e senha** no navegador, marcando "Lembrar-me" (e o código de dois fatores, se houver). Numa rodada agendada, ninguém está olhando: encerre e avise no relatório qual conta precisa de login. Diga em uma frase: "Entre no painel do seu site nesta aba; eu não vejo nem guardo a senha."
 3. **Nunca** peça, aceite, repita ou guarde senha, senha de aplicação, token ou chave colados na conversa. Se o cliente colar uma, diga que não vai usar, peça que a apague do chat e troque essa senha no painel.
 4. Se o painel não estiver em `/wp-admin/` (endereço de login personalizado), pergunte ao cliente qual é e anote na linha editorial.
 
@@ -41,7 +41,7 @@ await fetch('/wp-json/wp/v2/posts?cb=' + Date.now(), {
 - **Conteúdo longo em duas chamadas:** guarde o HTML numa global (`window.__CT = \`...\``), confira tamanho e contagens, e só na chamada seguinte faça o POST.
 - **A data é a do site.** Antes de decidir "hoje" ou "ontem", use `new Date()` na aba do painel.
 
-### 1.1 Limites do navegador embutido
+### 1.1 Limites das ferramentas do navegador
 
 - `DOMParser` pode falhar em página que exige `TrustedHTML`: use regex.
 - O JavaScript da ferramenta tem teto de ~45 s, e resposta grande estoura a ferramenta: devolva só o necessário.
@@ -61,7 +61,7 @@ await fetch('/wp-json/wp/v2/posts?cb=' + Date.now(), {
 
 ## 3. Criar, rascunho e publicação
 
-**Padrão: rascunho.** Publicar direto só quando a linha editorial disser **modo publicar** E o tema não for sensível. Política, eleição, saúde e remédio, justiça ou crime com nome de pessoa, finanças e investimento, acidentes e mortes, e menores de idade ficam **sempre em rascunho**, para o cliente revisar. Volume: padrão 1 matéria por dia útil, máximo 3 por dia (`controle-volume-rodada`).
+**Padrão: rascunho.** Publicar direto só quando a linha editorial disser **modo publicar** E o tema não for sensível. Política, eleição, saúde e remédio, justiça ou crime com nome de pessoa, finanças e investimento, acidentes e mortes, e menores de idade ficam **sempre em rascunho**, para o cliente revisar. Volume: o total do dia da linha editorial, somando todas as frentes (`controle-volume-rodada`).
 
 1. **Crie o rascunho completo pela REST** (`status:'draft'`): `title`, `content`, `excerpt`, `slug`, `categories`, `tags`, `featured_media`, `meta` e `author`. Com o rascunho bem montado, o editor só serve para revisar e publicar.
 2. Abra o editor (`post.php?post=<id>&action=edit&nocache=<ts>`) e espere ~10 s.
@@ -168,4 +168,4 @@ Confira no mesmo HTML a categoria principal e o `rel` dos links externos. O What
 - Validação de compartilhamento aprovada.
 - Linha nova em `conteudo/publicadas.md` (data, título, palavra-chave, link, fontes).
 - Feche a aba que você criou. Não peça ao cliente para sair do painel; a sessão é dele.
-- Se a ponte com o navegador cair, tente de novo uma vez: costuma voltar sozinha em segundos.
+- Se a ponte com o navegador cair, tente de novo uma vez: costuma voltar sozinha em segundos. Se o Chrome estiver fechado ou a extensão desligada, encerre e avise no relatório.
