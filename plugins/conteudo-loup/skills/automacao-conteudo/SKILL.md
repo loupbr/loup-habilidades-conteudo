@@ -119,5 +119,6 @@ Site de versão antiga, com uma tarefa geral ("faça a rodada de hoje"): continu
 - O Chrome não respondeu (fechado, extensão desligada): encerre e diga no relatório para abrir o Chrome no perfil da empresa.
 - A rodada pediu permissão para uma ação: em tarefa agendada, isso trava a rodada. Avise no relatório que a tarefa precisa do modo Automático e de um "Executar agora" com "sempre permitir" (`computador-e-chrome.md`, seção 2).
 - Duas tentativas seguidas de salvar deram erro: pare a rodada e descreva o erro (sem senha).
-- O site respondeu "403", "acesso negado" ou uma página de bloqueio: pare na hora, não tente de novo. Avise o cliente para falar com quem cuida do site.
+- O site respondeu "403", "acesso negado" ou uma página de bloqueio: siga `wordpress-rest-navegador`, seção 1.2. Se o 403 veio de leitura por fora do Chrome, a culpa é do caminho, não do site: siga pelo Chrome. Se veio do Chrome, pare na hora, não tente de novo e peça ao cliente para abrir um chamado no Portal com o relato (horário, chamada, texto da página de bloqueio).
+- Toda leitura do site do cliente (índice, repetidos, categorias) é pelo Chrome, devagar e pelo índice guardado (`wordpress-rest-navegador`, seção 1.2). Nunca `WebFetch` nem `curl` no site do cliente.
 - O cliente pediu algo fora destes limites (publicar direto tema sensível, usar imagem sem licença, copiar texto): explique o limite e ofereça o caminho seguro.

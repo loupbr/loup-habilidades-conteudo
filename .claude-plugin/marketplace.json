@@ -9,7 +9,7 @@
     {
       "name": "conteudo-loup",
       "description": "Automação de conteúdo para sites WordPress: lê o tipo de site e as editorias, monta o mapa da região, propõe e agenda frentes de conteúdo, escolhe a pauta, apura em fonte primária, escreve a matéria, escolhe imagem com licença, otimiza o SEO e salva como rascunho.",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "author": {
         "name": "Loup Brasil"
       },

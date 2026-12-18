@@ -18,7 +18,7 @@ Leia antes: `automacao-conteudo` (regras que nunca mudam), `automacao-conteudo/c
 - **Mexer no mínimo.** Corrige o erro, não reescreve a matéria nem muda o tom. Título só muda se estiver errado (fato, número, nome) ou se passar do limite do SEO.
 - **Matéria de pessoa do site** (autor que não é o usuário da automação): corrige do mesmo jeito, mas só o que é erro objetivo (fato, número, link, SEO, crédito). Estilo e opinião não se tocam.
 - **Uma matéria por vez**, gravando e conferindo antes de ir para a próxima. Tudo pelo Chrome do cliente, logado no painel; senha o cliente digita, nunca a conversa.
-- **Site respondeu 403, "acesso negado" ou página de bloqueio**: para na hora, não tenta de novo, avisa no relatório.
+- **Site respondeu 403, "acesso negado" ou página de bloqueio**: segue `wordpress-rest-navegador`, seção 1.2 (só pelo Chrome, devagar; 403 no Chrome = para na hora, não tenta de novo, avisa no relatório).
 
 ## 1. O que validar
 

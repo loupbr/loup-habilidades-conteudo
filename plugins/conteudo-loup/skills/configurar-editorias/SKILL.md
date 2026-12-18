@@ -196,7 +196,7 @@ As perguntas ficam concentradas em dois momentos: a mensagem única da etapa 2 e
 
 ## Quando parar e avisar
 
-- O site respondeu 403, "acesso negado" ou página de bloqueio: pare e não tente de novo.
+- O site respondeu 403, "acesso negado" ou página de bloqueio: siga `wordpress-rest-navegador`, seção 1.2 (leitura do site só pelo Chrome; 403 no Chrome = pare e não tente de novo).
 - Não deu para descobrir a cidade ou o tipo de site: pergunte antes de propor frentes.
 - O cliente pediu mais frentes do que a quantidade do dia aguenta: mostre a conta e proponha menos dias por frente.
 - O cliente pediu frente de assunto sensível publicando direto (política, saúde, justiça, finanças): explique que esses temas saem sempre em rascunho.
