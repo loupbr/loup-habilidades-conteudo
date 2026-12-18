@@ -33,7 +33,7 @@ Quando a fonte oficial e o que circula não batem:
 
 Cada ambiente tem um alcance de rede diferente. Tentar na ordem errada queima meia hora.
 
-1. **`WebFetch` primeiro.** É o mais barato e devolve o erro HTTP de verdade.
+1. **`WebFetch` primeiro.** É o mais barato e devolve o erro HTTP de verdade. **Exceção: o site do próprio cliente.** Ele é lido só pelo Chrome logado (`wordpress-rest-navegador`, seção 1.2); `WebFetch` sai por IP de nuvem e leva 403 do firewall do site.
 2. **Falhou?** Tente a mesma URL com `fetch(...)` **de dentro do navegador**, a partir de **uma aba que já esteja no domínio da fonte**. Muita API pública tem CORS aberto e funciona assim. Qual aba tem CORS para qual API varia: anote. No navegador embutido do app, peça acesso ao site (`request_access`) antes.
 3. **Falhou de novo?** `navigate` + `get_page_text`. É a rota para página que só monta no navegador (SPA), para `ROBOTS_DISALLOWED` e para site que barra robô mas serve o navegador.
 4. **Falhou as três?** A fonte está fechada. Procure outra origem oficial; não force.

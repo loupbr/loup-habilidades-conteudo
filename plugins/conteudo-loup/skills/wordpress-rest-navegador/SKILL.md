@@ -49,6 +49,18 @@ await fetch('/wp-json/wp/v2/posts?cb=' + Date.now(), {
 - `window.open` sem clique de verdade volta `null` ou abre na mesma aba, perdendo o que estava em `window`. Não conte com pop-up.
 - Não faça POST de uma aba de outro site para o painel, nem tente contornar bloqueio da ferramenta.
 
+### 1.2 O site do cliente só pelo Chrome, devagar e com índice guardado
+
+Muitos sites ficam atrás de um firewall (ModSecurity, cPGuard, Cloudflare, plugin de segurança) que barra IP de nuvem e de proxy e também quem faz muitas chamadas seguidas. Já aconteceu: a leitura do site por fora do Chrome levou 403 com página de bloqueio, enquanto o Chrome do cliente seguia funcionando.
+
+- **Ler o site do cliente, sempre pelo Chrome logado**, com `fetch` dentro da aba do painel (padrão da seção 1). Isso vale para matérias, categorias, busca de repetidos e páginas públicas. **Nunca** use `WebFetch`, `curl`, script nem outro leitor da internet contra o site do cliente: eles saem por IP de nuvem, que o firewall barra, e o bloqueio parece defeito do site. `WebFetch` é para fontes externas (`fonte-primaria-dados-abertos-br`).
+- **Ritmo:** no máximo uma chamada por vez, com pausa de 1 a 2 segundos entre elas (`await new Promise(r => setTimeout(r, 1500))`), e no máximo 20 chamadas ao site por minuto. Gravação também conta.
+- **Menos chamadas e maiores:** `per_page=100` com `_fields` (só os campos que vai usar), em vez de várias páginas pequenas. Não repita a mesma consulta na rodada.
+- **Índice guardado:** mantenha `conteudo/indice-site.json` com as matérias do site (`id`, `date`, `modified`, `status`, `title`, `link`, `categories`), rascunhos inclusos. Na primeira vez, monte com poucas chamadas de `per_page=100`; nas seguintes, traga só o que mudou (`modified_after=<o "atualizado_em" do índice>`, `orderby=modified`, `status=publish,draft,pending,future`, `context=edit`) e grave `atualizado_em`. Para conferir se o assunto já saiu, procure primeiro no índice e em `conteudo/publicadas.md`; a busca no site (`search=`) é a reserva, com um termo só por vez.
+- **403, "acesso negado" ou página de bloqueio:**
+  1. A resposta veio de fora do Chrome (`WebFetch`, terminal)? Não é o site que bloqueou o cliente: o firewall barrou o IP de nuvem. Não repita por fora; siga pelo Chrome.
+  2. Veio do Chrome? Pare na hora, sem tentar de novo, nem pelo `?rest_route=`, nem por outra rota. Salve o que já fez e escreva no relatório: o horário, a chamada que deu 403 (sem o nonce) e o texto da página de bloqueio. Peça ao cliente: "Abra um chamado no Portal com este relato." Só escreva que a Loup já foi avisada se a habilidade de fato avisou.
+
 ## 2. Cache: assuma três camadas
 
 1. **REST:** GET pode vir de cache. Sempre `cb=${Date.now()}`, `cache:'no-store'` e nonce.
