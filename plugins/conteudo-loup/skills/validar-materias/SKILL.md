@@ -46,10 +46,11 @@ Faça os passos na ordem. Anote cada achado (o que estava, o que ficou, a fonte)
 6. **SEO.** Pela habilidade do plugin da linha editorial (`lb-seo-otimizacao-post`, `yoast-otimizacao-post` ou `rank-math-otimizacao-post`): palavra-chave foco, título de SEO e descrição preenchidos e dentro dos limites. Campo vazio: preencha a partir do título e do primeiro parágrafo. Rode `plugins-do-site-deteccao` uma vez por rodada antes de gravar SEO.
 7. **Básico do texto.** Erro de digitação, palavra repetida, frase cortada, parágrafo duplicado, título com caixa ou pontuação errada. Corrija só o que é erro.
 8. **Tabela e gráfico.** Tabela crua (`<table>` fora de `<figure class="wp-block-table ... lb-tabela">`, sem `thead` ou sem fonte) ou gráfico fora do padrão: converta pela `tabela-e-grafico`, seção 4, com as cores de `conteudo/marca.json` (sem o arquivo, leia a identidade antes). Não muda nenhum número. Vale também para matéria de autor humano: é correção de formato. Anote no registro "tabela convertida".
+9. **Tags.** Matéria com menos de 3 tags: complete até 3 a 5 ligadas ao assunto (pessoas, lugares e temas do texto), pela `regras-editoriais.md`, regra 7: tag existente primeiro, crie a que faltar. Tag genérica com o nome do site: tire e troque por uma do assunto. Não tira tag certa que o autor pôs. Vale também para matéria de autor humano. Grave só o campo `tags` e anote "tags completadas".
 
 ## 3. Gravar a correção
 
-1. Monte só os campos que mudaram (`content`, `title`, `excerpt`, `featured_media`, `meta` do SEO) e grave com `POST /wp-json/wp/v2/posts/<id>` pela `wordpress-rest-navegador`. Não envie `status`, `slug` nem `date`, salvo na volta para rascunho.
+1. Monte só os campos que mudaram (`content`, `title`, `excerpt`, `featured_media`, `tags`, `meta` do SEO) e grave com `POST /wp-json/wp/v2/posts/<id>` pela `wordpress-rest-navegador`. Não envie `status`, `slug` nem `date`, salvo na volta para rascunho.
 2. Confira pela REST (`context=edit`) que gravou, e como visitante que a página abre (limpe o cache como a `wordpress-rest-navegador` ensina).
 3. Duas tentativas de gravar com erro: pare a matéria, registre o erro (sem senha) e siga para a próxima.
 

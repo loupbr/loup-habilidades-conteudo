@@ -25,6 +25,7 @@ Tudo roda na **aba Code** do aplicativo do Claude, com a pasta do site aberta. O
 - **Sempre rascunho** (mesmo no modo publicar) quando o assunto for: política e eleição, saúde e remédio, justiça ou crime com nome de pessoa, finanças e investimento, acidentes e mortes, menores de idade.
 - **Quantidade**: o total do dia está na linha editorial e soma todas as frentes. O padrão no começo é até 3 por dia. Portal de notícia pode passar disso quando o cliente pedir e houver fato novo; loja e empresa, no máximo 1 a 2 por dia útil. Conteúdo demais e parecido faz o Google deixar páginas fora do índice.
 - **Não repetir assunto** já publicado nos últimos 90 dias (ver `conteudo/publicadas.md`).
+- **Regras editoriais** do pacote (`regras-editoriais.md`): valem em toda rodada. Entre elas, **toda matéria sai com 3 a 5 tags** ligadas ao assunto; sem tag, não publica.
 - Na dúvida, salva como rascunho e explica ao cliente o porquê.
 
 ## 1. Configuração (primeira vez)

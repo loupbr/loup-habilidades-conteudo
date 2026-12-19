@@ -75,6 +75,8 @@ Muitos sites ficam atrás de um firewall (ModSecurity, cPGuard, Cloudflare, plug
 
 **Antes de todo POST com `content`:** confira tabelas e gráficos pela `tabela-e-grafico`, seção 4. `<table>` solta não vai para o site.
 
+**Tags antes de gravar** (`regras-editoriais.md`, regra 7): o POST leva `tags` com 3 a 5 IDs. Para cada termo (pessoa, lugar, tema), procure `GET /wp-json/wp/v2/tags?search=<termo>&_fields=id,name,count&per_page=20` e use a tag existente; se não houver, crie com `POST /wp-json/wp/v2/tags` (`{name}`) e use o `id` devolvido. Uma chamada por vez, no ritmo da seção 1.2. Com menos de 3 IDs, não grave como pronta: fica em rascunho e o relatório diz por quê. Depois de gravar, confira pela REST (`?_fields=id,tags&context=edit`) que as tags ficaram.
+
 **Padrão: rascunho.** Publicar direto só quando a linha editorial disser **modo publicar** E o tema não for sensível. Política, eleição, saúde e remédio, justiça ou crime com nome de pessoa, finanças e investimento, acidentes e mortes, e menores de idade ficam **sempre em rascunho**, para o cliente revisar. Volume: o total do dia da linha editorial, somando todas as frentes (`controle-volume-rodada`).
 
 1. **Crie o rascunho completo pela REST** (`status:'draft'`): `title`, `content`, `excerpt`, `slug`, `categories`, `tags`, `featured_media`, `meta` e `author`. Com o rascunho bem montado, o editor só serve para revisar e publicar.

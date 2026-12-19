@@ -135,6 +135,7 @@ Com o plugin de redes no site (LB Social), escreva `redes sociais` para ver a si
 - Logo nunca é redesenhado nem gerado por IA.
 - Política, eleição, saúde, justiça, finanças, acidentes e menores de idade: sempre rascunho. Se uma dessas aparecer publicada, a validação devolve para rascunho e avisa.
 - A validação corrige o que é erro (fato, número, link, SEO, crédito), sempre com fonte, e registra o antes e o depois. Não despublica nem apaga matéria.
+- Toda matéria sai com 3 a 5 tags ligadas ao assunto (pessoas, lugares, temas); sem tag, não publica. As regras editoriais completas estão em `plugins/conteudo-loup/regras-editoriais.md`.
 - Padrão de 1 matéria por dia útil, no máximo 3 por dia.
 - Nada vai para o público sem o seu ok.
 
