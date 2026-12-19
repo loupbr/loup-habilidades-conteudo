@@ -88,7 +88,7 @@ Antes de confiar na nota, confirme que o editor carregou a versão nova: `wp.dat
 1. Escrever fora do editor, em frases curtas, com links externos; medir por script.
 2. Gravar como **rascunho** pela REST e reler com `?context=edit` (em especial os `-image-id`).
 3. Abrir o editor com `nocache`, ler as duas análises e corrigir ainda em rascunho.
-4. Publicar só se a linha editorial estiver em modo publicar e o tema não for sensível (ver `publicacao-checklist`); depois purgar o cache e validar o compartilhamento (`wordpress-rest-navegador`).
+4. Publicar só se a linha editorial estiver em modo publicar e, sendo tema sensível, só se passar nas proteções e a opção `Assunto sensível em rascunho` não estiver em sim (ver `publicacao-checklist`); depois purgar o cache e validar o compartilhamento (`wordpress-rest-navegador`).
 
 ## 7. Relatar
 

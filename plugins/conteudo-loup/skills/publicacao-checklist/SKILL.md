@@ -55,7 +55,7 @@ Tabela e gráfico seguem a `tabela-e-grafico`: HTML pronto, já no padrão, nas 
 
 - **Padrão: 1 post por dia útil. Máximo: 3 por dia**, mesmo que a linha editorial peça mais. Detalhe em `controle-volume-rodada`.
 - Mais vale nenhum post do que um post fraco: o que não passa no portão de qualidade não sai.
-- **Sempre rascunho, mesmo no modo publicar:** política, eleição, saúde ou remédio, justiça ou crime com nome de pessoa, finanças ou investimento, acidentes e mortes, menores de idade. O cliente revisa e publica.
+- **Assunto sensível** (política, eleição, saúde ou remédio, justiça ou crime com nome de pessoa, finanças ou investimento, acidentes e mortes, menores de idade): publica direto no modo publicar, **se passar nas proteções** da regra 3 de `regras-editoriais.md` (sem nome de menor, sem dado pessoal exposto, imagem revisada, linguagem que não acusa). Vai para rascunho só se a linha editorial tiver `Assunto sensível em rascunho: sim`, ou se falhar em uma proteção que não dá para corrigir.
 - Fora desses temas, segue o modo da linha editorial (rascunho ou publicar).
 
 ## 8. Depois de gravar

@@ -22,7 +22,7 @@ Tudo roda na **aba Code** do aplicativo do Claude, com a pasta do site aberta. O
 - **Sem fonte, sem matéria.** Fonte confiável e citada no texto, com link. Rede social nunca é fonte única.
 - **Sem licença, sem imagem.** Só foto oficial de divulgação ou de licença livre, com a fonte na legenda. Nunca imagem gerada por IA de pessoa real. Sem imagem com licença, a matéria sai sem imagem (ou com a imagem padrão do site).
 - **Não copiar** texto de outro site. Só citação curta, entre aspas, com link.
-- **Sempre rascunho** (mesmo no modo publicar) quando o assunto for: política e eleição, saúde e remédio, justiça ou crime com nome de pessoa, finanças e investimento, acidentes e mortes, menores de idade.
+- **Assunto sensível** (política e eleição, saúde e remédio, justiça ou crime com nome de pessoa, finanças e investimento, acidentes e mortes, menores de idade): **publica direto, com todas as proteções** da regra 3 de `regras-editoriais.md` (sem nome de menor, sem dado pessoal exposto, imagem revisada, linguagem que não acusa). **Só vai para rascunho se a linha editorial tiver `Assunto sensível em rascunho: sim`.** Sem essa linha, o padrão é publicar direto.
 - **Quantidade**: o total do dia está na linha editorial e soma todas as frentes. O padrão no começo é até 3 por dia. Portal de notícia pode passar disso quando o cliente pedir e houver fato novo; loja e empresa, no máximo 1 a 2 por dia útil. Conteúdo demais e parecido faz o Google deixar páginas fora do índice.
 - **Não repetir assunto** já publicado nos últimos 90 dias (ver `conteudo/publicadas.md`).
 - **Regras editoriais** do pacote (`regras-editoriais.md`): valem em toda rodada. Entre elas, **toda matéria sai com 3 a 5 tags** ligadas ao assunto; sem tag, não publica.
@@ -61,7 +61,8 @@ Com o tempo, `conteudo/` ganha mais dois arquivos de apoio:
 - Fontes proibidas:
 - Concorrentes que não podem ser citados:
 - Quantidade: total do dia somando todas as frentes (padrão no começo: até 3)
-- Modo: rascunho | publicar (temas sensíveis sempre rascunho)
+- Modo: rascunho | publicar
+- Assunto sensível em rascunho: sim | não (padrão: não = publica direto, com as proteções da regra 3; é a caixa que o cliente liga no Portal, e esta linha vale enquanto o Portal não a enviar)
 - Autor no site (nome de usuário que assina):
 - Imagem padrão do site (quando não houver imagem com licença):
 - Atualizada em: AAAA-MM-DD
@@ -110,7 +111,7 @@ Site de versão antiga, com uma tarefa geral ("faça a rodada de hoje"): continu
 6. **Imagem**: `imagem-licenca-verificada`. Sem licença, sem imagem.
 7. **SEO**: a habilidade do plugin da linha editorial (`lb-seo-otimizacao-post`, `yoast-otimizacao-post` ou `rank-math-otimizacao-post`).
 8. **Conferência**: `publicacao-checklist`.
-9. **Salvar no site**: `wordpress-rest-navegador`, em rascunho (ou publicado, se a linha editorial permitir e o tema não for sensível).
+9. **Salvar no site**: `wordpress-rest-navegador`, em rascunho (ou publicado, se a linha editorial estiver em modo publicar; assunto sensível só fica em rascunho se `Assunto sensível em rascunho: sim`, e antes passa nas proteções da regra 3).
 10. **Registrar** a linha em `conteudo/publicadas.md` (com a frente). Se a linha editorial tem "Sessão longa até" e faltam 10 dias ou menos, ponha no relatório: "entre de novo no painel marcando Lembrar-me para renovar o login por 60 dias". Se a rodada é de uma frente, atualize o radar dela: o que foi feito, o que ficou "a verificar" e os descartes com o motivo.
 11. **Relatório** ao cliente, curto: o que saiu (título, situação, link), as fontes, o que foi descartado e por quê, e o que ele precisa fazer (revisar rascunho, entrar de novo no painel etc.). A última linha é a das versões (seção 4.1).
 
@@ -128,4 +129,4 @@ Site de versão antiga, com uma tarefa geral ("faça a rodada de hoje"): continu
 - Duas tentativas seguidas de salvar deram erro: pare a rodada e descreva o erro (sem senha).
 - O site respondeu "403", "acesso negado" ou uma página de bloqueio: siga `wordpress-rest-navegador`, seção 1.2. Se o 403 veio de leitura por fora do Chrome, a culpa é do caminho, não do site: siga pelo Chrome. Se veio do Chrome, pare na hora, não tente de novo e peça ao cliente para abrir um chamado no Portal com o relato (horário, chamada, texto da página de bloqueio).
 - Toda leitura do site do cliente (índice, repetidos, categorias) é pelo Chrome, devagar e pelo índice guardado (`wordpress-rest-navegador`, seção 1.2). Nunca `WebFetch` nem `curl` no site do cliente.
-- O cliente pediu algo fora destes limites (publicar direto tema sensível, usar imagem sem licença, copiar texto): explique o limite e ofereça o caminho seguro.
+- O cliente pediu algo fora destes limites (tirar as proteções do assunto sensível, usar imagem sem licença, copiar texto): explique o limite e ofereça o caminho seguro.

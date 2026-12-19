@@ -26,7 +26,7 @@ Leitura leve: uma chamada por fonte, sem varrer sites inteiros. Guarde o link de
 
 **Deputados "da cidade"**: são os que tiveram mais votos no município na última eleição (TSE, votação por município), e não só os que nasceram lá. Anote os 5 primeiros federais e os 5 primeiros estaduais da cidade.
 
-**Neutralidade**: o mapa lista cargos e fontes, sem opinião. A frente de política cobre o que o político fez (voto, projeto, verba, agenda oficial), sempre com a fonte oficial, e sai sempre em rascunho.
+**Neutralidade**: o mapa lista cargos e fontes, sem opinião. A frente de política cobre o que o político fez (voto, projeto, verba, agenda oficial), sempre com a fonte oficial, e segue a regra 3 de `regras-editoriais.md` (publica direto, com as proteções; rascunho se o cliente ligar "Assunto sensível em rascunho").
 
 ## 3. Onde a informação nasce
 

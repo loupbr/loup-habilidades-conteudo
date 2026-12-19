@@ -92,7 +92,7 @@ Pergunte só o que a leitura não respondeu. Para cada pergunta, sugira uma resp
 1. Público principal e tom.
 2. Área de cobertura: a cidade, quais cidades vizinhas, e o que **fica de fora**. Exemplo: outra região do estado que já tem um site do mesmo dono, ou a capital, que só entra quando afeta a cidade.
 3. Fontes preferidas e fontes proibidas. Concorrentes que não podem ser citados.
-4. Quantidade total por dia (padrão no começo: até 3 por dia somando todas as frentes) e modo (rascunho para aprovar, que é o padrão, ou publicar direto nos temas não sensíveis).
+4. Quantidade total por dia (padrão no começo: até 3 por dia somando todas as frentes) e modo (rascunho para aprovar, ou publicar direto). **Caixa do assunto sensível:** pergunte se o cliente quer receber em **rascunho** as matérias de assunto sensível (política, saúde, crime com nome, finanças, acidentes, menores de idade). O padrão é **não**: publicam direto, com as proteções da regra 3 de `regras-editoriais.md`. Se ele marcar sim, grave `Assunto sensível em rascunho: sim` na linha editorial.
 5. Horário em que o computador fica ligado. Os agendamentos só rodam com o computador ligado e o Claude aberto.
 6. Plano do Claude que o cliente usa. Cada rodada gasta uso do plano. Com mais de 4 frentes por dia, avise que o plano Pro pode acabar antes do fim do dia.
 
@@ -201,4 +201,4 @@ As perguntas ficam concentradas em dois momentos: a mensagem única da etapa 2 e
 - O site respondeu 403, "acesso negado" ou página de bloqueio: siga `wordpress-rest-navegador`, seção 1.2 (leitura do site só pelo Chrome; 403 no Chrome = pare e não tente de novo).
 - Não deu para descobrir a cidade ou o tipo de site: pergunte antes de propor frentes.
 - O cliente pediu mais frentes do que a quantidade do dia aguenta: mostre a conta e proponha menos dias por frente.
-- O cliente pediu frente de assunto sensível publicando direto (política, saúde, justiça, finanças): explique que esses temas saem sempre em rascunho.
+- O cliente pediu frente de assunto sensível (política, saúde, justiça, finanças): ela publica direto, com as proteções da regra 3, a não ser que ele ligue `Assunto sensível em rascunho`. Se pedir para tirar as proteções (nome de menor, dado pessoal, acusação), explique que elas não saem.

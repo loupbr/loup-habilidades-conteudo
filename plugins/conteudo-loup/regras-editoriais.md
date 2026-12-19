@@ -1,6 +1,6 @@
 # Regras editoriais da automação de conteúdo
 
-**Versão das regras: 1.0.0 (19/12/2026)**
+**Versão das regras: 1.1.0 (19/12/2026)**
 
 Fonte única das regras editoriais. Vale para toda rodada (frente, matéria avulsa, validação) e para toda automação que use este pacote. As habilidades seguem estas regras; quando uma habilidade disser outra coisa, vale este arquivo.
 
@@ -10,7 +10,14 @@ Quem muda uma regra: muda aqui, sobe a versão das regras e a do pacote e anota 
 
 1. **Foto com crédito.** Toda imagem traz a fonte na legenda: foto oficial, quadro de vídeo oficial ou foto de licença livre (`imagem-licenca-verificada`).
 2. **Legenda da cena.** A legenda descreve o que aparece na foto e não repete o título.
-3. **Assunto sensível em rascunho.** Política e eleição, saúde e remédio, justiça ou crime com nome de pessoa, finanças e investimento, acidentes e mortes, menores de idade: a matéria fica em rascunho para revisão humana, mesmo no modo publicar.
+3. **Assunto sensível publica direto, com todas as proteções.** Política e eleição, saúde e remédio, justiça ou crime com nome de pessoa, finanças e investimento, acidentes e mortes, menores de idade: a matéria segue o modo do site (rascunho ou publicar) como qualquer outra, **desde que passe nas proteções**:
+   - **sem nome de menor de idade** (nem foto, escola ou endereço que o identifique);
+   - **sem dado pessoal exposto** (CPF, telefone, endereço, placa, documento de pessoa);
+   - **imagem revisada** (`imagem-licenca-verificada`: sem vítima, velório ou pessoa em situação sensível, mesmo com foto oficial);
+   - **linguagem que não acusa:** quem é só suspeito ou investigado aparece como tal, com a fonte oficial; nada de condenação sem decisão, boato ou vida privada;
+   - fonte oficial citada e conferida. Falhou em qualquer item: corrija o texto; se não der para corrigir, a matéria vai para rascunho e o relatório diz o motivo.
+
+   **Exceção escolhida pelo cliente:** se a linha editorial tiver `Assunto sensível em rascunho: sim`, esses assuntos saem sempre em rascunho, para o cliente revisar. Sem a opção, ou com `não`, vale a regra de cima (padrão: publica direto). A opção vem da configuração do cliente no Portal; enquanto o Portal não a enviar, vale a linha `Assunto sensível em rascunho` de `conteudo/linha-editorial.md` (`automacao-conteudo`, seção 1).
 4. **Índice antes de escrever.** Confira o índice do site, **rascunhos inclusos**, para não repetir assunto já publicado ou já em rascunho (`wordpress-rest-navegador`, seção 1.2).
 5. **Gráfico só quando compara.** Gráfico entra quando há comparação (tempo, lugar, grupo); número solto vai no texto. Tabela e gráfico já saem formatados (`tabela-e-grafico`).
 6. **Palavra-chave de foco.** Toda matéria sai com a palavra-chave de foco preenchida no plugin de SEO do site.
@@ -26,3 +33,4 @@ Quem muda uma regra: muda aqui, sobe a versão das regras e a do pacote e anota 
 | Versão | Data | O que mudou |
 |---|---|---|
 | 1.0.0 | 19/12/2026 | Arquivo criado com as regras 1 a 6 e a regra 7 (tags de 3 a 5, obrigatórias) |
+| 1.1.0 | 19/12/2026 | Regra 3: assunto sensível publica direto, com as proteções; rascunho só se o cliente ligar "Assunto sensível em rascunho" |

@@ -33,6 +33,6 @@ Os horários são sugestões e alguns se cruzam: na etapa 4, as frentes escolhid
 
 - Preço, estoque e prazo **nunca** são inventados nem copiados de outro dia: leia na página do produto na hora e escreva "preço conferido em AAAA-MM-DD". Se mudar muito rápido, não cite preço: mande o leitor à página.
 - Sem avaliação ou depoimento inventado, sem "o melhor do mercado" e sem comparar com concorrente pelo nome.
-- Benefício do produto só o que o fabricante afirma, com a fonte. Produto de saúde, suplemento, cosmético com promessa e produto para criança: sempre rascunho.
+- Benefício do produto só o que o fabricante afirma, com a fonte. Produto de saúde, suplemento, cosmético com promessa e produto para criança: só o que o fabricante afirma, com as proteções da regra 3 de `regras-editoriais.md` (rascunho se o cliente ligar "Assunto sensível em rascunho").
 - Imagem: a foto do produto que a própria loja usa ou o kit de imprensa do fabricante. Nada de foto de outra loja.
 - Quantidade: no máximo 1 artigo por dia útil. Conteúdo de loja é perene; volume alto de textos parecidos prejudica o site.

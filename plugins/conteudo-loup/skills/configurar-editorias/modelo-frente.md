@@ -8,7 +8,7 @@ Uma frente = dois arquivos: `conteudo/frentes/<frente>.md` (o que fazer, que mud
 # Frente: <nome legível>
 
 - Site: <endereço> | Perfil: <portal regional | portal de nicho | loja virtual | empresa de serviços>
-- Agendamento: <dias> às <hora> | Quantidade por rodada: até <n> | Sensível: sim/não (sim = sempre rascunho)
+- Agendamento: <dias> às <hora> | Quantidade por rodada: até <n> | Sensível: sim/não (sim = passa nas proteções da regra 3; vai a rascunho só se a linha editorial tiver "Assunto sensível em rascunho: sim")
 - Categoria do site: <nome exato> (ID <n>) [+ categorias extras quando couber]
 - Área de cobertura: <...> | Fora: <...>
 - Atualizada em: AAAA-MM-DD
@@ -40,7 +40,7 @@ d) Só fatos dos últimos <n> dias.
 - Formatos desta frente: <ex.: guia de serviço do evento; "o que muda para você"; número da cidade com fonte; página pilar atualizada>.
 - Tamanho: <600 a 1.000> palavras. Habilidade `materia-com-pergunta`.
 - Imagem: `imagem-licenca-verificada`. SEO: habilidade do plugin da linha editorial. Conferência: `publicacao-checklist`.
-- Salvar: `wordpress-rest-navegador`, em rascunho (ou publicado, se a linha editorial permitir e a frente não for sensível).
+- Salvar: `wordpress-rest-navegador`, em rascunho (ou publicado, se a linha editorial estiver em modo publicar; frente sensível passa antes nas proteções da regra 3).
 
 ## Passo 5: registrar
 - Linha em `conteudo/publicadas.md` (com a frente).
