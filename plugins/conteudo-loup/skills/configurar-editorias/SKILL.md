@@ -48,6 +48,7 @@ conteudo/
   frentes/<frente>.md     (etapa 5: as instruções de cada frente)
   radar/<frente>.md       (etapa 5: agenda, a verificar, fontes e descartes da frente)
   publicadas.md           (o registro de tudo o que saiu, de todas as frentes)
+  marca.json              (etapa 1: cores, fonte e se o tema já formata tabela)
 ```
 
 ## Etapa 1: leitura do site (`começar`)
@@ -62,6 +63,7 @@ conteudo/
 
    Loja: veja também a lista pública de produtos. No WooCommerce é `/wp-json/wc/store/v1/products?per_page=50`; no Shopify, `/products.json`.
 3. Rode `plugins-do-site-deteccao` (SEO, redes, formulários, loja).
+3a. Leia a identidade do site para tabelas e gráficos (`tabela-e-grafico`, seção 1) numa matéria aberta no Chrome, e grave `conteudo/marca.json`. Pasta já configurada sem esse arquivo: leia agora, antes da próxima rodada.
 4. **Classifique o tipo de site** pelo que ele é, não pelo que diz:
 
    | Sinais | Perfil |

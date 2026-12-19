@@ -121,6 +121,7 @@ Com o plugin de redes no site (LB Social), escreva `redes sociais` para ver a si
 | `fonte-primaria-dados-abertos-br` | Apuração em dados abertos brasileiros e fontes oficiais |
 | `imagem-licenca-verificada` | Imagem oficial ou de licença livre, com a fonte na legenda |
 | `publicacao-checklist` | Conferência final antes de salvar |
+| `tabela-e-grafico` | Tabela e gráfico já formatados no texto, nas cores do site (`conteudo/marca.json`) |
 | `plugins-do-site-deteccao` | Descobre o plugin de SEO e de redes do site |
 | `lb-seo-otimizacao-post`, `yoast-otimizacao-post`, `rank-math-otimizacao-post` | SEO do post conforme o plugin do site |
 | `wordpress-rest-navegador` | Salva o post no WordPress pelo navegador do Claude |

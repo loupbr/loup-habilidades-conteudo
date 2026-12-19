@@ -62,7 +62,7 @@ Quem vê o link no WhatsApp só lê título, descrição de compartilhamento e f
 ## 6. Estrutura mínima
 
 1. Lead com definição ou tese, e bloco "O que é..." se houver termo técnico.
-2. Seções-resposta com tabela ou gráfico no texto.
+2. Seções-resposta com tabela ou gráfico no texto, já no HTML da `tabela-e-grafico` (nunca `<table>` solta).
 3. Origem do topo do ranking e o que é temporário.
 4. Regras de uso e desconto, com a lei lida e com link (dinheiro público).
 5. **"Como saber o da sua cidade"** (ou do seu caso): lista completa ou passo a passo com link da base e régua de comparação.
