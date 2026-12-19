@@ -94,6 +94,48 @@ if tem video; then
   ok "HyperFrames pronto"
 fi
 
+# 4a. Atualização automática: todo dia, só os pacotes da Loup (nenhum outro plugin), sem senha nem chave.
+passo "Atualização automática dos pacotes da Loup (todo dia)"
+META_LOUP="$HOME/LOUP/.loup"
+mkdir -p "$META_LOUP" "$HOME/Library/LaunchAgents"
+ATUALIZADOR="$META_LOUP/atualizar-loup.sh"
+cat > "$ATUALIZADOR" <<'ATUALIZAR'
+#!/usr/bin/env bash
+# Atualiza os pacotes da Loup (loja loup-habilidades-conteudo). Criado pelo instalador da Loup.
+# Roda sozinho todo dia pelo agendador do Mac (br.com.loupbr.atualizar). Não mexe em outro plugin.
+LOJA="loup-habilidades-conteudo"
+LOG="$HOME/LOUP/.loup/atualizacao.log"
+PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$PATH"; export PATH
+{
+  echo "== $(date '+%Y-%m-%d %H:%M')"
+  if ! command -v claude >/dev/null 2>&1; then echo "Claude Code não encontrado"; else
+    claude plugin marketplace update "$LOJA" 2>&1
+    INST=$(claude plugin list 2>/dev/null)
+    for p in conteudo-loup video-loup; do
+      if printf '%s' "$INST" | grep -q "$p@$LOJA"; then echo "$p: $(claude plugin update "$p@$LOJA" 2>&1)"; fi
+    done
+  fi
+} >> "$LOG" 2>&1
+tail -n 200 "$LOG" > "$LOG.tmp" && mv "$LOG.tmp" "$LOG"
+ATUALIZAR
+chmod +x "$ATUALIZADOR"
+PLIST="$HOME/Library/LaunchAgents/br.com.loupbr.atualizar.plist"
+cat > "$PLIST" <<PLISTXML
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>br.com.loupbr.atualizar</string>
+  <key>ProgramArguments</key><array><string>/bin/bash</string><string>$ATUALIZADOR</string></array>
+  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>7</integer><key>Minute</key><integer>43</integer></dict>
+  <key>RunAtLoad</key><false/>
+</dict>
+</plist>
+PLISTXML
+launchctl unload "$PLIST" >/dev/null 2>&1 || true
+if launchctl load "$PLIST" >/dev/null 2>&1; then ok "atualização diária agendada (todo dia às 07:43; registro em $META_LOUP/atualizacao.log)"
+else printf '    \033[33mAVISO: não deu para agendar a atualização diária. Os pacotes atualizam quando este instalador rodar de novo.\033[0m\n'; fi
+
 # 5. Pasta do site
 passo "Pasta do site"
 PASTA="$HOME/LOUP/$DOMINIO"

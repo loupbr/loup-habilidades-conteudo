@@ -116,6 +116,43 @@ if ($pedidos -contains 'video') {
   Ok 'HyperFrames pronto'
 }
 
+# 4a. Atualização automática: todo dia, só os pacotes da Loup (nenhum outro plugin), sem senha nem chave.
+Passo 'Atualização automática dos pacotes da Loup (todo dia)'
+$raizLoup = Join-Path $env:USERPROFILE 'LOUP'
+$metaLoup = Join-Path $raizLoup '.loup'
+New-Item -ItemType Directory -Force -Path $metaLoup | Out-Null
+$atualizador = Join-Path $metaLoup 'atualizar-loup.ps1'
+Gravar $atualizador @'
+# Atualiza os pacotes da Loup (loja loup-habilidades-conteudo). Criado pelo instalador da Loup.
+# Roda sozinho todo dia pela tarefa "Loup - atualizar habilidades". Não mexe em outro plugin.
+$ErrorActionPreference = 'Continue'
+$loja = 'loup-habilidades-conteudo'
+$log = Join-Path $PSScriptRoot 'atualizacao.log'
+$env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User') + ';' + (Join-Path $env:USERPROFILE '.local\bin')
+$linhas = @("== $(Get-Date -Format 'yyyy-MM-dd HH:mm')")
+if (-not (Get-Command claude -ErrorAction SilentlyContinue)) { $linhas += 'Claude Code não encontrado' }
+else {
+  $linhas += (& claude plugin marketplace update $loja 2>&1 | Out-String).Trim()
+  $instalados = (& claude plugin list 2>&1) -join "`n"
+  foreach ($p in @('conteudo-loup', 'video-loup')) {
+    if ($instalados -match [regex]::Escape("$p@$loja")) { $linhas += "$p`: " + ((& claude plugin update "$p@$loja" 2>&1 | Out-String).Trim()) }
+  }
+}
+$antigo = @(); if (Test-Path $log) { $antigo = @(Get-Content $log -Encoding UTF8 | Select-Object -Last 200) }
+[IO.File]::WriteAllLines($log, @($antigo + $linhas), (New-Object Text.UTF8Encoding $false))
+'@
+$tarefa = 'Loup - atualizar habilidades'
+$agendou = $false
+try {
+  $acao = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument ("-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$atualizador`"")
+  $quando = New-ScheduledTaskTrigger -Daily -At '07:43'
+  $ajustes = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 15)
+  Register-ScheduledTask -TaskName $tarefa -Action $acao -Trigger $quando -Settings $ajustes -Description 'Atualiza os pacotes da Loup (conteudo-loup e video-loup). Criada pelo instalador da Loup.' -Force | Out-Null
+  $agendou = $true
+} catch { }
+if ($agendou) { Ok "tarefa '$tarefa' agendada (todo dia às 07:43; registro em $metaLoup\atualizacao.log)" }
+else { Write-Host "    AVISO: não deu para agendar a atualização diária. Os pacotes atualizam quando este instalador rodar de novo." -ForegroundColor Yellow }
+
 # 5. Pasta do site
 Passo 'Pasta do site'
 $raiz = Join-Path $env:USERPROFILE 'LOUP'

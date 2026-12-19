@@ -64,7 +64,23 @@ claude plugin install video-loup@loup-habilidades-conteudo
 claude plugin list
 ```
 
-Para o vídeo, também: FFmpeg, Node.js, uv e `npx -y hyperframes@latest skills`. Para atualizar depois: `claude plugin marketplace update loup-habilidades-conteudo`.
+Para o vídeo, também: FFmpeg, Node.js, uv e `npx -y hyperframes@latest skills`. Para atualizar depois, veja a seção abaixo.
+
+## Atualizar em outro cliente
+
+**Sozinho, todo dia.** Desde a versão 1.5.1, o instalador agenda uma atualização diária às 07:43: a tarefa "Loup - atualizar habilidades" no Windows e `br.com.loupbr.atualizar` no Mac. Ela atualiza só os pacotes desta loja (`conteudo-loup` e `video-loup`, se estiverem instalados), não mexe em outro plugin e não usa senha. O registro fica em `LOUP/.loup/atualizacao.log`, na sua pasta de usuário. Quem instalou antes da 1.5.1 ganha a atualização diária rodando o instalador de novo, com o mesmo comando de "Instalar com um comando".
+
+**Na mão, a qualquer hora** (PowerShell no Windows ou Terminal no Mac):
+
+```
+claude plugin marketplace update loup-habilidades-conteudo
+claude plugin update conteudo-loup@loup-habilidades-conteudo
+claude plugin update video-loup@loup-habilidades-conteudo
+```
+
+O terceiro comando só serve para quem usa o vídeo. Depois de atualizar, feche e abra o Claude de novo.
+
+**Conferir a versão:** `claude plugin list`. Toda rodada de conteúdo também escreve no relatório `Pacote conteudo-loup X, regras Y` e avisa quando há versão nova.
 
 ## Antes de agendar: preparar o computador
 
