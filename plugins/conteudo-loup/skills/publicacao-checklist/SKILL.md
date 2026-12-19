@@ -49,12 +49,7 @@ Tudo pela REST no navegador do usuário, logado no painel: `wordpress-rest-naveg
 
 ## 6. Tabelas
 
-```html
-<figure class="wp-block-table is-style-stripes"><table><thead>…</thead><tbody>…</tbody></table>
-<figcaption>Fonte: órgão, base. Dados consultados em dd/mm/aaaa.</figcaption></figure>
-```
-
-Sem `style=` dentro da tabela (o tema cuida do celular). Tabelas do mesmo tipo com as mesmas colunas e na mesma ordem. Confira antes de gravar e de novo na releitura. No relatório: "tabelas revisadas: N, fora do padrão: 0".
+Tabela e gráfico seguem a `tabela-e-grafico`: HTML pronto, já no padrão, nas cores do site (`conteudo/marca.json`), dentro de bloco HTML. **Nunca `<table>` solta**: sem o invólucro `<figure class="wp-block-table ... lb-tabela">`, o tema não reconhece a tabela e ela sai crua. Tabelas do mesmo tipo com as mesmas colunas e na mesma ordem. Confira antes de gravar e de novo na releitura (`tabela-e-grafico`, seção 4). No relatório: "tabelas: N no padrão, N convertidas; gráficos: N".
 
 ## 7. Volume e modo
 

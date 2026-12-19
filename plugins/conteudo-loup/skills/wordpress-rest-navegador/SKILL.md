@@ -73,6 +73,8 @@ Muitos sites ficam atrás de um firewall (ModSecurity, cPGuard, Cloudflare, plug
 
 ## 3. Criar, rascunho e publicação
 
+**Antes de todo POST com `content`:** confira tabelas e gráficos pela `tabela-e-grafico`, seção 4. `<table>` solta não vai para o site.
+
 **Padrão: rascunho.** Publicar direto só quando a linha editorial disser **modo publicar** E o tema não for sensível. Política, eleição, saúde e remédio, justiça ou crime com nome de pessoa, finanças e investimento, acidentes e mortes, e menores de idade ficam **sempre em rascunho**, para o cliente revisar. Volume: o total do dia da linha editorial, somando todas as frentes (`controle-volume-rodada`).
 
 1. **Crie o rascunho completo pela REST** (`status:'draft'`): `title`, `content`, `excerpt`, `slug`, `categories`, `tags`, `featured_media`, `meta` e `author`. Com o rascunho bem montado, o editor só serve para revisar e publicar.

@@ -45,6 +45,7 @@ Faça os passos na ordem. Anote cada achado (o que estava, o que ficou, a fonte)
 5. **Imagem.** A imagem destacada e as do corpo precisam de crédito na legenda (autor e licença, ou "Divulgação/<órgão>"). Foto do Wikimedia Commons: autor e licença como aparecem na página do arquivo no Commons. Sem crédito e com origem descoberta: escreva o crédito. Origem que não dá para descobrir ou sem licença: tire a imagem e ponha a imagem padrão do site (linha editorial), pela `imagem-licenca-verificada`. Texto alternativo (`alt`) vazio: preencha descrevendo a imagem.
 6. **SEO.** Pela habilidade do plugin da linha editorial (`lb-seo-otimizacao-post`, `yoast-otimizacao-post` ou `rank-math-otimizacao-post`): palavra-chave foco, título de SEO e descrição preenchidos e dentro dos limites. Campo vazio: preencha a partir do título e do primeiro parágrafo. Rode `plugins-do-site-deteccao` uma vez por rodada antes de gravar SEO.
 7. **Básico do texto.** Erro de digitação, palavra repetida, frase cortada, parágrafo duplicado, título com caixa ou pontuação errada. Corrija só o que é erro.
+8. **Tabela e gráfico.** Tabela crua (`<table>` fora de `<figure class="wp-block-table ... lb-tabela">`, sem `thead` ou sem fonte) ou gráfico fora do padrão: converta pela `tabela-e-grafico`, seção 4, com as cores de `conteudo/marca.json` (sem o arquivo, leia a identidade antes). Não muda nenhum número. Vale também para matéria de autor humano: é correção de formato. Anote no registro "tabela convertida".
 
 ## 3. Gravar a correção
 
