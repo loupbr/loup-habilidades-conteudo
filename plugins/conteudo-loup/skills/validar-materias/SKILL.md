@@ -76,6 +76,7 @@ Curto, nesta ordem:
 3. As correções principais (fato ou número trocado, com a fonte).
 4. O que ficou "não conferido" e por quê (fonte fora do ar, login pedido etc.).
 5. O que o cliente precisa fazer (entrar de novo no painel, revisar rascunho).
+6. A linha das versões: `Pacote conteudo-loup X, regras Y`, mais o aviso "atualize" quando houver versão nova (`automacao-conteudo`, seção 4.1).
 
 ## 6. Agendar a validação (`agendar validação`)
 

@@ -112,7 +112,13 @@ Site de versão antiga, com uma tarefa geral ("faça a rodada de hoje"): continu
 8. **Conferência**: `publicacao-checklist`.
 9. **Salvar no site**: `wordpress-rest-navegador`, em rascunho (ou publicado, se a linha editorial permitir e o tema não for sensível).
 10. **Registrar** a linha em `conteudo/publicadas.md` (com a frente). Se a linha editorial tem "Sessão longa até" e faltam 10 dias ou menos, ponha no relatório: "entre de novo no painel marcando Lembrar-me para renovar o login por 60 dias". Se a rodada é de uma frente, atualize o radar dela: o que foi feito, o que ficou "a verificar" e os descartes com o motivo.
-11. **Relatório** ao cliente, curto: o que saiu (título, situação, link), as fontes, o que foi descartado e por quê, e o que ele precisa fazer (revisar rascunho, entrar de novo no painel etc.).
+11. **Relatório** ao cliente, curto: o que saiu (título, situação, link), as fontes, o que foi descartado e por quê, e o que ele precisa fazer (revisar rascunho, entrar de novo no painel etc.). A última linha é a das versões (seção 4.1).
+
+### 4.1 Versão do pacote e das regras (toda rodada)
+
+1. **Versão instalada:** leia o `version` de `.claude-plugin/plugin.json` deste pacote, duas pastas acima da pasta desta habilidade, e a linha "Versão das regras" de `regras-editoriais.md`, na pasta do pacote.
+2. **Versão mais nova:** leia `https://raw.githubusercontent.com/loupbr/loup-habilidades-conteudo/main/plugins/conteudo-loup/.claude-plugin/plugin.json`. É o GitHub público do pacote, não o site do cliente, então pode ser por leitura direta. Se não abrir, escreva "não conferida" e siga.
+3. **Escreva no relatório:** `Pacote conteudo-loup X, regras Y`. Se a versão da main for mais nova, acrescente: "Há versão nova (Z): atualize". O comando para atualizar está no README do pacote, seção "Atualizar em outro cliente". A atualização diária deve fazer isso sozinha; se ela não fez, diga também a data da última linha de `~/LOUP/.loup/atualizacao.log` (ou "sem registro de atualização automática: rode o instalador de novo").
 
 ## Quando parar e avisar
 
