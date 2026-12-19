@@ -79,7 +79,7 @@ Nota abaixo de 79: confira nesta ordem tamanho, frase-chave no slug, alt da imag
 1. Frase-chave: se vazia, uma que **já esteja no slug publicado** (slug não se troca).
 2. Título SEO, metadescrição, Facebook e Twitter; resumo nos tamanhos do site.
 3. `alt` da imagem com a frase-chave, escrito **a partir do título e da legenda do autor**. **Não trocar a foto nem o crédito.**
-4. Categorias: acrescentar a que falta, nunca remover a do autor. Tags já existentes com 3+ posts.
+4. Categorias: acrescentar a que falta, nunca remover a do autor. Tags: completar até 3 a 5 ligadas ao assunto (`regras-editoriais.md`, regra 7), existente primeiro.
 5. Links internos 3 a 5 e externos 2 a 3 oficiais.
 6. Tamanho até 600 palavras (Rank Math), só com os blocos permitidos abaixo; limpar parágrafo vazio e erro de digitação evidente.
 7. Abrir o editor, Salvar/Atualizar, purgar e conferir a URL pública.
