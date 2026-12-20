@@ -24,10 +24,10 @@ Serve para post novo e para post já publicado (inclusive de outro autor). Nonce
 | Metadescrição | 120 a 160 caracteres, com a frase-chave |
 | **Alt da imagem destacada** | Contém a frase-chave **literal e inteira** (2 pontos) |
 | Tamanho | Mínimo 600 palavras **pela contagem do Rank Math** (~6% abaixo da bruta). Mirar 650+ |
-| Subtítulo | Frase-chave literal em pelo menos um H2 (30% a 75% dos títulos, nunca todos) |
+| Subtítulo | Frase-chave num H2 só quando ficar natural (a regra 6 de `regras-editoriais.md` manda; aceite perder esse ponto a forçar o subtítulo) |
 | Densidade | 0,5% a 2,5%: para 900 palavras, 5 a 7 ocorrências literais, do começo ao fim |
 | Links externos | 2 a 3 oficiais, **sem nofollow** (seção 4) |
-| Primeiro bloco | Parágrafo, nunca título; frase-chave na primeira frase |
+| Primeiro bloco | Parágrafo, nunca título; lead de notícia, com a frase-chave só se couber natural |
 
 Nota abaixo de 79: confira nesta ordem tamanho, frase-chave no slug, alt da imagem, número no título, frase-chave em subtítulo e links externos.
 
