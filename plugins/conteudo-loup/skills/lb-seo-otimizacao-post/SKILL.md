@@ -28,7 +28,7 @@ Campos de redes do plugin detectado (ex.: LB Social, se o site tiver) vão no me
 
 ## Regras
 
-- Portal de notícia: título com a palavra-alvo no começo. Site de empresa: palavra-alvo ligada ao serviço da página, conforme a linha editorial.
-- Palavra-alvo no H1, nas primeiras 100 palavras e num H2; links internos com âncora exata.
+- Portal de notícia: só o título SEO (o do Google) começa pela palavra-alvo; o título da matéria é jornalístico, com o fato principal. Site de empresa: palavra-alvo ligada ao serviço da página, conforme a linha editorial.
+- Palavra-alvo só onde soa natural (`regras-editoriais.md`, regra 6): de preferência no lead e uma ou duas vezes no texto; H2 não precisa conter. Nunca "Palavra-chave: ..." no começo de frase, título ou subtítulo. Links internos em palavras do texto, pela regra 8.
 - Reescrita mantém o slug. Não inventar fato nem prometer posição.
 - Relatar: nota do LB SEO, campos gravados e pendências.

@@ -16,7 +16,7 @@ Qualquer nota que o Yoast pinte de verde serve, inclusive com **um item amarelo 
 | Campo | Regra |
 |---|---|
 | `_yoast_wpseo_focuskw` | Frase natural, repetível literalmente, 2 a 5 palavras. **Nunca usada antes no site** |
-| `_yoast_wpseo_title` | **Máx. 60 caracteres** contando o sufixo do site. Frase-chave no começo |
+| `_yoast_wpseo_title` | **Máx. 60 caracteres** contando o sufixo do site. Frase-chave no começo (só este título; o da matéria é jornalístico, regra 6 de `regras-editoriais.md`) |
 | `_yoast_wpseo_metadesc` | **120 a 130 caracteres**, com a frase-chave e um verbo de ação |
 | `_yoast_wpseo_opengraph-title` | Até ~60 caracteres, **diferente do título SEO** |
 | `_yoast_wpseo_opengraph-description` | 110 a 130 caracteres, com o dado mais forte da matéria |

@@ -28,13 +28,14 @@ Tudo pela REST no navegador do usuário, logado no painel: `wordpress-rest-naveg
 
 - **Autor e categorias:** os da linha editorial, usando só IDs que existem (lidos na REST). Não crie categoria nova sem o cliente pedir.
 - **Tags: 3 a 5, obrigatórias** (`regras-editoriais.md`, regra 7). Pessoas, lugares e temas da matéria; use a tag existente quando houver (busca pela REST) e crie a que faltar; nunca tag genérica com o nome do site, "notícias" ou a categoria repetida. **Com menos de 3 tags, a matéria não é publicada.**
-- **SEO:** palavra-chave, título SEO de até ~60 caracteres com a palavra no começo, descrição de 120 a 160, título e imagem de compartilhamento (Open Graph), categoria principal. Aprovado = análise do plugin sem item reprovado.
+- **SEO:** palavra-chave, título SEO (o do Google) de até ~60 caracteres com a palavra no começo; o título que o leitor vê é jornalístico e não precisa começar por ela (`regras-editoriais.md`, regra 6), descrição de 120 a 160, título e imagem de compartilhamento (Open Graph), categoria principal. Aprovado = análise do plugin sem item reprovado.
 - **Redes** (se o site tiver plugin de redes, no mesmo pedido REST): 3 a 5 pontos de até 140 caracteres; legenda de 1 a 3 frases; hashtags do fato e dos personagens, não só as da marca; roteiro de vídeo de 60 a 110 palavras terminando com "Leia no <nome do site>"; campo "não publicar nas redes" ligado em correção, nota sensível ou morte com nome em destaque.
 
 ## 4. Texto
 
 - Matéria de dado, ranking ou explicação: `materia-com-pergunta`.
 - Fonte primária citada com link (`fonte-primaria-dados-abertos-br`). **Sem fonte confiável, não escreve.** Rede social nunca é fonte única.
+- **Links internos: de 2 a 4, no próprio texto** (`regras-editoriais.md`, regra 8): em palavras da frase, para matérias publicadas do mesmo site (achadas no índice, seção 1.2 da `wordpress-rest-navegador`). Nunca "clique aqui", nem link solto, nem para a própria matéria, nem dois para a mesma. Sem matéria relacionada, sai sem link e sem inventar. Nada de bloco "Leia também" no fim.
 - Não copiar texto de outro site: só citação curta, entre aspas, com link.
 - Nada de acusação sem documento oficial, boato ou vida privada. Concorrentes proibidos na linha editorial não são citados nem linkados.
 - Site de empresa: o texto fala do assunto do cliente e termina com uma chamada simples para o contato ou o serviço. Portal de notícia: pode terminar convidando o leitor a comentar.
