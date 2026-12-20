@@ -107,13 +107,13 @@ Site de versão antiga, com uma tarefa geral ("faça a rodada de hoje"): continu
    Faça uma lista curta de candidatas dentro dos assuntos da linha editorial e da área de cobertura.
 3. **Portão**: `controle-volume-rodada`. Descarta o repetido (90 dias), o que não traz informação nova e o que está fora da linha editorial. Nenhuma candidata passou? Encerra sem escrever e diz por quê. Isso é um resultado bom, não uma falha.
 4. **Apuração**: `fonte-primaria-dados-abertos-br` e as fontes preferidas da linha editorial. Guarda os links usados. Sem fonte confiável, volta ao passo 2 ou encerra.
-5. **Texto**: `materia-com-pergunta`. De 600 a 1.200 palavras, tese no primeiro parágrafo, seção de serviço (o que o leitor faz com isso), links para 2 matérias do próprio site e 2 a 3 fontes externas. Tabela e gráfico já no HTML da `tabela-e-grafico`, nas cores de `conteudo/marca.json` (sem o arquivo, leia a identidade antes de escrever).
+5. **Texto**: `materia-com-pergunta`. De 600 a 1.200 palavras, tese no primeiro parágrafo, seção de serviço (o que o leitor faz com isso), de 2 a 4 links para matérias publicadas do próprio site, em palavras do texto (`regras-editoriais.md`, regra 8; sem matéria relacionada, sem link), e 2 a 3 fontes externas. Tabela e gráfico já no HTML da `tabela-e-grafico`, nas cores de `conteudo/marca.json` (sem o arquivo, leia a identidade antes de escrever).
 6. **Imagem**: `imagem-licenca-verificada`. Sem licença, sem imagem.
 7. **SEO**: a habilidade do plugin da linha editorial (`lb-seo-otimizacao-post`, `yoast-otimizacao-post` ou `rank-math-otimizacao-post`).
 8. **Conferência**: `publicacao-checklist`.
 9. **Salvar no site**: `wordpress-rest-navegador`, em rascunho (ou publicado, se a linha editorial estiver em modo publicar; assunto sensível só fica em rascunho se `Assunto sensível em rascunho: sim`, e antes passa nas proteções da regra 3).
 10. **Registrar** a linha em `conteudo/publicadas.md` (com a frente). Se a linha editorial tem "Sessão longa até" e faltam 10 dias ou menos, ponha no relatório: "entre de novo no painel marcando Lembrar-me para renovar o login por 60 dias". Se a rodada é de uma frente, atualize o radar dela: o que foi feito, o que ficou "a verificar" e os descartes com o motivo.
-11. **Relatório** ao cliente, curto: o que saiu (título, situação, link), as fontes, o que foi descartado e por quê, e o que ele precisa fazer (revisar rascunho, entrar de novo no painel etc.). A última linha é a das versões (seção 4.1).
+11. **Relatório** ao cliente, curto: o que saiu (título, situação, link, quantos links internos no texto ou "sem link interno: nenhuma matéria relacionada"), as fontes, o que foi descartado e por quê, e o que ele precisa fazer (revisar rascunho, entrar de novo no painel etc.). A última linha é a das versões (seção 4.1).
 
 ### 4.1 Versão do pacote e das regras (toda rodada)
 

@@ -35,6 +35,7 @@ Tudo pela REST no navegador do usuário, logado no painel: `wordpress-rest-naveg
 
 - Matéria de dado, ranking ou explicação: `materia-com-pergunta`.
 - Fonte primária citada com link (`fonte-primaria-dados-abertos-br`). **Sem fonte confiável, não escreve.** Rede social nunca é fonte única.
+- **Links internos: de 2 a 4, no próprio texto** (`regras-editoriais.md`, regra 8): em palavras da frase, para matérias publicadas do mesmo site (achadas no índice, seção 1.2 da `wordpress-rest-navegador`). Nunca "clique aqui", nem link solto, nem para a própria matéria, nem dois para a mesma. Sem matéria relacionada, sai sem link e sem inventar. Nada de bloco "Leia também" no fim.
 - Não copiar texto de outro site: só citação curta, entre aspas, com link.
 - Nada de acusação sem documento oficial, boato ou vida privada. Concorrentes proibidos na linha editorial não são citados nem linkados.
 - Site de empresa: o texto fala do assunto do cliente e termina com uma chamada simples para o contato ou o serviço. Portal de notícia: pode terminar convidando o leitor a comentar.

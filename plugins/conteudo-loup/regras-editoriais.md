@@ -1,6 +1,6 @@
 # Regras editoriais da automação de conteúdo
 
-**Versão das regras: 1.1.0 (19/12/2026)**
+**Versão das regras: 1.2.0 (20/12/2026)**
 
 Fonte única das regras editoriais. Vale para toda rodada (frente, matéria avulsa, validação) e para toda automação que use este pacote. As habilidades seguem estas regras; quando uma habilidade disser outra coisa, vale este arquivo.
 
@@ -27,6 +27,13 @@ Quem muda uma regra: muda aqui, sobe a versão das regras e a do pacote e anota 
    - **crie a que faltar:** `POST /wp-json/wp/v2/tags` com `{name}`, nome com a grafia certa (nome próprio com maiúscula, tema em minúscula). Tag nova vale para nome de pessoa, lugar, órgão ou evento que a matéria trata;
    - **nunca tag genérica:** o nome do site, "notícias", "destaque", o nome do estado sozinho num site que só fala daquele estado, a categoria repetida como tag, ou uma frase inteira;
    - **matéria sem tag não sai:** com menos de 3 tags, a matéria não é publicada nem salva como pronta. A conferência antes de gravar (`publicacao-checklist` e `wordpress-rest-navegador`, seção 3) barra. A validação (`validar-materias`) completa as que já estão no ar.
+8. **Links internos no próprio texto: de 2 a 4.** Toda matéria leva de **2 a 4 links** para matérias do mesmo site sobre o assunto, colocados **em palavras do próprio texto**. Motivo: o "Leia também" no fim da matéria afasta o leitor dos comentários e dos outros chamados para ação; o link no meio do texto não.
+   - **onde:** na expressão que já faz parte da frase (o nome do órgão, do lugar, do tema ou do fato que a outra matéria cobre). Nunca "clique aqui", "saiba mais", "leia também" nem o endereço solto;
+   - **para onde:** só matérias **publicadas** do próprio site. Rascunho, agendada e página de outro site não valem;
+   - **como achar:** no índice do site que a regra 4 já consulta (`wordpress-rest-navegador`, seção 1.2), procure pelo assunto e pelas tags da matéria e escolha as mais próximas. Guarde o endereço (`link`) de cada uma;
+   - **sem repetir:** nenhum link para a própria matéria e nenhum par de links para a mesma matéria. Cada link vai em uma expressão diferente;
+   - **sem relacionada, sem link:** se o site não tem matéria publicada sobre o assunto, a matéria sai sem link interno, sem inventar e sem forçar uma ligação fraca. Se achar só uma, vale uma. O relatório diz "sem link interno: nenhuma matéria relacionada";
+   - **não substitui** o link para a fonte oficial; esse segue como está.
 
 ## Versões das regras
 
@@ -34,3 +41,4 @@ Quem muda uma regra: muda aqui, sobe a versão das regras e a do pacote e anota 
 |---|---|---|
 | 1.0.0 | 19/12/2026 | Arquivo criado com as regras 1 a 6 e a regra 7 (tags de 3 a 5, obrigatórias) |
 | 1.1.0 | 19/12/2026 | Regra 3: assunto sensível publica direto, com as proteções; rascunho só se o cliente ligar "Assunto sensível em rascunho" |
+| 1.2.0 | 20/12/2026 | Regra 8: de 2 a 4 links internos no próprio texto, para matérias publicadas do mesmo site; sem relacionada, sem link |

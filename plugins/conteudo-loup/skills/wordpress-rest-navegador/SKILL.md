@@ -174,7 +174,8 @@ Confira no mesmo HTML a categoria principal e o `rel` dos links externos. O What
 ## 8. Links internos e acervo
 
 - Buscar post por `?slug=` é mais confiável que por `search=`.
-- Para achar matérias relacionadas, `?tags=<id>&per_page=6&orderby=date` rende mais que busca por texto.
+- Para achar matérias relacionadas, procure primeiro no índice guardado (seção 1.2), só entre as de `status=publish`; a reserva é `?tags=<id>&status=publish&per_page=6&orderby=date`, que rende mais que busca por texto.
+- **Link interno no texto** (`regras-editoriais.md`, regra 8): de 2 a 4 por matéria, cada um em uma expressão da própria frase (`<a href="<link da matéria>">expressão</a>`), sem repetir matéria e sem apontar para a própria. Rascunho e agendada não entram. Sem relacionada, nenhum link. Confira o `id` do post que está gravando contra o `id` do link antes de salvar.
 - Para ver quais posts recentes têm poucos links internos, leia os últimos 50 a 200 posts (`_fields=id,slug,title,content`, páginas de 50) e conte os `href` para o próprio domínio em cada um.
 
 ## 9. Antes de encerrar
