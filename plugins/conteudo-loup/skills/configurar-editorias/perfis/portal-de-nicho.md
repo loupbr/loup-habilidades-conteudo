@@ -26,6 +26,6 @@ Os horários são sugestões e alguns se cruzam: na etapa 4, as frentes escolhid
 
 ## Regras do perfil
 
-- Saúde, remédio e finanças: sempre rascunho. Nunca recomendação individual.
+- Saúde, remédio e finanças: regra 3 de `regras-editoriais.md` (publicam direto, com as proteções; rascunho se o cliente ligar "Assunto sensível em rascunho"). Nunca recomendação individual.
 - Preço só da página oficial, com a data. Sem "o melhor" e sem ranking pago.
 - Notícia de site estrangeiro só como pista: a matéria cita a fonte primária e diz se o produto ou a regra vale no Brasil.

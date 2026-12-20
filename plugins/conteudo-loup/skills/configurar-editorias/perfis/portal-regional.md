@@ -5,8 +5,8 @@ Portal que cobre o que acontece num lugar. As frentes abaixo funcionam em qualqu
 ## Perguntas do perfil (somam com as gerais da etapa 2)
 
 1. Alcance: só a cidade, a cidade e as vizinhas (quais), a região ou o estado inteiro?
-2. Política: cobre? Com que foco? O padrão é o que os eleitos do lugar fizeram, com fonte oficial e sem opinião, sempre em rascunho.
-3. Polícia e trânsito: cobre? Ocorrência com nome de pessoa é tema sensível e sai sempre em rascunho. Muitos portais preferem só serviço (interdição, operação, alerta).
+2. Política: cobre? Com que foco? O padrão é o que os eleitos do lugar fizeram, com fonte oficial e sem opinião, pela regra 3 de `regras-editoriais.md` (publica direto, com as proteções; rascunho se o cliente ligar "Assunto sensível em rascunho").
+3. Polícia e trânsito: cobre? Ocorrência com nome de pessoa é tema sensível: publica direto com as proteções da regra 3 de `regras-editoriais.md` (sem nome de menor, sem acusação), ou vai a rascunho se o cliente ligar "Assunto sensível em rascunho". Muitos portais preferem só serviço (interdição, operação, alerta).
 4. Esporte: quais clubes e quais esportes? Tem atleta da cidade em destaque?
 5. Festas e eventos que o portal não pode perder (os 5 maiores do ano).
 6. Economia principal da cidade (indústria, porto, agro, turismo, comércio): o portal quer frente própria para ela?

@@ -33,7 +33,7 @@ Os horários são sugestões e alguns se cruzam: na etapa 4, as frentes escolhid
 ## Regras do perfil
 
 - Conselho de classe com regra de publicidade: siga a regra do conselho. Exemplos: medicina (sem promessa de resultado, sem antes e depois, sem preço), advocacia (informativo, sem captação), odontologia, psicologia, contabilidade. Na dúvida, rascunho e aviso.
-- Saúde, justiça e finanças: sempre rascunho (regra geral).
+- Saúde, justiça e finanças: seguem a regra 3 de `regras-editoriais.md` (publicam direto, com as proteções; rascunho só se o cliente ligar "Assunto sensível em rascunho").
 - Preço de serviço só se o cliente mandar, com validade.
 - Nada de depoimento ou caso inventado. Nome de cliente final só com autorização registrada na linha editorial.
 - Quantidade: no máximo 1 a 2 por dia útil. Para a maioria das empresas, 1 artigo perene por semana e 1 notícia do setor por dia útil já é muito.

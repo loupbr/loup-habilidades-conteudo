@@ -107,7 +107,7 @@ A automação é dividida em **frentes**: cada frente é uma editoria do site co
 | `testar frente <nome>` | Faz uma rodada de verdade, em rascunho, para você conferir. |
 | `agendar frentes` | Cria um agendamento por frente aprovada. |
 | `revisar frentes` | Depois de 2 semanas: corta horário vazio, ajusta e sugere frente nova. |
-| `validar matérias` | Confere as matérias publicadas nas últimas 48 horas (fatos e números nas fontes, links, SEO, crédito da imagem) e corrige direto no site. Assunto sensível publicado volta para rascunho, com aviso. Tudo fica em `conteudo/validacao.md`. |
+| `validar matérias` | Confere as matérias publicadas nas últimas 48 horas (fatos e números nas fontes, links, SEO, crédito da imagem) e corrige direto no site. Assunto sensível publicado fica publicado se passar nas proteções (sem nome de menor, sem dado pessoal, imagem revisada, linguagem que não acusa); se não passar, ou se o cliente ligou "assunto sensível em rascunho", volta para rascunho, com aviso. Tudo fica em `conteudo/validacao.md`. |
 | `agendar validação` | Cria a tarefa diária de validação (duas vezes por dia). |
 
 Quando o Claude abrir o painel do site no navegador dele, **você mesmo** digita usuário e senha. Nunca mande senha pela conversa. Os agendamentos só rodam com o computador ligado e o Claude aberto.
@@ -149,7 +149,7 @@ Com o plugin de redes no site (LB Social), escreva `redes sociais` para ver a si
 
 - Sem fonte confiável, não escreve. Sem licença, não usa imagem nem música. Nunca imagem gerada por IA de pessoa real.
 - Logo nunca é redesenhado nem gerado por IA.
-- Política, eleição, saúde, justiça, finanças, acidentes e menores de idade: sempre rascunho. Se uma dessas aparecer publicada, a validação devolve para rascunho e avisa.
+- Política, eleição, saúde, justiça, finanças, acidentes e menores de idade: publicam direto, com as proteções (sem nome de menor, sem dado pessoal exposto, imagem revisada, linguagem que não acusa). O cliente pode ligar a opção "Assunto sensível em rascunho" para receber essas matérias em rascunho. Matéria que falha numa proteção sem correção volta para rascunho e avisa.
 - A validação corrige o que é erro (fato, número, link, SEO, crédito), sempre com fonte, e registra o antes e o depois. Não despublica nem apaga matéria.
 - Toda matéria sai com 3 a 5 tags ligadas ao assunto (pessoas, lugares, temas); sem tag, não publica. As regras editoriais completas estão em `plugins/conteudo-loup/regras-editoriais.md`.
 - Padrão de 1 matéria por dia útil, no máximo 3 por dia.

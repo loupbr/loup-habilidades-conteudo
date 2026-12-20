@@ -12,7 +12,7 @@ Leia antes: `automacao-conteudo` (regras que nunca mudam), `automacao-conteudo/c
 ## Regras
 
 - **Nunca despublica nem apaga.** Matéria publicada continua publicada, corrigida. Não vai para a lixeira, não muda de endereço (`slug`) nem de data.
-- **A única exceção é assunto sensível.** Política e eleição, saúde e remédio, justiça ou crime com nome de pessoa, finanças e investimento, acidentes e mortes, menores de idade: se uma dessas estiver **publicada**, volta para **rascunho** e o relatório avisa no topo, com o motivo e o link do rascunho. Quem decide publicar de novo é o cliente.
+- **A exceção é a falha de proteção em assunto sensível.** Assunto sensível (política e eleição, saúde e remédio, justiça ou crime com nome de pessoa, finanças e investimento, acidentes e mortes, menores de idade) **publicado continua publicado**, desde que passe nas proteções da regra 3 de `regras-editoriais.md`: sem nome de menor, sem dado pessoal exposto, imagem revisada, linguagem que não acusa. Falhou numa proteção: corrija o texto ou a imagem (tire o nome, o dado ou a acusação). Se não der para corrigir com fonte, a matéria volta para **rascunho** e o relatório avisa no topo, com o motivo e o link do rascunho. Se a linha editorial tiver `Assunto sensível em rascunho: sim`, o assunto sensível publicado volta sempre para rascunho. Quem decide publicar de novo é o cliente.
 - **Corrigir com fonte, nunca de cabeça.** Fato ou número só muda quando a fonte citada (ou a fonte oficial original) mostra outro valor. Se a fonte não abre ou não traz o dado, o texto não muda: o trecho entra no relatório como "não conferido".
 - **Afirmação sem fonte nenhuma que a confirme**: tire a frase (ou o número) do texto e registre. Se sem ela a matéria perde o sentido, ela vai para **rascunho** e o relatório explica. Isso não conta como despublicar: é a mesma regra do "sem fonte, sem matéria".
 - **Mexer no mínimo.** Corrige o erro, não reescreve a matéria nem muda o tom. Título só muda se estiver errado (fato, número, nome) ou se passar do limite do SEO.
@@ -34,7 +34,7 @@ Sem post na janela: registre "nada a validar" e encerre.
 
 Faça os passos na ordem. Anote cada achado (o que estava, o que ficou, a fonte).
 
-1. **Assunto sensível?** Pela categoria, pelo título e pelo texto. Sim e publicado: passa para rascunho (`status:'draft'`), anota e vai para a próxima matéria. Não corrige o resto: quem revisa é o cliente.
+1. **Assunto sensível?** Pela categoria, pelo título e pelo texto. Sim: leia `Assunto sensível em rascunho` na linha editorial. Com `sim` e publicado: passa para rascunho (`status:'draft'`), anota e vai para a próxima matéria, sem corrigir o resto (quem revisa é o cliente). Com `não` ou sem a linha (padrão): confira as quatro proteções (menor de idade, dado pessoal, imagem, linguagem que não acusa), corrija o que falhar e siga a conferência normal; só vai para rascunho se a falha não puder ser corrigida com fonte.
 2. **Fontes.** Ache os links de fonte (a seção **Fontes** no fim, quando houver, e os links no corpo). A matéria precisa de pelo menos uma fonte confiável. Fonte da lista de proibidas da linha editorial: troque por fonte permitida com o mesmo dado, ou tire o trecho.
 3. **Fatos e números.** Para cada dado concreto (número, data, valor, nome, cargo, lugar, prazo), abra a fonte citada e confira. Use `fonte-primaria-dados-abertos-br` quando a fonte for dado aberto. Diferente na fonte: corrija o texto e, se o erro estiver no título ou no resumo, corrija lá também. Nome de pessoa e de órgão escritos exatamente como na fonte oficial.
 4. **Links.** Teste cada link do texto com uma leitura leve (`fetch` com `method:'HEAD'`, ou `GET` se o site recusar `HEAD`), um por vez:
@@ -84,7 +84,7 @@ Uma tarefa agendada, pelo mesmo recurso das frentes (`configurar-editorias`, eta
 - **Nome**: `<site>: validação (todo dia <hora>)`.
 - **Pasta**: a pasta do site.
 - **Quando**: todo dia, uma vez no meio do dia e outra no fim da tarde, depois das ondas de publicação (ex.: 12h13 e 18h17). Pelo menos 40 minutos longe de qualquer frente, porque usam o mesmo Chrome; minutos quebrados, nunca hora cheia.
-- **Texto**: "Use a habilidade validar-materias: confira as matérias publicadas nas últimas 48 horas, corrija o que estiver errado direto no site, ponha em rascunho só as de assunto sensível que estiverem publicadas, registre tudo em conteudo/validacao.md e me diga o que foi feito."
+- **Texto**: "Use a habilidade validar-materias: confira as matérias publicadas nas últimas 48 horas, corrija o que estiver errado direto no site, confira as proteções do assunto sensível (e ponha em rascunho só as que não passarem, ou todas as sensíveis se a linha editorial pedir), registre tudo em conteudo/validacao.md e me diga o que foi feito."
 
 Anote a tarefa em `conteudo/frentes.md` (linha "validação") para a `revisar frentes` enxergar.
 

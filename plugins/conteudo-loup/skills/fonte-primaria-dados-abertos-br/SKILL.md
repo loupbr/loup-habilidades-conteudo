@@ -111,7 +111,7 @@ Ponto de partida: **reverifique antes de publicar**, endpoints mudam.
 
 **PDF oficial:** o `WebFetch` resume bem, mas pode errar campo isolado. Número crítico: abra o PDF no navegador e confira na tela.
 
-Política, eleição, saúde, justiça e finanças apurados aqui viram **sempre rascunho**, nunca publicação direta.
+Política, eleição, saúde, justiça e finanças apurados aqui seguem a regra 3 de `regras-editoriais.md`: publicam direto, com as proteções, e só ficam em rascunho se a linha editorial tiver `Assunto sensível em rascunho: sim`.
 
 ### 3.1 Defeso eleitoral
 
