@@ -77,6 +77,23 @@ Muitos sites ficam atrás de um firewall (ModSecurity, cPGuard, Cloudflare, plug
 
 **Tags antes de gravar** (`regras-editoriais.md`, regra 7): o POST leva `tags` com 3 a 5 IDs. Para cada termo (pessoa, lugar, tema), procure `GET /wp-json/wp/v2/tags?search=<termo>&_fields=id,name,count&per_page=20` e use a tag existente; se não houver, crie com `POST /wp-json/wp/v2/tags` (`{name}`) e use o `id` devolvido. Uma chamada por vez, no ritmo da seção 1.2. Com menos de 3 IDs, não grave como pronta: fica em rascunho e o relatório diz por quê. Depois de gravar, confira pela REST (`?_fields=id,tags&context=edit`) que as tags ficaram.
 
+**Títulos antes de gravar** (`regras-editoriais.md`, regra 6): no mesmo script do POST, compare `title` com o título SEO do plugin detectado (`_lb_seo_titulo`, `_yoast_wpseo_title` ou `rank_math_title`) e meça com `.length`. Barre a gravação, corrija e confira de novo quando:
+
+- os dois forem iguais (ignorando maiúsculas e espaços), ou o título SEO estiver vazio ou só com o modelo do plugin (`{titulo}`, `%%title%%`, `%title%`);
+- o título SEO passar de 65 caracteres;
+- o `title` começar com prefixo de formato ("Vídeo:", "Vídeo;", "Fotos:", "Veja:") ou seguir o molde "X: Y" (tema, dois-pontos, complemento). O título do leitor é frase de notícia com sujeito e verbo; o molde com dois-pontos fica só no título SEO.
+
+```js
+const seo = meta._lb_seo_titulo ?? meta._yoast_wpseo_title ?? meta.rank_math_title ?? '';
+const norm = s => s.trim().toLowerCase().replace(/\s+/g, ' ');
+const erros = [];
+if (!seo || /^\{titulo\}|^%%?title%%?/.test(seo.trim()) || norm(seo) === norm(title)) erros.push('títulos iguais ou SEO vazio');
+if (seo.length > 65) erros.push(`título SEO com ${seo.length} caracteres`);
+if (/^(v[íi]deo|fotos?|veja|ao vivo)\s*[:;]/i.test(title)) erros.push('prefixo de formato no título');
+if (/^[^:"“]{3,70}:\s(?!["“])/.test(title)) // dois-pontos antes de citação ("Prefeito diz: “...”") passa erros.push('título do leitor no molde "X: Y"');
+if (erros.length) throw new Error('Não gravar: ' + erros.join('; '));
+```
+
 **Padrão: rascunho.** Publicar direto quando a linha editorial disser **modo publicar**. Assunto sensível (política, eleição, saúde e remédio, justiça ou crime com nome de pessoa, finanças e investimento, acidentes e mortes, menores de idade) segue o mesmo modo, **depois de passar nas proteções** da regra 3 de `regras-editoriais.md`; só fica em rascunho se a linha editorial tiver `Assunto sensível em rascunho: sim`. Volume: o total do dia da linha editorial, somando todas as frentes (`controle-volume-rodada`).
 
 1. **Crie o rascunho completo pela REST** (`status:'draft'`): `title`, `content`, `excerpt`, `slug`, `categories`, `tags`, `featured_media`, `meta` e `author`. Com o rascunho bem montado, o editor só serve para revisar e publicar.
