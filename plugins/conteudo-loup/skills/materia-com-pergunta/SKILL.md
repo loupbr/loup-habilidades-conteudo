@@ -44,7 +44,7 @@ Vizinha óbvia que ficou de fora: diga por quê.
 
 ## 5. Escrita
 
-- **Título:** termo + promessa + achado ("Repasse X: o que é e quanto sua cidade recebe"). O título de compartilhamento pode ser pergunta ao leitor sobre o caso dele, nunca de contagem ("Quantos morrem..."). Sem caça-clique.
+- **Título que o leitor vê:** frase de notícia com sujeito e verbo, que conta o achado ("Sua cidade recebe menos do repasse X do que a vizinha; veja quanto"), sem o molde "Tema: número" e com no máximo um número (`regras-editoriais.md`, regra 6). O molde "termo: promessa" ("Repasse X: o que é e quanto sua cidade recebe") fica só para o título do Google, que começa pela palavra-chave, tem até ~60 caracteres e nunca é igual ao do leitor. O título de compartilhamento pode ser pergunta ao leitor sobre o caso dele, nunca de contagem ("Quantos morrem..."). Sem caça-clique.
 - **Lead:** a 1ª frase define o termo ou afirma a tese; a 2ª traz o achado, com no máximo dois números da mesma base.
 - **Linha fina** conta a conclusão. **Intertítulos afirmam**, não só rotulam.
 - **Um parágrafo, uma base.** Sem jargão de relatório. Conectivo só com função, não para agradar a nota de legibilidade do plugin de SEO.

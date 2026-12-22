@@ -64,7 +64,7 @@ Como decidir:
 | Gravação pela REST | nativa (`meta` do post) | só com `show_in_rest` | `show_in_rest` ou `rankmath/v1/updateMeta` |
 | Critério para publicar | análise do plugin sem item reprovado | SEO e Legibilidade verdes | nota do Rank Math |
 
-Limites de tamanho: os da habilidade do ramo. As regras editoriais valem para os três: palavra-chave no começo do título, Open Graph diferente do título SEO na forma, imagem JPEG abaixo de 600 KB e com pelo menos 600 px de largura.
+Limites de tamanho: os da habilidade do ramo. As regras editoriais valem para os três: palavra-chave no começo do título SEO (só nele; o título do post é frase de notícia e nunca igual ao SEO, regra 6), Open Graph diferente do título SEO na forma, imagem JPEG abaixo de 600 KB e com pelo menos 600 px de largura.
 
 Rotas de importação, sincronização ou gravação em lote que alguns plugins de SEO oferecem gravam em massa: **só com pedido do cliente**.
 

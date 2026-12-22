@@ -28,7 +28,16 @@ Tudo pela REST no navegador do usuário, logado no painel: `wordpress-rest-naveg
 
 - **Autor e categorias:** os da linha editorial, usando só IDs que existem (lidos na REST). Não crie categoria nova sem o cliente pedir.
 - **Tags: 3 a 5, obrigatórias** (`regras-editoriais.md`, regra 7). Pessoas, lugares e temas da matéria; use a tag existente quando houver (busca pela REST) e crie a que faltar; nunca tag genérica com o nome do site, "notícias" ou a categoria repetida. **Com menos de 3 tags, a matéria não é publicada.**
-- **SEO:** palavra-chave, título SEO (o do Google) de até ~60 caracteres com a palavra no começo; o título que o leitor vê é jornalístico e não precisa começar por ela (`regras-editoriais.md`, regra 6), descrição de 120 a 160, título e imagem de compartilhamento (Open Graph), categoria principal. Aprovado = análise do plugin sem item reprovado.
+- **Dois títulos** (`regras-editoriais.md`, regra 6):
+  - **o que o leitor vê** (título do post, H1 e capa): frase de notícia com sujeito e verbo, que conta o fato; sem o molde "Palavra-chave: complemento" ou "Tema: número"; no máximo um número, só se for o centro da notícia; sem prefixo de formato ("Vídeo:", "Vídeo;", "Fotos:");
+  - **o do Google** (título SEO): começa pela palavra-chave, até ~60 caracteres, nunca igual ao do leitor.
+- **Conferência dos títulos antes de gravar.** Meça no script (`.length`) e compare os dois. **Não grave** se:
+  - os dois títulos forem iguais, ou o título SEO estiver vazio ou só com o modelo do plugin (`{titulo}`, `%%title%%`, `%title%`);
+  - o título SEO passar de 65 caracteres;
+  - o título do leitor começar com prefixo de formato ou seguir o molde "X: Y".
+
+  Corrija e confira de novo. Exemplo: "Recesso de Natal em Barreiras: prefeitura fecha de 24 a 31 de dezembro e só volta no dia 4" vira, para o leitor, "Prefeitura de Barreiras fecha no recesso de Natal e só reabre em 4 de janeiro" e, para o Google, "Recesso de Natal em Barreiras: prefeitura fecha até 31/12". Mais exemplos na regra 6.
+- **SEO:** palavra-chave, título SEO (acima), descrição de 120 a 160, título e imagem de compartilhamento (Open Graph), categoria principal. Aprovado = análise do plugin sem item reprovado e títulos aprovados na conferência acima.
 - **Redes** (se o site tiver plugin de redes, no mesmo pedido REST): 3 a 5 pontos de até 140 caracteres; legenda de 1 a 3 frases; hashtags do fato e dos personagens, não só as da marca; roteiro de vídeo de 60 a 110 palavras terminando com "Leia no <nome do site>"; campo "não publicar nas redes" ligado em correção, nota sensível ou morte com nome em destaque.
 
 ## 4. Texto
