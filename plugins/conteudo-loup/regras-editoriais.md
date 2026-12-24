@@ -1,6 +1,6 @@
 # Regras editoriais da automação de conteúdo
 
-**Versão das regras: 1.3.0 (22/12/2026)**
+**Versão das regras: 1.4.0 (24/12/2026)**
 
 Fonte única das regras editoriais. Vale para toda rodada (frente, matéria avulsa, validação) e para toda automação que use este pacote. As habilidades seguem estas regras; quando uma habilidade disser outra coisa, vale este arquivo.
 
@@ -61,6 +61,24 @@ Quem muda uma regra: muda aqui, sobe a versão das regras e a do pacote e anota 
    - **sem repetir:** nenhum link para a própria matéria e nenhum par de links para a mesma matéria. Cada link vai em uma expressão diferente;
    - **sem relacionada, sem link:** se o site não tem matéria publicada sobre o assunto, a matéria sai sem link interno, sem inventar e sem forçar uma ligação fraca. Se achar só uma, vale uma. O relatório diz "sem link interno: nenhuma matéria relacionada";
    - **não substitui** o link para a fonte oficial; esse segue como está.
+9. **Assunto em série: agrupar as relacionadas e manter um guia.** Quando o site cobre o mesmo assunto em várias matérias, uma por etapa (concurso, obra, licitação, processo seletivo, festa anual, campanha de vacinação, CPI), as matérias são **agrupadas** e o assunto ganha **uma página única** (o guia), atualizada a cada etapa. Motivo: com uma matéria por etapa, o Google divide a força entre elas, e nas buscas gerais nenhuma aparece. Caso real: o Portal do Cerrado tinha 17 matérias sobre o concurso de Formosa do Rio Preto. Em 24 horas, as buscas por "resultado" deram 63 cliques em 563 impressões; as buscas gerais ("concurso formosa do rio preto 2026") deram 2 cliques em 238. Um site menor, só da cidade, ficou na frente.
+   - **o que é série:** 3 ou mais matérias publicadas do site nos últimos 12 meses sobre o mesmo fato que continua (mesmo concurso, mesma obra, mesmo processo). Ache no índice da regra 4 pelas tags em comum (lugar + órgão ou tema) e pelas palavras do título. Assunto parecido, mas diferente (ex.: o processo seletivo da Saúde e o concurso da Prefeitura), não é a mesma série: o guia avisa que é outro;
+   - **antes de criar, procurar:** guia publicado ou em **rascunho** sobre o assunto (regra 4). Se existe, atualize esse; nunca crie outro. Rascunho de guia parado, com "[APURAR]" ou dado vencido, é pendência: complete com as matérias publicadas e as fontes oficiais e publique;
+   - **o que o guia tem:**
+     - resposta direta no primeiro parágrafo (em que etapa está e qual a próxima data);
+     - "Atualizado em <data>" visível;
+     - resumo em tabela;
+     - o cronograma em vigor, com a fonte;
+     - a história em ordem, com link para cada matéria da série;
+     - onde acompanhar (página oficial).
+
+     O título do leitor tem sujeito e verbo. O título do Google começa pelo assunto com o ano (ex.: "Concurso de Formosa do Rio Preto 2026: resultado e cronograma"). O guia é a exceção da regra 8: ele linka todas as matérias da série;
+   - **matéria nova da série:**
+     - leva no texto um link para o guia, que conta entre os links da regra 8;
+     - o título do Google começa pela **busca daquela etapa**, com o termo oficial e o ano (ex.: "Resultado do concurso de Formosa do Rio Preto 2026 saiu"), e a descrição traz "resultado parcial" e o nome da organizadora;
+     - depois de gravar a matéria, o guia é atualizado no mesmo dia (etapa, datas, link novo, "Atualizado em");
+   - **matérias antigas da série:** ganham, depois do primeiro parágrafo, uma frase com link para o guia (ex.: "O cronograma mudou várias vezes desde então. As datas em vigor estão no guia do concurso de ..., atualizado a cada novidade."). O resto não se reescreve: a matéria antiga continua contando o que era verdade no dia;
+   - **revisão:** a validação (`validar-materias`, passo 11) agrupa as matérias da janela por assunto e lista no relatório, na seção "Assuntos em série", cada série com o número de matérias, se tem guia e o que foi feito. O que pedir decisão fica em rascunho e vai para o relatório: guia novo em assunto sensível, duas séries que parecem a mesma, matéria duplicada que devia virar uma só. A revisão nunca apaga matéria, nem muda o endereço, nem redireciona; juntar duas matérias com redirecionamento só com o ok do cliente.
 
 ## Versões das regras
 
@@ -70,3 +88,4 @@ Quem muda uma regra: muda aqui, sobe a versão das regras e a do pacote e anota 
 | 1.1.0 | 19/12/2026 | Regra 3: assunto sensível publica direto, com as proteções; rascunho só se o cliente ligar "Assunto sensível em rascunho" |
 | 1.2.0 | 20/12/2026 | Regra 8: de 2 a 4 links internos no próprio texto, para matérias publicadas do mesmo site; sem relacionada, sem link. Regra 6: palavra-chave natural (título jornalístico, só o título do Google começa pela palavra-chave, sem frase forçada) |
 | 1.3.0 | 22/12/2026 | Regra 6: título que o leitor vê é frase de notícia com sujeito e verbo, sem molde "X: Y", sem prefixo de formato e com no máximo um número; título do Google começa pela palavra-chave, até ~60 caracteres e nunca igual ao do leitor; conferência antes de gravar barra títulos iguais, Google acima de 65 caracteres, prefixo e molde "X: Y" |
+| 1.4.0 | 24/12/2026 | Regra 9: assunto em série (3 ou mais matérias do mesmo fato que continua) ganha um guia único, atualizado a cada etapa; a matéria nova linka o guia e tem o título do Google pela busca da etapa; as matérias antigas ganham a frase com link para o guia; a validação agrupa as relacionadas e lista as séries no relatório |
