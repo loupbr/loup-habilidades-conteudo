@@ -1,6 +1,6 @@
 ---
 name: validar-materias
-description: Valida as matérias publicadas no site nas últimas 48 horas, de qualquer origem (automação na nuvem, rodada no computador ou pessoa), pelo Chrome do cliente, e corrige sozinha o que estiver errado. Confere fatos e números nas fontes citadas e conserta links quebrados, SEO incompleto e imagem sem crédito. Matéria de assunto sensível que estiver publicada volta para rascunho, com aviso. Use na tarefa agendada de validação, quando o cliente escrever "validar matérias", "validar publicadas", "conferir as matérias de hoje" ou "agendar validação".
+description: Valida as matérias publicadas no site nas últimas 48 horas, de qualquer origem (automação na nuvem, rodada no computador ou pessoa), pelo Chrome do cliente, e corrige sozinha o que estiver errado. Confere fatos e números nas fontes citadas e conserta links quebrados, SEO incompleto e imagem sem crédito. Agrupa as matérias do mesmo assunto em série e mantém o guia do assunto (regra 9). Matéria de assunto sensível que estiver publicada volta para rascunho, com aviso. Use na tarefa agendada de validação, quando o cliente escrever "validar matérias", "validar publicadas", "conferir as matérias de hoje" ou "agendar validação".
 ---
 
 # Validação das matérias publicadas
@@ -48,6 +48,13 @@ Faça os passos na ordem. Anote cada achado (o que estava, o que ficou, a fonte)
 8. **Tabela e gráfico.** Tabela crua (`<table>` fora de `<figure class="wp-block-table ... lb-tabela">`, sem `thead` ou sem fonte) ou gráfico fora do padrão: converta pela `tabela-e-grafico`, seção 4, com as cores de `conteudo/marca.json` (sem o arquivo, leia a identidade antes). Não muda nenhum número. Vale também para matéria de autor humano: é correção de formato. Anote no registro "tabela convertida".
 9. **Tags.** Matéria com menos de 3 tags: complete até 3 a 5 ligadas ao assunto (pessoas, lugares e temas do texto), pela `regras-editoriais.md`, regra 7: tag existente primeiro, crie a que faltar. Tag genérica com o nome do site: tire e troque por uma do assunto. Não tira tag certa que o autor pôs. Vale também para matéria de autor humano. Grave só o campo `tags` e anote "tags completadas".
 10. **Links internos.** Matéria com menos de 2 links para matérias publicadas do próprio site: acrescente até 2 a 4, em palavras do texto, pela regra 8 de `regras-editoriais.md` (busca no índice, só publicadas, sem link para a própria matéria nem repetido, nunca "clique aqui"). Sem matéria relacionada, deixe como está e anote "sem link interno: nenhuma relacionada". Matéria de autor humano: só acrescente, sem mudar o texto; se já tem link interno bom, não mexe. Grave só `content` e anote "links internos acrescentados".
+11. **Assunto em série (agrupar as relacionadas).** Feita a conferência das matérias da janela, agrupe-as por assunto, pela regra 9 de `regras-editoriais.md`. Para cada matéria, procure no índice do site (12 meses, publicadas **e rascunhos**) as que tratam do mesmo fato que continua: tags em comum (lugar + órgão ou tema) e palavras do título. Com 3 ou mais publicadas, é uma série. Para cada série:
+    - **sem guia:** procure um rascunho de guia parado (com "[APURAR]" ou dado vencido) e complete esse. Se não houver, crie o guia pela regra 9, só com o que está nas matérias publicadas e nas fontes oficiais. Publique no modo da linha editorial; assunto sensível ou dado que não deu para conferir ficam em rascunho, com aviso no relatório;
+    - **com guia:** confira se ele tem a etapa, as datas e o link da matéria mais nova; atualize o que faltar e a data de "Atualizado em";
+    - **matérias da série:** a mais nova precisa do link para o guia no texto e do título do Google pela busca da etapa (regra 9). As antigas recebem, depois do primeiro parágrafo, a frase com link para o guia, se ainda não tiverem. Não reescreva o resto;
+    - **pede decisão** (não faça, só relate): duas séries que parecem a mesma, matéria duplicada que devia virar uma só, juntar com redirecionamento.
+
+    Grave só `content` (e o SEO da matéria mais nova) e anote "série: guia criado / atualizado / frase do guia em N matérias".
 
 ## 3. Gravar a correção
 
@@ -75,9 +82,10 @@ Curto, nesta ordem:
 1. **Voltaram para rascunho** (se houver): título, motivo, link do rascunho no painel. É a parte que o cliente precisa ver.
 2. Quantas matérias foram conferidas, quantas corrigidas, quantas sem mudança.
 3. As correções principais (fato ou número trocado, com a fonte).
-4. O que ficou "não conferido" e por quê (fonte fora do ar, login pedido etc.).
-5. O que o cliente precisa fazer (entrar de novo no painel, revisar rascunho).
-6. A linha das versões: `Pacote conteudo-loup X, regras Y`, mais o aviso "atualize" quando houver versão nova (`automacao-conteudo`, seção 4.1).
+4. **Assuntos em série:** cada série encontrada (assunto, quantas matérias, link do guia), o que foi feito (guia criado, atualizado, frase do guia acrescentada) e o que pede decisão do cliente.
+5. O que ficou "não conferido" e por quê (fonte fora do ar, login pedido etc.).
+6. O que o cliente precisa fazer (entrar de novo no painel, revisar rascunho).
+7. A linha das versões: `Pacote conteudo-loup X, regras Y`, mais o aviso "atualize" quando houver versão nova (`automacao-conteudo`, seção 4.1).
 
 ## 6. Agendar a validação (`agendar validação`)
 
@@ -85,7 +93,7 @@ Uma tarefa agendada, pelo mesmo recurso das frentes (`configurar-editorias`, eta
 - **Nome**: `<site>: validação (todo dia <hora>)`.
 - **Pasta**: a pasta do site.
 - **Quando**: todo dia, uma vez no meio do dia e outra no fim da tarde, depois das ondas de publicação (ex.: 12h13 e 18h17). Pelo menos 40 minutos longe de qualquer frente, porque usam o mesmo Chrome; minutos quebrados, nunca hora cheia.
-- **Texto**: "Use a habilidade validar-materias: confira as matérias publicadas nas últimas 48 horas, corrija o que estiver errado direto no site, confira as proteções do assunto sensível (e ponha em rascunho só as que não passarem, ou todas as sensíveis se a linha editorial pedir), registre tudo em conteudo/validacao.md e me diga o que foi feito."
+- **Texto**: "Use a habilidade validar-materias: confira as matérias publicadas nas últimas 48 horas, corrija o que estiver errado direto no site, confira as proteções do assunto sensível (e ponha em rascunho só as que não passarem, ou todas as sensíveis se a linha editorial pedir), agrupe as matérias do mesmo assunto em série e mantenha o guia de cada uma (regra 9), registre tudo em conteudo/validacao.md e me diga o que foi feito."
 
 Anote a tarefa em `conteudo/frentes.md` (linha "validação") para a `revisar frentes` enxergar.
 
