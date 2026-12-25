@@ -56,9 +56,11 @@ Faça os passos na ordem. Anote cada achado (o que estava, o que ficou, a fonte)
 
     Grave só `content` (e o SEO da matéria mais nova) e anote "série: guia criado / atualizado / frase do guia em N matérias".
 
+12. **Matéria com vídeo sem o formato "Vídeo".** Matéria da janela com vídeo no texto (bloco Incorporar do YouTube, bloco Vídeo com mp4, ou iframe do YouTube colado como HTML) e formato Padrão: grave só `format: "video"` (regra 10 de `regras-editoriais.md`) e anote "formato vídeo". Não mexe no texto nem na ordem dos blocos. Vídeo só como link no meio da frase, dentro de grupo ou colunas, ou matéria do editor clássico: não marca, e anota "vídeo fora de bloco: não sobe para o topo". O vídeo de apoio que aparece antes do vídeo da notícia vai para o relatório, para o cliente decidir; não troque a ordem sozinho.
+
 ## 3. Gravar a correção
 
-1. Monte só os campos que mudaram (`content`, `title`, `excerpt`, `featured_media`, `tags`, `meta` do SEO) e grave com `POST /wp-json/wp/v2/posts/<id>` pela `wordpress-rest-navegador`. Não envie `status`, `slug` nem `date`, salvo na volta para rascunho.
+1. Monte só os campos que mudaram (`content`, `title`, `excerpt`, `featured_media`, `tags`, `format`, `meta` do SEO) e grave com `POST /wp-json/wp/v2/posts/<id>` pela `wordpress-rest-navegador`. Não envie `status`, `slug` nem `date`, salvo na volta para rascunho.
 2. Confira pela REST (`context=edit`) que gravou, e como visitante que a página abre (limpe o cache como a `wordpress-rest-navegador` ensina).
 3. Duas tentativas de gravar com erro: pare a matéria, registre o erro (sem senha) e siga para a próxima.
 
