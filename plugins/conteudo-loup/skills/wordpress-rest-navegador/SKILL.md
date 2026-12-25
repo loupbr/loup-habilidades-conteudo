@@ -96,7 +96,7 @@ if (erros.length) throw new Error('Não gravar: ' + erros.join('; '));
 
 **Padrão: rascunho.** Publicar direto quando a linha editorial disser **modo publicar**. Assunto sensível (política, eleição, saúde e remédio, justiça ou crime com nome de pessoa, finanças e investimento, acidentes e mortes, menores de idade) segue o mesmo modo, **depois de passar nas proteções** da regra 3 de `regras-editoriais.md`; só fica em rascunho se a linha editorial tiver `Assunto sensível em rascunho: sim`. Volume: o total do dia da linha editorial, somando todas as frentes (`controle-volume-rodada`).
 
-1. **Crie o rascunho completo pela REST** (`status:'draft'`): `title`, `content`, `excerpt`, `slug`, `categories`, `tags`, `featured_media`, `meta` e `author`. Com o rascunho bem montado, o editor só serve para revisar e publicar.
+1. **Crie o rascunho completo pela REST** (`status:'draft'`): `title`, `content`, `excerpt`, `slug`, `categories`, `tags`, `featured_media`, `meta` e `author`, e `format: "video"` quando a matéria tem vídeo no texto (`regras-editoriais.md`, regra 10). Com o rascunho bem montado, o editor só serve para revisar e publicar.
 2. Abra o editor (`post.php?post=<id>&action=edit&nocache=<ts>`) e espere ~10 s.
 3. **Publicar é clique no botão, não JavaScript.** Ache o botão "Publicar" da barra superior (`find` + clique pelo `ref`). O painel lateral abre com um segundo "Publicar", que às vezes fica fora da tela porque a animação não termina. Destrave:
 

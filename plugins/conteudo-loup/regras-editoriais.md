@@ -1,6 +1,6 @@
 # Regras editoriais da automação de conteúdo
 
-**Versão das regras: 1.4.0 (24/12/2026)**
+**Versão das regras: 1.5.0 (25/12/2026)**
 
 Fonte única das regras editoriais. Vale para toda rodada (frente, matéria avulsa, validação) e para toda automação que use este pacote. As habilidades seguem estas regras; quando uma habilidade disser outra coisa, vale este arquivo.
 
@@ -79,6 +79,14 @@ Quem muda uma regra: muda aqui, sobe a versão das regras e a do pacote e anota 
      - depois de gravar a matéria, o guia é atualizado no mesmo dia (etapa, datas, link novo, "Atualizado em");
    - **matérias antigas da série:** ganham, depois do primeiro parágrafo, uma frase com link para o guia (ex.: "O cronograma mudou várias vezes desde então. As datas em vigor estão no guia do concurso de ..., atualizado a cada novidade."). O resto não se reescreve: a matéria antiga continua contando o que era verdade no dia;
    - **revisão:** a validação (`validar-materias`, passo 11) agrupa as matérias da janela por assunto e lista no relatório, na seção "Assuntos em série", cada série com o número de matérias, se tem guia e o que foi feito. O que pedir decisão fica em rascunho e vai para o relatório: guia novo em assunto sensível, duas séries que parecem a mesma, matéria duplicada que devia virar uma só. A revisão nunca apaga matéria, nem muda o endereço, nem redireciona; juntar duas matérias com redirecionamento só com o ok do cliente.
+10. **Matéria com vídeo: formato "Vídeo" e o vídeo como bloco.** Toda matéria que tem um vídeo no texto (YouTube, Shorts ou arquivo mp4 do site) sai com o **formato de post "Vídeo"**. Motivo: o Google só indexa o vídeo quando ele é o conteúdo principal da página ("O vídeo não está em uma página de exibição" no Search Console). No Portal do Cerrado, em 25/12/2026, eram 258 vídeos fora do Google e 1 indexado. Com o formato, o tema LB Tema Portal (3.0.0-rc53 ou mais nova) põe o primeiro vídeo logo abaixo do título, no lugar da imagem destacada, e o LB SEO (1.22.0 ou mais novo) marca esse vídeo para o Google, YouTube ou mp4. A informação fica gravada na própria matéria, que é o que o cliente marca à mão:
+    - **onde marcar:** no editor do WordPress, painel da direita, caixa **Formato** › **Vídeo**. Pela REST, `format: "video"` no mesmo pedido que grava a matéria (`wordpress-rest-navegador`, seção 3). Matéria sem vídeo no texto fica no formato **Padrão**;
+    - **o vídeo é um bloco, no primeiro nível do texto:** bloco **Incorporar** (ou "YouTube") com o endereço do vídeo, ou bloco **Vídeo** com o mp4 enviado à mídia do site. Não vale: link no meio da frase, vídeo dentro de grupo ou colunas, nem matéria no editor clássico. O tema sobe o **primeiro** vídeo do texto. Por isso o vídeo principal da notícia é o primeiro bloco de vídeo, e o de apoio vem depois;
+    - **o vídeo tem a ver com a notícia:** só entra vídeo que mostra o fato ou explica a matéria (o momento do acidente, a entrevista, a fala oficial). Vídeo genérico ou de outro assunto não entra só para ganhar o formato;
+    - **legenda com crédito:** o bloco de vídeo leva legenda com o que mostra e a fonte (ex.: "Câmera de segurança mostra a colisão. Vídeo: reprodução/redes sociais"), como as fotos da regra 1;
+    - **mp4 com capa:** a imagem destacada da matéria é a capa do mp4 para o Google. Matéria com mp4 precisa de imagem destacada (ou da capa do próprio vídeo, no bloco);
+    - **título sem "Vídeo:":** o formato não muda a regra 6. O título do leitor continua sem prefixo de formato; "vídeo mostra" ou "câmera flagra" no meio da frase está certo;
+    - **revisão:** a validação (`validar-materias`, passo 12) acha as matérias da janela com vídeo e sem o formato e marca o formato "Vídeo". Não mexe no texto.
 
 ## Versões das regras
 
@@ -89,3 +97,4 @@ Quem muda uma regra: muda aqui, sobe a versão das regras e a do pacote e anota 
 | 1.2.0 | 20/12/2026 | Regra 8: de 2 a 4 links internos no próprio texto, para matérias publicadas do mesmo site; sem relacionada, sem link. Regra 6: palavra-chave natural (título jornalístico, só o título do Google começa pela palavra-chave, sem frase forçada) |
 | 1.3.0 | 22/12/2026 | Regra 6: título que o leitor vê é frase de notícia com sujeito e verbo, sem molde "X: Y", sem prefixo de formato e com no máximo um número; título do Google começa pela palavra-chave, até ~60 caracteres e nunca igual ao do leitor; conferência antes de gravar barra títulos iguais, Google acima de 65 caracteres, prefixo e molde "X: Y" |
 | 1.4.0 | 24/12/2026 | Regra 9: assunto em série (3 ou mais matérias do mesmo fato que continua) ganha um guia único, atualizado a cada etapa; a matéria nova linka o guia e tem o título do Google pela busca da etapa; as matérias antigas ganham a frase com link para o guia; a validação agrupa as relacionadas e lista as séries no relatório |
+| 1.5.0 | 25/12/2026 | Regra 10: matéria com vídeo no texto (YouTube, Shorts ou mp4) sai com o formato de post "Vídeo" (caixa Formato no editor; `format: "video"` pela REST), com o vídeo principal como primeiro bloco de vídeo do texto, legenda com crédito e, no mp4, imagem destacada como capa; a validação marca o formato nas que ficaram sem |
