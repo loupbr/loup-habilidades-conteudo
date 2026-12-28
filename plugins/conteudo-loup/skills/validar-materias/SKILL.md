@@ -5,7 +5,7 @@ description: Valida as matérias publicadas no site nas últimas 48 horas, de qu
 
 # Validação das matérias publicadas
 
-A automação pode publicar direto (a da nuvem publica por padrão, com uma seção **Fontes** no fim e foto do Wikimedia Commons com o crédito na legenda). Esta habilidade é a segunda leitura: roda no Claude do computador do cliente, como tarefa agendada, abre cada matéria recente no Chrome e **corrige direto no WordPress** o que estiver errado. Não pergunta nada durante a rodada: decide pelas regras abaixo e conta tudo no relatório.
+A automação pode publicar direto (a da nuvem publica por padrão, com a fonte citada pelo nome no texto e foto do Wikimedia Commons com o crédito na legenda). Esta habilidade é a segunda leitura: roda no Claude do computador do cliente, como tarefa agendada, abre cada matéria recente no Chrome e **corrige direto no WordPress** o que estiver errado. Não pergunta nada durante a rodada: decide pelas regras abaixo e conta tudo no relatório.
 
 Leia antes: `automacao-conteudo` (regras que nunca mudam), `automacao-conteudo/computador-e-chrome.md` (Chrome, login, permissões) e `wordpress-rest-navegador` (como gravar pela REST).
 
@@ -35,7 +35,7 @@ Sem post na janela: registre "nada a validar" e encerre.
 Faça os passos na ordem. Anote cada achado (o que estava, o que ficou, a fonte).
 
 1. **Assunto sensível?** Pela categoria, pelo título e pelo texto. Sim: leia `Assunto sensível em rascunho` na linha editorial. Com `sim` e publicado: passa para rascunho (`status:'draft'`), anota e vai para a próxima matéria, sem corrigir o resto (quem revisa é o cliente). Com `não` ou sem a linha (padrão): confira as quatro proteções (menor de idade, dado pessoal, imagem, linguagem que não acusa), corrija o que falhar e siga a conferência normal; só vai para rascunho se a falha não puder ser corrigida com fonte.
-2. **Fontes.** Ache os links de fonte (a seção **Fontes** no fim, quando houver, e os links no corpo). A matéria precisa de pelo menos uma fonte confiável. Fonte da lista de proibidas da linha editorial: troque por fonte permitida com o mesmo dado, ou tire o trecho.
+2. **Fontes.** Ache os links de fonte (a seção **Fontes** no fim, quando houver, e os links no corpo). A matéria precisa de pelo menos uma fonte confiável. Sem link no texto, a fonte é o órgão citado pelo nome: confira na página oficial dele e nos links de `conteudo/publicadas.md`. Fonte da lista de proibidas da linha editorial: troque por fonte permitida com o mesmo dado, ou tire o trecho. **Bloco no fim** (`regras-editoriais.md`, regra 11): achou seção, lista ou parágrafo "Fonte:"/"Fontes", guarde os links no relatório, confira que o texto diz a origem pelo nome (se não disser, ponha numa frase) e só então tire o bloco. Tire também a linha "Foto: ..." do fim quando a legenda da foto já traz o crédito.
 3. **Fatos e números.** Para cada dado concreto (número, data, valor, nome, cargo, lugar, prazo), abra a fonte citada e confira. Use `fonte-primaria-dados-abertos-br` quando a fonte for dado aberto. Diferente na fonte: corrija o texto e, se o erro estiver no título ou no resumo, corrija lá também. Nome de pessoa e de órgão escritos exatamente como na fonte oficial.
 4. **Links.** Teste cada link do texto com uma leitura leve (`fetch` com `method:'HEAD'`, ou `GET` se o site recusar `HEAD`), um por vez:
    - quebrado (404, domínio fora do ar): troque pelo endereço novo da mesma página, se a própria fonte o mostrar; senão, pela página oficial equivalente; sem substituto, tire o link e deixe o texto;

@@ -65,7 +65,7 @@ Regras do conteúdo:
 - Número só com o valor e a unidade (`R$ 4.978.460,00`, `-2,8%`), nas células da direita, com a classe `has-text-align-right`.
 - Quando somar, última linha `<tr><td><strong>Total</strong></td>…</tr>`.
 - Tabelas do mesmo tipo com as mesmas colunas e na mesma ordem.
-- `figcaption` sempre: `Fonte: órgão, documento ou base, data. Dados consultados em dd/mm/aaaa.`
+- `figcaption` sempre: `Fonte: órgão, documento ou base, data. Dados consultados em dd/mm/aaaa.` **Exceção:** se `conteudo/linha-editorial.md` disser `Fonte na legenda de tabela e gráfico: não` (`regras-editoriais.md`, regra 11), a origem e a data vão na frase antes da tabela ou do gráfico, e o `figcaption` só descreve o que ele mostra, sem a palavra "Fonte". Vale para todos os modelos abaixo.
 
 ### 2.1 Tema que formata (`tema_formata_tabela: true`)
 
@@ -141,14 +141,14 @@ As classes `lb-tabela` e `lb-grafico` são as mesmas da automação do app Loup 
 
 Confira o `content` inteiro:
 1. Nenhuma `<table>` fora de `<figure class="wp-block-table ... lb-tabela">`.
-2. Toda tabela com `thead`, `tbody` e `figcaption` com a fonte.
+2. Toda tabela com `thead`, `tbody` e `figcaption` com a fonte (ou, na exceção da seção 2, com a descrição, e a origem na frase anterior).
 3. Nenhum gráfico fora de `<figure class="lb-grafico">`, e nenhum que não passe na regra da seção 3.
 4. Cada tabela e gráfico dentro de `<!-- wp:html -->` … `<!-- /wp:html -->`.
 
 Achou tabela crua (escrita à mão no painel, vinda de rodada antiga ou de outro autor)? Converta, sem mudar nenhum número:
 - tire `style`, `width`, `border` e `class` antigos da tabela (no modelo 2.1) ou troque pelos do modelo 2.2;
 - primeira linha de títulos vira `thead` com `th`;
-- `<caption>` vira `figcaption`; sem fonte na tabela, use a fonte citada no parágrafo de antes ou na seção Fontes da matéria. Sem fonte nenhuma: não invente; deixe `Fonte: ver seção Fontes.` e avise no relatório;
+- `<caption>` vira `figcaption`; sem fonte na tabela, use a fonte citada no parágrafo de antes ou na seção Fontes, se a matéria antiga tiver uma. Sem fonte nenhuma: não invente; deixe a legenda só com a descrição e avise no relatório;
 - envolva no `figure` e no bloco HTML.
 
 No relatório da rodada: "tabelas: N no padrão, N convertidas; gráficos: N".

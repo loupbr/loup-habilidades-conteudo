@@ -1,6 +1,6 @@
 # Regras editoriais da automação de conteúdo
 
-**Versão das regras: 1.5.0 (25/12/2026)**
+**Versão das regras: 1.6.0 (28/12/2026)**
 
 Fonte única das regras editoriais. Vale para toda rodada (frente, matéria avulsa, validação) e para toda automação que use este pacote. As habilidades seguem estas regras; quando uma habilidade disser outra coisa, vale este arquivo.
 
@@ -87,6 +87,12 @@ Quem muda uma regra: muda aqui, sobe a versão das regras e a do pacote e anota 
     - **mp4 com capa:** a imagem destacada da matéria é a capa do mp4 para o Google. Matéria com mp4 precisa de imagem destacada (ou da capa do próprio vídeo, no bloco);
     - **título sem "Vídeo:":** o formato não muda a regra 6. O título do leitor continua sem prefixo de formato; "vídeo mostra" ou "câmera flagra" no meio da frase está certo;
     - **revisão:** a validação (`validar-materias`, passo 12) acha as matérias da janela com vídeo e sem o formato e marca o formato "Vídeo". Não mexe no texto.
+11. **Fonte dentro da frase, sem bloco "Fontes".** A matéria diz de onde veio a informação pelo **nome do órgão ou do veículo, numa frase do texto** ("segundo a Polícia Civil", "de acordo com o IBGE"). Motivo: a lista de fontes no fim dá cara de texto de robô (pedido do Bahia Política, 28/12/2026). A automação da nuvem já segue isto desde 16/12/2026.
+    - **não existe no fim da matéria:** seção, lista ou parágrafo "Fonte:", "Fontes" ou "Referências", nem a linha "Foto: ..." repetindo o crédito que já está na legenda;
+    - **a apuração não muda:** sem fonte confiável, sem matéria. Os links usados ficam em `conteudo/publicadas.md` e no relatório; no texto, link para a fonte só no nome do órgão, quando ajuda o leitor (edital, serviço, consulta);
+    - **tabela e gráfico:** a legenda leva a fonte, a não ser que a linha editorial diga `Fonte na legenda de tabela e gráfico: não`. Nesse caso, a frase antes da tabela diz a origem e a data dos dados, e a legenda só descreve a tabela, sem a palavra "Fonte";
+    - **foto:** nada muda, o crédito continua na legenda (regra 1);
+    - **revisão:** a validação (`validar-materias`, passo 2) tira o bloco que encontrar, depois de garantir que a origem está dita no texto.
 
 ## Versões das regras
 
@@ -98,3 +104,4 @@ Quem muda uma regra: muda aqui, sobe a versão das regras e a do pacote e anota 
 | 1.3.0 | 22/12/2026 | Regra 6: título que o leitor vê é frase de notícia com sujeito e verbo, sem molde "X: Y", sem prefixo de formato e com no máximo um número; título do Google começa pela palavra-chave, até ~60 caracteres e nunca igual ao do leitor; conferência antes de gravar barra títulos iguais, Google acima de 65 caracteres, prefixo e molde "X: Y" |
 | 1.4.0 | 24/12/2026 | Regra 9: assunto em série (3 ou mais matérias do mesmo fato que continua) ganha um guia único, atualizado a cada etapa; a matéria nova linka o guia e tem o título do Google pela busca da etapa; as matérias antigas ganham a frase com link para o guia; a validação agrupa as relacionadas e lista as séries no relatório |
 | 1.5.0 | 25/12/2026 | Regra 10: matéria com vídeo no texto (YouTube, Shorts ou mp4) sai com o formato de post "Vídeo" (caixa Formato no editor; `format: "video"` pela REST), com o vídeo principal como primeiro bloco de vídeo do texto, legenda com crédito e, no mp4, imagem destacada como capa; a validação marca o formato nas que ficaram sem |
+| 1.6.0 | 28/12/2026 | Regra 11: a fonte é dita pelo nome dentro da frase; não existe bloco "Fonte:" ou "Fontes" nem crédito de foto repetido no fim da matéria; opção `Fonte na legenda de tabela e gráfico: não` na linha editorial; a validação tira o bloco das matérias da janela |

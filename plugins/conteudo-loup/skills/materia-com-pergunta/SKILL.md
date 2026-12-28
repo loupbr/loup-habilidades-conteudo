@@ -48,7 +48,7 @@ Vizinha óbvia que ficou de fora: diga por quê.
 - **Lead:** a 1ª frase define o termo ou afirma a tese; a 2ª traz o achado, com no máximo dois números da mesma base.
 - **Linha fina** conta a conclusão. **Intertítulos afirmam**, não só rotulam.
 - **Um parágrafo, uma base.** Sem jargão de relatório. Conectivo só com função, não para agradar a nota de legibilidade do plugin de SEO.
-- Não copie texto de outro site: só citação curta, com link.
+- Não copie texto de outro site: só citação curta, com o nome do veículo.
 
 ### 5.1 Número certo na vitrine
 

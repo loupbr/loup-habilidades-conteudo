@@ -19,9 +19,9 @@ Tudo roda na **aba Code** do aplicativo do Claude, com a pasta do site aberta. O
 - **Rodada agendada não pergunta nada.** Decide pelo padrão da linha editorial e da frente, salva em rascunho o que tiver dúvida, registra a decisão e explica no relatório. Perguntas só na configuração (`configurar-editorias`, etapas 2 e 4). Detalhe em `computador-e-chrome.md`, seção 3.
 - **Navegador: o Chrome do cliente** (extensão Claude in Chrome, ferramentas `mcp__claude-in-chrome__*`), no perfil da empresa, onde o painel do site, o Gmail, o Analytics e o Trends já estão logados. O navegador embutido do app só serve de plano B para ler página pública. Preparo do computador: `computador-e-chrome.md`.
 - **Senha**: o próprio cliente digita usuário e senha do painel do site no Chrome. Nunca peça, nunca aceite e nunca grave senha, senha de aplicação ou token na conversa ou em arquivo. Se o cliente colar uma senha, avise que não deve e não use.
-- **Sem fonte, sem matéria.** Fonte confiável e citada no texto, com link. Rede social nunca é fonte única.
+- **Sem fonte, sem matéria.** Fonte confiável e citada pelo nome dentro do texto, sem bloco "Fontes" no fim (`regras-editoriais.md`, regra 11); o link fica guardado em `conteudo/publicadas.md`. Rede social nunca é fonte única.
 - **Sem licença, sem imagem.** Só foto oficial de divulgação ou de licença livre, com a fonte na legenda. Nunca imagem gerada por IA de pessoa real. Sem imagem com licença, a matéria sai sem imagem (ou com a imagem padrão do site).
-- **Não copiar** texto de outro site. Só citação curta, entre aspas, com link.
+- **Não copiar** texto de outro site. Só citação curta, entre aspas, com o nome do veículo.
 - **Assunto sensível** (política e eleição, saúde e remédio, justiça ou crime com nome de pessoa, finanças e investimento, acidentes e mortes, menores de idade): **publica direto, com todas as proteções** da regra 3 de `regras-editoriais.md` (sem nome de menor, sem dado pessoal exposto, imagem revisada, linguagem que não acusa). **Só vai para rascunho se a linha editorial tiver `Assunto sensível em rascunho: sim`.** Sem essa linha, o padrão é publicar direto.
 - **Quantidade**: o total do dia está na linha editorial e soma todas as frentes. O padrão no começo é até 3 por dia. Portal de notícia pode passar disso quando o cliente pedir e houver fato novo; loja e empresa, no máximo 1 a 2 por dia útil. Conteúdo demais e parecido faz o Google deixar páginas fora do índice.
 - **Não repetir assunto** já publicado nos últimos 90 dias (ver `conteudo/publicadas.md`).
@@ -62,6 +62,7 @@ Com o tempo, `conteudo/` ganha mais dois arquivos de apoio:
 - Concorrentes que não podem ser citados:
 - Quantidade: total do dia somando todas as frentes (padrão no começo: até 3)
 - Modo: rascunho | publicar
+- Fonte na legenda de tabela e gráfico: sim | não (padrão: sim; regra 11)
 - Assunto sensível em rascunho: sim | não (padrão: não = publica direto, com as proteções da regra 3; é a caixa que o cliente liga no Portal, e esta linha vale enquanto o Portal não a enviar)
 - Autor no site (nome de usuário que assina):
 - Imagem padrão do site (quando não houver imagem com licença):
@@ -107,7 +108,7 @@ Site de versão antiga, com uma tarefa geral ("faça a rodada de hoje"): continu
    Faça uma lista curta de candidatas dentro dos assuntos da linha editorial e da área de cobertura.
 3. **Portão**: `controle-volume-rodada`. Descarta o repetido (90 dias), o que não traz informação nova e o que está fora da linha editorial. Nenhuma candidata passou? Encerra sem escrever e diz por quê. Isso é um resultado bom, não uma falha.
 4. **Apuração**: `fonte-primaria-dados-abertos-br` e as fontes preferidas da linha editorial. Guarda os links usados. Sem fonte confiável, volta ao passo 2 ou encerra.
-5. **Texto**: `materia-com-pergunta`. De 600 a 1.200 palavras, tese no primeiro parágrafo, seção de serviço (o que o leitor faz com isso), de 2 a 4 links para matérias publicadas do próprio site, em palavras do texto (`regras-editoriais.md`, regra 8; sem matéria relacionada, sem link), e 2 a 3 fontes externas. Assunto em série (`regras-editoriais.md`, regra 9: 3 ou mais matérias do mesmo fato que continua): um dos links é o guia do assunto, e o título do Google começa pela busca daquela etapa, com o termo oficial e o ano. Tabela e gráfico já no HTML da `tabela-e-grafico`, nas cores de `conteudo/marca.json` (sem o arquivo, leia a identidade antes de escrever).
+5. **Texto**: `materia-com-pergunta`. De 600 a 1.200 palavras, tese no primeiro parágrafo, seção de serviço (o que o leitor faz com isso), de 2 a 4 links para matérias publicadas do próprio site, em palavras do texto (`regras-editoriais.md`, regra 8; sem matéria relacionada, sem link), e 2 a 3 fontes externas citadas pelo nome nas frases (regra 11: sem bloco "Fontes" no fim). Assunto em série (`regras-editoriais.md`, regra 9: 3 ou mais matérias do mesmo fato que continua): um dos links é o guia do assunto, e o título do Google começa pela busca daquela etapa, com o termo oficial e o ano. Tabela e gráfico já no HTML da `tabela-e-grafico`, nas cores de `conteudo/marca.json` (sem o arquivo, leia a identidade antes de escrever).
 6. **Imagem**: `imagem-licenca-verificada`. Sem licença, sem imagem.
 7. **SEO**: a habilidade do plugin da linha editorial (`lb-seo-otimizacao-post`, `yoast-otimizacao-post` ou `rank-math-otimizacao-post`).
 8. **Conferência**: `publicacao-checklist`.
