@@ -16,7 +16,7 @@ Antes de começar, leia a linha editorial (`conteudo/linha-editorial.md`): ela d
 - Número só entra se saiu da fonte consultada.
 - Citação entre aspas só se for textual na fonte.
 - Rede social nunca é fonte única.
-- Não copiar texto de outro site: só citação curta, entre aspas, com link.
+- Não copiar texto de outro site: só citação curta, entre aspas, com o nome do veículo.
 
 **Se a fonte primária do fato central não abrir** (404, robots, captcha, página desatualizada), **a pauta cai.** Não substituir por reescrita de concorrente.
 
